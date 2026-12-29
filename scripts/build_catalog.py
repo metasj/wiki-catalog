@@ -42,7 +42,7 @@ SHARDS_DIR = ROOT / "shards"
 DATA_DIR = ROOT / "data"
 CACHE_DIR = ROOT / ".cache"
 
-USER_AGENT = "LivingWikiLibraryCatalog/0.1 (https://github.com/metasj/wiki-mcp; polite metadata cataloger)"
+USER_AGENT = "LivingWikiLibraryCatalog/0.1 (https://github.com/metasj/wiki-catalog; polite metadata cataloger)"
 
 WIKISTATS_TABLES = [
     "wikipedias", "wiktionaries", "wikiquotes", "wikibooks", "wikinews",
@@ -1649,7 +1649,7 @@ def build_all():
     ]
 
     (DATA_DIR / "catalog_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print("\nSummary written to catalog/data/catalog_summary.json", flush=True)
+    print("\nSummary written to data/catalog_summary.json", flush=True)
 
 
 if __name__ == "__main__":

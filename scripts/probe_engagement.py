@@ -13,7 +13,7 @@ metadata requests (never scraping article content):
      - Checks maxlag support & REST API (/w/rest.php/v1/ or /rest.php/v1/)
   4. Internet Archive collection:wikiteam lookup for latest archival dump date & age.
 
-Updates the SQLite shards in place and writes a probe report to catalog/data/probe_sample.json.
+Updates the SQLite shards in place and writes a probe report to data/probe_sample.json.
 """
 
 import argparse
@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHARDS_DIR = ROOT / "shards"
 DATA_DIR = ROOT / "data"
-USER_AGENT = "LivingWikiLibraryProber/0.1 (https://github.com/metasj/wiki-mcp; single-request metadata check)"
+USER_AGENT = "LivingWikiLibraryProber/0.1 (https://github.com/metasj/wiki-catalog; single-request metadata check)"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_catalog import classify_license_text, compute_endangered

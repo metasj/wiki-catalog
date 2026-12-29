@@ -1,34 +1,58 @@
-# Living Wiki Library — 3-Shard Knowledge Catalog & Naiad Importer
+# wiki-catalog
 
-A unified, one-entry-per-wiki catalog split into three license-clean SQLite shards (`tier1.db`, `tier2.db`, `tier3.db`) plus a combined cross-tier index (`catalog_all.db`), a polite live engagement & license prober, and a multi-format archive-only importer targeting [`naiad`](https://github.com/metasj/naiad) and [`wiki-mcp`](https://github.com/metasj/wiki-mcp).
+A unified, one-entry-per-wiki catalog of **116,026+ public wikis & collaborative knowledge projects** (`509,137` linked sources), split into three license-clean SQLite shards (`tier1.db`, `tier2.db`, `tier3.db`), plus polite live engagement & license probers and archive-first multi-format importers.
 
-## Shard Architecture
+Designed to be useful both **standalone** (for WikiTeam archival triage, open-knowledge research, dataset pipelines, and WCP/[`wiki-mcp`](https://github.com/metasj/wiki-mcp) discovery routing) and as an ingestion source for [`naiad`](https://github.com/metasj/naiad) vaults.
 
-| Shard | Scope | License Policy | Role |
-| :--- | :--- | :--- | :--- |
-| **`tier1.db`** | **Living Open Library** | Open Definition 2.1 (`CC0`, `PD`, `CC BY`, `CC BY-SA 3.0/4.0`, `GFDL` dual, `ODbL`) | Primary ingestion target for unified Naiad vaults, cross-wiki harmonization, and open redistribution. |
-| **`tier2.db`** | **NC-SA Quarantine** | Strictly NonCommercial derivative-allowing (`CC BY-NC-SA`, `CC BY-NC`). **No `-ND` (NoDerivatives) wikis permitted.** | Physically isolated non-commercial shard; derivatives/cleanup allowed, never mixed into Tier 1 outputs. |
-| **`tier3.db`** | **World Knowledge Catalog ("Longest Now")** | All `-ND` (`CC BY-ND`, `CC BY-NC-ND`), copyrighted, proprietary, internal, or unverified-license wikis & large collaborative knowledge projects | Comprehensive metadata catalog tracking cultural snapshots (Wayback, Common Crawl, WikiTeam, Software Heritage), PD horizons, and extraction readiness for future Tier 1 promotion. |
+## 3-Shard License Architecture
 
-## Scripts
+| Shard | Scope | License Policy | Current Snapshot |
+| :--- | :--- | :--- | ---: |
+| **`tier1.db`** | **Living Open Library** | Open Definition 2.1 (`CC0`, `PD`, `CC BY`, `CC BY-SA 3.0/4.0`, `GFDL` dual, `ODbL`) | `97,326` wikis (`10.24 MB` `.jsonl.gz`) |
+| **`tier2.db`** | **NC-SA Quarantine** | NonCommercial derivative-allowing (`CC BY-NC-SA`, `CC BY-NC`; includes media wikis `nccommons.org` & `openverse.org`). **Zero `-ND` entries.** | `270` wikis (`0.04 MB` `.jsonl.gz`) |
+| **`tier3.db`** | **World Knowledge Catalog ("Longest Now")** | All `-ND` (`CC BY-ND`, `CC BY-NC-ND`), copyrighted, proprietary, or unverified-license wikis & collaborative knowledge projects; tracks cultural snapshots & PD horizons | `18,430` wikis (`1.59 MB` `.jsonl.gz`) |
+
+See [`schema.sql`](schema.sql) for the shared SQLite + FTS5 schema and [`data/catalog_summary.json`](data/catalog_summary.json) for per-farm totals and top endangered rescue priorities.
+
+## Repository Layout
+
+- `schema.sql` — Shared SQLite + FTS5 schema for `tier1.db`, `tier2.db`, `tier3.db`, and `catalog_all.db`.
+- `data/` — Compressed JSONL snapshots (`tier1.jsonl.gz`, `tier2.jsonl.gz`, `tier3.jsonl.gz`), summary telemetry (`catalog_summary.json`), 9-farm crosscheck audit (`crosscheck_9_farms.json`), live engagement probe (`probe_sample.json`), ShoutWiki `siteinfo` sweep (`shoutwiki_siteinfo_sweep.json`), and 10-wiki pilot manifest/benchmark (`pilot_10_manifest.json`, `pilot_10_benchmark.json`).
+- `scripts/`
+  - **Catalog & Auditing (engine-agnostic):**
+    - `scripts/build_catalog.py` — Aggregates 27 WikiStats tables, WikiTeam farm lists (ShoutWiki, EditThis, Wikkii, Wiki-Site, Wikidot, DokuWiki), IA Telepedia/SkyWiki rosters, Indie Wiki Buddy fork canonicalization, Markus-Rost MediaWiki list, Wikibase Cloud Discovery, Kiwix OPDS ZIMs, and curated knowledge projects.
+    - `scripts/probe_engagement.py` — Politely probes `robots.txt`, `agents.md`, `llms.txt`, `siteinfo`/`rightsinfo`, REST API, and Internet Archive `collection:wikiteam`.
+    - `scripts/sweep_shoutwiki.py` — Archive-first IA `*-siteinfo.json` + polite live license sweep for ShoutWiki.
+  - **Naiad Export & Archive-Only Importers (optional):**
+    - `scripts/export_naiad_sources.py` — Exports `.jsonl.gz` snapshots and Naiad `source:*.md` pages.
+    - `scripts/import_to_naiad.py` — Multi-format archive-only importer (`.xml/.bz2/.gz/.zst/.7z`, DokuWiki `.7z`, Kiwix `.zim`, HF Parquet, Git Markdown) + live `naiad serve` benchmarking.
+    - `scripts/build_pilot_index.py` — Generates browseable `index`, `<slug>`, and `<slug>/Contents` navigation pages for a Naiad vault.
+    - `scripts/naiad_size_benchmark.py` — Per-archetype Naiad SQLite storage sizing benchmark.
+
+## Quick Start
 
 ```bash
-# 1. Build all three SQLite shards + catalog_all.db from live registries + WikiTeam 9-farm lists
-python3 catalog/scripts/build_catalog.py
+# 1. Build all three SQLite shards + catalog_all.db into shards/
+python3 scripts/build_catalog.py
 
-# 2. Politely probe live wikis for robots.txt, agents.md, llms.txt, siteinfo/rightsinfo, REST API & IA dumps
-python3 catalog/scripts/probe_engagement.py --limit 45
+# 2. Politely probe live wikis for robots.txt, agents.md, llms.txt, siteinfo/rightsinfo & IA dumps
+python3 scripts/probe_engagement.py --limit 45
 
-# 3. Export compact gzipped JSONL snapshots + Naiad FORMAT.md `source:*.md` pages
-python3 catalog/scripts/export_naiad_sources.py --naiad-sample 25
+# 3. Run archive-first ShoutWiki siteinfo license sweep
+python3 scripts/sweep_shoutwiki.py --ia-limit 120 --live-limit 25
 
-# 4. Run 10-wiki archived-dump import & live Naiad SQLite/HTTP benchmark (zero live wiki scraping)
-python3 catalog/scripts/import_to_naiad.py \
-  --manifest catalog/data/pilot_10_manifest.json \
+# 4. Export compact .jsonl.gz snapshots + optional Naiad source pages
+python3 scripts/export_naiad_sources.py --naiad-sample 25
+
+# 5. (Optional) Import 10 archived wiki dumps into a fresh Naiad instance & benchmark
+python3 scripts/import_to_naiad.py \
+  --manifest data/pilot_10_manifest.json \
   --naiad-bin /path/to/naiad \
   --work-dir /tmp/naiad_pilot \
-  --report-out catalog/data/pilot_10_benchmark.json
-
-# 5. Run synthetic per-archetype Naiad SQLite storage benchmark
-python3 catalog/scripts/naiad_size_benchmark.py
+  --report-out data/pilot_10_benchmark.json
 ```
+
+## Companion Repositories
+
+- **[`metasj/wiki-mcp`](https://github.com/metasj/wiki-mcp)** (WCP) — Lean MCP gateway & protocol for agents interacting with Wikimedia and other public wikis.
+- **[`metasj/naiad`](https://github.com/metasj/naiad)** — Minimal Markdown/SQLite wiki engine (`Light`, `Spring`, `Stream`, `Rapids`).

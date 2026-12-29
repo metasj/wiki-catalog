@@ -42,7 +42,7 @@ import pyarrow.parquet as pq
 import zstandard as zstd
 from bs4 import BeautifulSoup
 
-UA = "LivingWikiLibraryImporter/0.1 (https://github.com/metasj/wiki-mcp; archive-only)"
+UA = "LivingWikiLibraryImporter/0.1 (https://github.com/metasj/wiki-catalog; archive-only)"
 
 MAINT_CAT_RE = re.compile(
     r"(stub|cleanup|articles?\s+(with|needing|lacking|that)|pages?\s+(with|using)|"

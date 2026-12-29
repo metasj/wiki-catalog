@@ -1,0 +1,6 @@
+.cache/
+shards/*.db
+shards/*.db-wal
+shards/*.db-shm
+__pycache__/
+*.pyc

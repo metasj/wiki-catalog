@@ -9,7 +9,7 @@ Checks:
      with a single sequential worker and polite pacing (1.5s delay between live requests),
      querying `action=query&meta=siteinfo&siprop=general|statistics|rightsinfo`.
 
-Outputs JSON report to `catalog/data/shoutwiki_siteinfo_sweep.json`.
+Outputs JSON report to `data/shoutwiki_siteinfo_sweep.json`.
 """
 
 import argparse
@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_catalog import classify_license_text  # noqa: E402
 
-UA = "LivingWikiLibraryCatalog/0.1 (https://github.com/metasj/wiki-mcp; polite license sweep)"
+UA = "LivingWikiLibraryCatalog/0.1 (https://github.com/metasj/wiki-catalog; polite license sweep)"
 
 
 def http_get_json(url: str, timeout: int = 15) -> tuple[int, dict | None, str]:
@@ -161,8 +161,8 @@ def main():
     ap.add_argument("--ia-limit", type=int, default=120)
     ap.add_argument("--live-limit", type=int, default=25)
     ap.add_argument("--live-delay", type=float, default=1.5)
-    ap.add_argument("--db", default="catalog/shards/catalog_all.db")
-    ap.add_argument("--out", default="catalog/data/shoutwiki_siteinfo_sweep.json")
+    ap.add_argument("--db", default="shards/catalog_all.db")
+    ap.add_argument("--out", default="data/shoutwiki_siteinfo_sweep.json")
     args = ap.parse_args()
 
     ia_res = sweep_ia_siteinfo(limit=args.ia_limit)
