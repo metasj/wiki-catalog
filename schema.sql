@@ -1,6 +1,6 @@
 -- Living Wiki Library: 3-Shard Catalog Schema
 -- Shared identically across tier1.db (Open Definition 2.1),
--- tier2.db (NC/ND Quarantine), tier3.db (Global Knowledge Catalog & Future-PD),
+-- tier2.db (NC-SA Quarantine, no -ND), tier3.db (Global Knowledge Catalog, -ND & Future-PD),
 -- and catalog_all.db (unified cross-tier index).
 
 PRAGMA journal_mode = WAL;
@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS wikis (
     canonical_name         TEXT NOT NULL,
     canonical_url          TEXT NOT NULL,
     host                   TEXT NOT NULL,
-    project_kind           TEXT NOT NULL DEFAULT 'wiki', -- wiki | wikibase | knowledge_graph | qa_corpus | collaborative_db | code_wiki_farm | encyclopedia
+    project_kind           TEXT NOT NULL DEFAULT 'wiki', -- wiki | media_wiki | wikibase | knowledge_graph | qa_corpus | collaborative_db | code_wiki_farm | encyclopedia
     engine                 TEXT NOT NULL DEFAULT 'unknown',
     engine_version         TEXT DEFAULT '',
     farm                   TEXT NOT NULL DEFAULT 'independent',

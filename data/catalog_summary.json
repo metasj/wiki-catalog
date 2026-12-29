@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:43:36Z",
+  "generated_at": "2026-12-29T14:51:40Z",
   "upstream_registries": {
     "wikistats_wikipedias": 364,
     "wikistats_wiktionaries": 198,
@@ -40,17 +40,17 @@
     "wikibase_cloud": 1591,
     "kiwix_opds_total": 3706,
     "kiwix_opds_matched": 1325,
-    "curated_projects": 32
+    "curated_projects": 34
   },
   "shards": {
     "tier1": {
       "wikis": 97339,
       "sources": 458949,
-      "db_bytes": 234622976
+      "db_bytes": 234631168
     },
     "tier2": {
-      "wikis": 248,
-      "sources": 1205,
+      "wikis": 250,
+      "sources": 1213,
       "db_bytes": 704512
     },
     "tier3": {
@@ -59,9 +59,9 @@
       "db_bytes": 34963456
     },
     "catalog_all": {
-      "wikis": 116017,
-      "sources": 509004,
-      "db_bytes": 269905920
+      "wikis": 116019,
+      "sources": 509012,
+      "db_bytes": 269926400
     }
   },
   "tier1_breakdown_by_farm": {

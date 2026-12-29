@@ -302,6 +302,44 @@ CURATED_KNOWLEDGE_PROJECTS = [
         "estimated_pd_year": 2120,
         "sources": [],
     },
+    {
+        "wiki_id": "nccommons.org", "canonical_name": "NC Commons",
+        "canonical_url": "https://nccommons.org/", "host": "nccommons.org",
+        "project_kind": "media_wiki", "engine": "mediawiki", "farm": "independent", "language": "mul",
+        "topic": "Non-commercial Creative Commons media repository (MediaWiki + Internet Archive storage backend, Wiki Project Med)",
+        "tier": 2, "license_spdx": "CC-BY-NC-SA-4.0",
+        "license_raw": "Mixed per-file CC BY-NC / CC BY-NC-SA (filter strictly to derivative-allowing NC/NC-SA licenses on ingest)",
+        "license_confidence": "curated_list",
+        "good_pages": 1000000, "total_pages": 1000000, "files_count": 1000000,
+        "wikidata_qid": "Q111585845",
+        "cultural_snapshot_status": "partial_warc", "integration_readiness": "structured_api_export",
+        "pd_horizon_notes": "MediaWiki repository operated by Wiki Project Med Foundation with Internet Archive storage partnership. Hosts >1M media files across NC licenses (must filter out any NoDerivatives items per file during Tier 2 NC-SA ingestion). Note: live /w/api.php currently enforces bot verification and robots.txt sets Disallow: /w/ and Crawl-delay: 2.",
+        "estimated_pd_year": 2120,
+        "sources": [
+            ("api_mediawiki", "https://nccommons.org/w/api.php", "NC Commons MediaWiki API (bot-gated; coordinate with operator / IA storage)", "api_json"),
+            ("cultural_snapshot", "https://archive.org/search?query=nccommons", "Internet Archive partnered media items for NC Commons", "media"),
+        ],
+    },
+    {
+        "wiki_id": "openverse.org", "canonical_name": "Openverse",
+        "canonical_url": "https://openverse.org/", "host": "openverse.org",
+        "project_kind": "media_wiki", "engine": "custom", "farm": "openverse", "language": "mul",
+        "topic": "Open-licensed media catalog & search engine indexing 924M+ CC images and audio across 55 providers (Flickr, iNaturalist, Wikimedia Commons, Europeana, Smithsonian, Freesound, Jamendo)",
+        "tier": 2, "license_spdx": "CC-BY-NC-SA-4.0",
+        "license_raw": "Mixed per-item CC licenses (query API with ?license=by-nc-sa,by-nc or ?license_type=modification for Tier 2 NC-SA; open CC0/BY/BY-SA subset also eligible for Tier 1)",
+        "license_confidence": "verified_api",
+        "good_pages": 924216194, "total_pages": 924216194, "files_count": 924216194,
+        "wikidata_qid": "Q111382404",
+        "cultural_snapshot_status": "full_dump", "integration_readiness": "structured_api_export",
+        "pd_horizon_notes": "Stewarded by WordPress / Creative Commons community. Live API (2026-12) indexes 918,954,405 images (52 sources) + 5,261,789 audio (3 sources) = 924,216,194 items. Placed in Tier 2 because it aggregates NC/NC-SA media alongside open licenses; strictly filter API queries to exclude NoDerivatives (e.g., license=by-nc-sa,by-nc or license_type=modification).",
+        "estimated_pd_year": 2120,
+        "sources": [
+            ("api_rest", "https://api.openverse.org/v1/", "Openverse REST API v1 (supports per-license filtering)", "api_json"),
+            ("api_rest", "https://api.openverse.org/v1/images/stats/", "Openverse live image provider catalog (52 sources, 918.95M items)", "api_json"),
+            ("api_rest", "https://api.openverse.org/v1/audio/stats/", "Openverse live audio provider catalog (3 sources, 5.26M items)", "api_json"),
+            ("github_dataset", "https://github.com/WordPress/openverse", "WordPress/openverse open-source catalog & Airflow ingestion pipelines", "git"),
+        ],
+    },
     # --- Tier 3: Large Copyrighted / Closed / Cultural-Snapshot Knowledge Projects ---
     {
         "wiki_id": "baike.baidu.com", "canonical_name": "Baidu Baike",
@@ -787,6 +825,8 @@ def infer_engagement(entry: dict, sources: list[tuple]) -> tuple[str, dict]:
             mode = "official_dump"
         else:
             mode = "mediawiki_api_polite"
+    elif "api_rest" in source_types:
+        mode = "rest_api"
     else:
         mode = "catalog_only" if tier == 3 else "polite_web_crawl"
 
@@ -1415,6 +1455,8 @@ def build_all():
         if proj.get("good_pages", 0) > w["good_pages"]:
             w["good_pages"] = proj["good_pages"]
             w["total_pages"] = proj.get("total_pages", proj["good_pages"])
+        if proj.get("files_count", 0) > w["files_count"]:
+            w["files_count"] = proj["files_count"]
         for stype, url, label, fmt in proj.get("sources", []):
             add_source(wid, stype, url, label, fmt)
     meta_counts["curated_projects"] = len(CURATED_KNOWLEDGE_PROJECTS)
