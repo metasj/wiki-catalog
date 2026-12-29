@@ -1,0 +1,1093 @@
+{
+  "total_wikis": 12,
+  "selections_per_wiki": 10,
+  "total_selections": 120,
+  "new_article_selections": 96,
+  "incorporated_into_base_selections": 22,
+  "incorporated_into_new_selections": 2,
+  "distinct_new_pages_created": 96,
+  "distinct_base_pages_enriched": 20,
+  "new_percentage": 80.0,
+  "selections": [
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Machine learning",
+      "source_url": "https://en.wikipedia.org/wiki/Machine_learning",
+      "target_slug": "machine-learning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Deep learning",
+      "source_url": "https://en.wikipedia.org/wiki/Deep_learning",
+      "target_slug": "deep-learning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Reinforcement learning",
+      "source_url": "https://en.wikipedia.org/wiki/Reinforcement_learning",
+      "target_slug": "reinforcement-learning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Natural language processing",
+      "source_url": "https://en.wikipedia.org/wiki/Natural_language_processing",
+      "target_slug": "natural-language-processing",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Artificial neural network",
+      "source_url": "https://en.wikipedia.org/wiki/Artificial_neural_network",
+      "target_slug": "artificial-neural-network",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Supervised learning",
+      "source_url": "https://en.wikipedia.org/wiki/Supervised_learning",
+      "target_slug": "supervised-learning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Unsupervised learning",
+      "source_url": "https://en.wikipedia.org/wiki/Unsupervised_learning",
+      "target_slug": "unsupervised-learning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Self-supervised learning",
+      "source_url": "https://en.wikipedia.org/wiki/Self-supervised_learning",
+      "target_slug": "self-supervised-learning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Support vector machine",
+      "source_url": "https://en.wikipedia.org/wiki/Support_vector_machine",
+      "target_slug": "support-vector-machine",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "wikipedia-ai",
+      "wiki_name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+      "source_title": "Transformer",
+      "source_url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)",
+      "target_slug": "transformer",
+      "status": "incorporated-into-base",
+      "note": "Frames the Transformer within the broader deep learning taxonomy, detailing encoder-only (BERT), decoder-only (GPT), and encoder-decoder (T5) variants and hardware parallelism."
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Conditional random fields",
+      "source_url": "http://www.scholarpedia.org/article/Conditional_random_fields",
+      "target_slug": "conditional-random-fields",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Boltzmann machine",
+      "source_url": "http://www.scholarpedia.org/article/Boltzmann_machine",
+      "target_slug": "boltzmann-machine",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Hopfield network",
+      "source_url": "http://www.scholarpedia.org/article/Hopfield_network",
+      "target_slug": "hopfield-network",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Policy gradient methods",
+      "source_url": "http://www.scholarpedia.org/article/Policy_gradient_methods",
+      "target_slug": "policy-gradient-methods",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Temporal difference learning",
+      "source_url": "http://www.scholarpedia.org/article/Temporal_difference_learning",
+      "target_slug": "temporal-difference-learning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Sparse coding",
+      "source_url": "http://www.scholarpedia.org/article/Sparse_coding",
+      "target_slug": "sparse-coding",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Metalearning",
+      "source_url": "http://www.scholarpedia.org/article/Metalearning",
+      "target_slug": "metalearning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Dimensionality reduction",
+      "source_url": "http://www.scholarpedia.org/article/Dimensionality_reduction",
+      "target_slug": "dimensionality-reduction",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Recurrent neural networks",
+      "source_url": "http://www.scholarpedia.org/article/Recurrent_neural_networks",
+      "target_slug": "recurrent-neural-networks",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "scholarpedia-ml",
+      "wiki_name": "Scholarpedia: Computational Intelligence & Machine Learning",
+      "source_title": "Echo state network",
+      "source_url": "http://www.scholarpedia.org/article/Echo_state_network",
+      "target_slug": "echo-state-network",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "overfitting",
+      "source_url": "https://developers.google.com/machine-learning/glossary#overfitting",
+      "target_slug": "overfitting",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "regularization",
+      "source_url": "https://developers.google.com/machine-learning/glossary#regularization",
+      "target_slug": "regularization",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "gradient descent",
+      "source_url": "https://developers.google.com/machine-learning/glossary#gradient-descent",
+      "target_slug": "gradient-descent",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "fine-tuning",
+      "source_url": "https://developers.google.com/machine-learning/glossary#fine-tuning",
+      "target_slug": "fine-tuning",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "quantization",
+      "source_url": "https://developers.google.com/machine-learning/glossary#quantization",
+      "target_slug": "quantization",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "temperature",
+      "source_url": "https://developers.google.com/machine-learning/glossary#temperature",
+      "target_slug": "temperature-sampling",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "cross-entropy",
+      "source_url": "https://developers.google.com/machine-learning/glossary#cross-entropy",
+      "target_slug": "cross-entropy",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "hallucination",
+      "source_url": "https://developers.google.com/machine-learning/glossary#hallucination",
+      "target_slug": "hallucination",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "Reinforcement Learning from Human Feedback (RLHF)",
+      "source_url": "https://developers.google.com/machine-learning/glossary#reinforcement-learning-from-human-feedback-rlhf",
+      "target_slug": "instruction-tuning",
+      "status": "incorporated-into-base",
+      "note": "Defines RLHF cleanly as a post-training paradigm combining a preference-trained reward model with policy optimization to align LLM outputs with human judgments."
+    },
+    {
+      "wiki_id": "google-ml-glossary",
+      "wiki_name": "Google Machine Learning & Generative AI Glossary",
+      "source_title": "few-shot prompting",
+      "source_url": "https://developers.google.com/machine-learning/glossary#few-shot-prompting",
+      "target_slug": "in-context-learning",
+      "status": "incorporated-into-base",
+      "note": "Contrasts zero-shot, one-shot, and few-shot prompting as practical interfaces to in-context learning without updating model parameters."
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Activation Functions",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/activation_functions.html",
+      "target_slug": "activation-functions",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Loss Functions",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/loss_functions.html",
+      "target_slug": "loss-functions",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Backpropagation",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/backpropagation.html",
+      "target_slug": "backpropagation",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Optimizers",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/optimizers.html",
+      "target_slug": "optimizers",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Linear Regression",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/linear_regression.html",
+      "target_slug": "linear-regression",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Logistic Regression",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/classification_algos.html",
+      "target_slug": "logistic-regression",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Forwardpropagation",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/forwardpropagation.html",
+      "target_slug": "forward-propagation",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Classification Algorithms",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/classification_algos.html",
+      "target_slug": "classification-algorithms",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Gradient Descent",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/gradient_descent.html",
+      "target_slug": "gradient-descent",
+      "status": "incorporated-into-new",
+      "note": "Provides step-by-step derivative intuition and pseudocode comparing batch, stochastic, and mini-batch gradient descent."
+    },
+    {
+      "wiki_id": "ml-glossary",
+      "wiki_name": "ML Glossary (ml-cheatsheet)",
+      "source_title": "Regularization",
+      "source_url": "https://ml-cheatsheet.readthedocs.io/en/latest/regularization.html",
+      "target_slug": "regularization",
+      "status": "incorporated-into-new",
+      "note": "Contrasts L1 (Lasso) sparsity-inducing penalties and L2 (Ridge) weight decay with geometric intuition and code."
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Natural Language Processing and Large Language Models",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter1/2",
+      "target_slug": "large-language-models",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Byte-Pair Encoding tokenization",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter6/5",
+      "target_slug": "byte-pair-encoding",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "WordPiece tokenization",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter6/6",
+      "target_slug": "wordpiece-tokenization",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Fine-tuning a masked language model",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter7/3",
+      "target_slug": "masked-language-modeling",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Training a causal language model from scratch",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter7/6",
+      "target_slug": "causal-language-modeling",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Inference with LLMs",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter1/8",
+      "target_slug": "llm-inference",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Advanced Understanding of GRPO in DeepSeekMath",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter12/3b",
+      "target_slug": "grpo",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "LoRA (Low-Rank Adaptation)",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter11/4",
+      "target_slug": "parameter-efficient-tuning",
+      "status": "incorporated-into-base",
+      "note": "Details practical rank selection (`r`), target projection matrices, scaling (`alpha`), and memory savings when adapting billion-parameter LLMs with LoRA and QLoRA."
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Tokenizers",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter2/4",
+      "target_slug": "tokenization",
+      "status": "incorporated-into-base",
+      "note": "Covers the end-to-end tokenizer pipeline: normalization, pre-tokenization, subword model (BPE/WordPiece/Unigram), and post-processing with special tokens."
+    },
+    {
+      "wiki_id": "hf-llm-course",
+      "wiki_name": "Hugging Face LLM & NLP Course",
+      "source_title": "Bias and limitations",
+      "source_url": "https://huggingface.co/learn/llm-course/chapter1/9",
+      "target_slug": "bias",
+      "status": "incorporated-into-base",
+      "note": "Illustrates how pretrained masked and causal language models reproduce occupational, gender, and cultural stereotypes present in web corpora."
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Multilayer Perceptrons",
+      "source_url": "https://d2l.ai/chapter_multilayer-perceptrons/index.html",
+      "target_slug": "multilayer-perceptrons",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Convolutional Neural Networks",
+      "source_url": "https://d2l.ai/chapter_convolutional-neural-networks/index.html",
+      "target_slug": "convolutional-neural-networks",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Long Short-Term Memory (LSTM)",
+      "source_url": "https://d2l.ai/chapter_recurrent-modern/lstm.html",
+      "target_slug": "lstm",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Gated Recurrent Units (GRU)",
+      "source_url": "https://d2l.ai/chapter_recurrent-modern/gru.html",
+      "target_slug": "gru",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Batch Normalization",
+      "source_url": "https://d2l.ai/chapter_convolutional-modern/batch-norm.html",
+      "target_slug": "batch-normalization",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Residual Networks (ResNet) and ResNeXt",
+      "source_url": "https://d2l.ai/chapter_convolutional-modern/resnet.html",
+      "target_slug": "residual-networks",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Dropout",
+      "source_url": "https://d2l.ai/chapter_multilayer-perceptrons/dropout.html",
+      "target_slug": "dropout",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Beam Search",
+      "source_url": "https://d2l.ai/chapter_recurrent-modern/beam-search.html",
+      "target_slug": "beam-search",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Attention Mechanisms and Transformers",
+      "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html",
+      "target_slug": "attention",
+      "status": "incorporated-into-base",
+      "note": "Unifies attention as non-parametric Nadaraya-Watson kernel regression over queries, keys, and values, bridging additive, scaled dot-product, and multi-head attention."
+    },
+    {
+      "wiki_id": "d2l",
+      "wiki_name": "Dive into Deep Learning (D2L.ai)",
+      "source_title": "Natural Language Processing: Pretraining",
+      "source_url": "https://d2l.ai/chapter_natural-language-processing-pretraining/index.html",
+      "target_slug": "pretraining",
+      "status": "incorporated-into-base",
+      "note": "Connects static skip-gram/CBOW and GloVe pretraining directly to contextual BERT masked-LM and next-sentence pretraining pipelines."
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "N-gram Language Models",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+      "target_slug": "n-gram-language-models",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Post-training",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/8.pdf",
+      "target_slug": "post-training",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Text-to-Speech",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/17.pdf",
+      "target_slug": "text-to-speech",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Hidden Markov Models",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/A.pdf",
+      "target_slug": "hidden-markov-models",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Naive Bayes Classification",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/B.pdf",
+      "target_slug": "naive-bayes",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Discourse Coherence",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/25.pdf",
+      "target_slug": "discourse-coherence",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Embeddings",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/5.pdf",
+      "target_slug": "word-embeddings",
+      "status": "incorporated-into-base",
+      "note": "Grounds distributional semantics in the distributional hypothesis, contrasting sparse TF-IDF/PPMI co-occurrence matrices with dense skip-gram negative sampling."
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Machine Translation",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/13.pdf",
+      "target_slug": "machine-translation",
+      "status": "incorporated-into-base",
+      "note": "Surveys linguistic divergence (typology, word order, morphology), encoder-decoder neural MT, multilingual translation, and modern LLM prompting for translation."
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Automatic Speech Recognition",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/16.pdf",
+      "target_slug": "speech-recognition",
+      "status": "incorporated-into-base",
+      "note": "Traces acoustic feature extraction (log-mel filterbanks), CTC and encoder-decoder ASR architectures, and word error rate (WER) evaluation."
+    },
+    {
+      "wiki_id": "jurafsky-martin-slp3",
+      "wiki_name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+      "source_title": "Information Retrieval and RAG",
+      "source_url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf",
+      "target_slug": "retrieval-augmented-generation",
+      "status": "incorporated-into-base",
+      "note": "Connects classical BM25 lexical retrieval and inverted indices with bi-encoder dense retrieval and grounded RAG synthesis."
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Coreference resolution",
+      "source_url": "https://nlpprogress.com/english/coreference_resolution.html",
+      "target_slug": "coreference-resolution",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Dependency parsing",
+      "source_url": "https://nlpprogress.com/english/dependency_parsing.html",
+      "target_slug": "dependency-parsing",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Constituency parsing",
+      "source_url": "https://nlpprogress.com/english/constituency_parsing.html",
+      "target_slug": "constituency-parsing",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Dialogue",
+      "source_url": "https://nlpprogress.com/english/dialogue.html",
+      "target_slug": "dialogue-systems",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Semantic role labeling",
+      "source_url": "https://nlpprogress.com/english/semantic_role_labeling.html",
+      "target_slug": "semantic-role-labeling",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Natural language inference",
+      "source_url": "https://nlpprogress.com/english/natural_language_inference.html",
+      "target_slug": "natural-language-inference",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Entity Linking",
+      "source_url": "https://nlpprogress.com/english/entity_linking.html",
+      "target_slug": "entity-linking",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Combinatory Categorical Grammar",
+      "source_url": "https://nlpprogress.com/english/ccg.html",
+      "target_slug": "parsing",
+      "status": "incorporated-into-base",
+      "note": "Tracks benchmark progress across Penn Treebank, Universal Dependencies, and CCG supertagging/parsing alongside neural parsers."
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Question answering",
+      "source_url": "https://nlpprogress.com/english/question_answering.html",
+      "target_slug": "question-answering",
+      "status": "incorporated-into-base",
+      "note": "Catalogs extractive, open-domain, multi-hop (HotpotQA), and conversational QA leaderboards and exact-match / F1 metrics."
+    },
+    {
+      "wiki_id": "nlp-progress",
+      "wiki_name": "NLP-Progress (Sebastian Ruder)",
+      "source_title": "Language modeling",
+      "source_url": "https://nlpprogress.com/english/language_modeling.html",
+      "target_slug": "language-modeling",
+      "status": "incorporated-into-base",
+      "note": "Tracks perplexity and bits-per-character benchmarks (Penn Treebank, WikiText-103, One Billion Word, enwik8) across RNN and Transformer eras."
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Zero-Shot Prompting",
+      "source_url": "https://www.promptingguide.ai/techniques/zeroshot",
+      "target_slug": "zero-shot-prompting",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Tree of Thoughts (ToT)",
+      "source_url": "https://www.promptingguide.ai/techniques/tot",
+      "target_slug": "tree-of-thoughts",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Self-Consistency",
+      "source_url": "https://www.promptingguide.ai/techniques/consistency",
+      "target_slug": "self-consistency",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Prompt Injection in LLMs",
+      "source_url": "https://www.promptingguide.ai/prompts/adversarial-prompting/prompt-injection",
+      "target_slug": "prompt-injection",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Function Calling in AI Agents",
+      "source_url": "https://www.promptingguide.ai/agents/function-calling",
+      "target_slug": "function-calling",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Why Context Engineering?",
+      "source_url": "https://www.promptingguide.ai/agents/context-engineering",
+      "target_slug": "context-engineering",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Reflexion",
+      "source_url": "https://www.promptingguide.ai/techniques/reflexion",
+      "target_slug": "reflexion",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Chain-of-Thought Prompting",
+      "source_url": "https://www.promptingguide.ai/techniques/cot",
+      "target_slug": "chain-of-thought",
+      "status": "incorporated-into-base",
+      "note": "Catalogs zero-shot CoT ('Let's think step by step'), few-shot CoT, auto-CoT, and failure modes on arithmetic and symbolic reasoning."
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "ReAct Prompting",
+      "source_url": "https://www.promptingguide.ai/techniques/react",
+      "target_slug": "language-agents",
+      "status": "incorporated-into-base",
+      "note": "Details the ReAct thought-action-observation loop, agent memory/planning components, and the distinction between fixed AI workflows and autonomous agents."
+    },
+    {
+      "wiki_id": "prompting-guide",
+      "wiki_name": "Prompt Engineering Guide (DAIR.AI)",
+      "source_title": "Retrieval Augmented Generation (RAG)",
+      "source_url": "https://www.promptingguide.ai/techniques/rag",
+      "target_slug": "retrieval-augmented-generation",
+      "status": "incorporated-into-base",
+      "note": "Summarizes practical RAG pipeline stages (chunking, indexing, retrieval, reranking, grounded generation) and failure modes like stale or distracting context."
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "AI Winter",
+      "source_url": "https://wiki.pathmind.com/ai-winter",
+      "target_slug": "ai-winter",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Bagofwords TF IDF",
+      "source_url": "https://wiki.pathmind.com/bagofwords-tf-idf",
+      "target_slug": "bag-of-words-tf-idf",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Decision Tree",
+      "source_url": "https://wiki.pathmind.com/decision-tree",
+      "target_slug": "decision-trees",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Deep Autoencoder",
+      "source_url": "https://wiki.pathmind.com/deep-autoencoder",
+      "target_slug": "autoencoders",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Generative Adversarial Network GAN",
+      "source_url": "https://wiki.pathmind.com/generative-adversarial-network-gan",
+      "target_slug": "generative-adversarial-networks",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Markov Chain Monte Carlo",
+      "source_url": "https://wiki.pathmind.com/markov-chain-monte-carlo",
+      "target_slug": "markov-chain-monte-carlo",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Restricted Boltzmann Machine",
+      "source_url": "https://wiki.pathmind.com/restricted-boltzmann-machine",
+      "target_slug": "restricted-boltzmann-machines",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Symbolic Reasoning",
+      "source_url": "https://wiki.pathmind.com/symbolic-reasoning",
+      "target_slug": "symbolic-ai",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Accuracy Precision Recall F1",
+      "source_url": "https://wiki.pathmind.com/accuracy-precision-recall-f1",
+      "target_slug": "evaluation-metrics",
+      "status": "incorporated-into-base",
+      "note": "Connects confusion-matrix classification metrics (accuracy, precision, recall, F1) and class-imbalance caveats to broader NLP evaluation."
+    },
+    {
+      "wiki_id": "pathmind-ai-wiki",
+      "wiki_name": "Pathmind Artificial Intelligence Wiki",
+      "source_title": "Datasets ML",
+      "source_url": "https://wiki.pathmind.com/datasets-ml",
+      "target_slug": "training-data",
+      "status": "incorporated-into-base",
+      "note": "Emphasizes train/validation/test partitioning, data leakage prevention, and dataset curation practices across vision, tabular, and text workloads."
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Mechanistic Interpretability",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "mechanistic-interpretability",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Representations of Features & Superposition",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "superposition",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Neuron polysemanticity",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "polysemanticity",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Induction head",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "induction-heads",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Transformer Circuits",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "transformer-circuits",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Activation Patching",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "activation-patching",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Logit lens",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "logit-lens",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Grokking",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "grokking",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Direct Logit Attribution",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "direct-logit-attribution",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "neel-mech-interp",
+      "wiki_name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+      "source_title": "Interpretability",
+      "source_url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+      "target_slug": "interpretability",
+      "status": "incorporated-into-base",
+      "note": "Distinguishes black-box attribution and behavioral probing from bottom-up mechanistic reverse-engineering of internal features and circuits."
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is AI alignment",
+      "source_url": "https://aisafety.info/questions/8EL9/What-is-AI-alignment",
+      "target_slug": "ai-alignment",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is scalable oversight",
+      "source_url": "https://aisafety.info/questions/8EL8/What-is-scalable-oversight",
+      "target_slug": "scalable-oversight",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is deceptive alignment",
+      "source_url": "https://aisafety.info/questions/8EL6/What-is-deceptive-alignment",
+      "target_slug": "deceptive-alignment",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is reward hacking",
+      "source_url": "https://aisafety.info/questions/8SIU/What-is-reward-hacking",
+      "target_slug": "reward-hacking",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is instrumental convergence",
+      "source_url": "https://aisafety.info/questions/897I/What-is-instrumental-convergence",
+      "target_slug": "instrumental-convergence",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is corrigibility",
+      "source_url": "https://aisafety.info/questions/87AG/What-is-corrigibility",
+      "target_slug": "corrigibility",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is the difference between inner and outer alignment",
+      "source_url": "https://aisafety.info/questions/8428/What-is-the-difference-between-inner-and-outer-alignment",
+      "target_slug": "inner-and-outer-alignment",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "AI governance",
+      "source_url": "https://aisafety.info/questions/8AF4/AI-governance",
+      "target_slug": "ai-governance",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "How is red teaming used in AI alignment",
+      "source_url": "https://aisafety.info/questions/8FJZ/How-is-red-teaming-used-in-AI-alignment",
+      "target_slug": "red-teaming",
+      "status": "new-article",
+      "note": ""
+    },
+    {
+      "wiki_id": "aisafety-info",
+      "wiki_name": "AISafety.info (Stampy AI Safety Wiki)",
+      "source_title": "What is reinforcement learning from human feedback RLHF",
+      "source_url": "https://aisafety.info/questions/88FN/What-is-reinforcement-learning-from-human-feedback-RLHF",
+      "target_slug": "instruction-tuning",
+      "status": "incorporated-into-base",
+      "note": "Analyzes RLHF from an AI safety perspective, noting its effectiveness for helpfulness/harmlessness alongside limitations like sycophancy, reward hacking, and evaluator blind spots."
+    }
+  ]
+}

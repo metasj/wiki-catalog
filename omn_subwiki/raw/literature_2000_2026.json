@@ -1,0 +1,1722 @@
+[
+  {
+    "year": 2000,
+    "slug": "neural-probabilistic-language-models",
+    "title": "Neural Probabilistic Language Models",
+    "group": "Representations",
+    "tags": [
+      "language-modeling",
+      "representation",
+      "history"
+    ],
+    "citation": "Bengio, Ducharme, Vincent, & Jauvin (2000/2003), A Neural Probabilistic Language Model, NeurIPS 2000 / JMLR 3:1137\u20131155",
+    "source_url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+    "definition": "The foundational architecture that jointly learns continuous distributed word feature vectors and a neural probability function over word sequences to overcome the curse of dimensionality in n-gram models.",
+    "significance": "First presented at NeurIPS 2000 and expanded in JMLR 2003, Bengio et al.'s model introduced learned token embedding lookup tables feeding a neural next-word predictor\u2014establishing the template behind Word2Vec, RNN LMs, and modern Transformers.",
+    "open_question": "How closely do modern Transformer input/output embedding geometries preserve the smoothness properties Bengio et al. originally sought?",
+    "connections": [
+      "language-modeling",
+      "word-embeddings",
+      "n-gram-language-models",
+      "causal-language-modeling"
+    ]
+  },
+  {
+    "year": 2000,
+    "slug": "isomap-and-locally-linear-embedding",
+    "title": "Nonlinear Manifold Learning (Isomap & LLE)",
+    "group": "Representations",
+    "tags": [
+      "representation",
+      "unsupervised",
+      "foundations"
+    ],
+    "citation": "Tenenbaum, de Silva, & Langford (2000), A Global Geometric Framework for Nonlinear Dimensionality Reduction, Science 290(5500):2319\u20132323",
+    "source_url": "https://doi.org/10.1126/science.290.5500.2319",
+    "definition": "Geometric algorithms (Isomap, Locally Linear Embedding) that recover low-dimensional nonlinear manifolds embedded in high-dimensional observation spaces by preserving geodesic or local neighborhood structure.",
+    "significance": "Published back-to-back in Science (Dec 2000), Isomap and LLE launched modern manifold learning and deeply influenced how ML researchers conceptualize representation geometry and intrinsic dimensionality.",
+    "open_question": "Are neural language model activation manifolds locally Euclidean, stratified, or fundamentally discrete-combinatorial?",
+    "connections": [
+      "dimensionality-reduction",
+      "unsupervised-learning",
+      "autoencoders"
+    ]
+  },
+  {
+    "year": 2000,
+    "slug": "lexicalized-probabilistic-parsing",
+    "title": "Lexicalized Probabilistic Parsing",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "nlp",
+      "syntax",
+      "history"
+    ],
+    "citation": "Charniak (2000), A Maximum-Entropy-Inspired Parser, NAACL 2000",
+    "source_url": "https://aclanthology.org/A00-2018/",
+    "definition": "Statistical constituency parsing conditioned on lexical head words and rich generative/MaxEnt context features rather than bare context-free nonterminals.",
+    "significance": "Charniak's 2000 parser (alongside Collins's models) pushed Penn Treebank F1 near 90% and demonstrated the decisive importance of lexical conditioning in syntactic disambiguation.",
+    "open_question": "How do modern LLMs resolve PP-attachment and coordination ambiguities that originally motivated lexicalized statistical parsers?",
+    "connections": [
+      "constituency-parsing",
+      "parsing",
+      "natural-language-processing"
+    ]
+  },
+  {
+    "year": 2001,
+    "slug": "scaling-to-very-very-large-corpora",
+    "title": "Unreasonable Effectiveness of Data Scale in NLP",
+    "group": "Data and Society",
+    "tags": [
+      "data",
+      "scaling",
+      "history"
+    ],
+    "citation": "Banko & Brill (2001), Scaling to Very Very Large Corpora for Natural Language Disambiguation, ACL 2001",
+    "source_url": "https://aclanthology.org/P01-1005/",
+    "definition": "The empirical finding that increasing training corpus size by orders of magnitude improves NLP accuracy more reliably than swapping between competing model families on small datasets.",
+    "significance": "Two decades before neural scaling laws, Banko and Brill plotted log-linear learning curves from 1M to 1B words showing simple learners surpassing sophisticated models trained on less data\u2014anticipating the modern data-centric pretraining paradigm.",
+    "open_question": "Where are the diminishing returns of web-text volume when high-quality human text is exhausted?",
+    "connections": [
+      "scaling-laws",
+      "training-data",
+      "natural-language-processing"
+    ]
+  },
+  {
+    "year": 2001,
+    "slug": "gradient-boosting-machines",
+    "title": "Gradient Boosting Machines",
+    "group": "Foundations and Theory",
+    "tags": [
+      "foundations",
+      "supervised",
+      "optimization"
+    ],
+    "citation": "Friedman (2001), Greedy Function Approximation: A Gradient Boosting Machine, Annals of Statistics 29(5):1189\u20131232",
+    "source_url": "https://doi.org/10.1214/aos/1013203451",
+    "definition": "An ensemble learning framework that builds additive models sequentially by fitting each new weak learner (typically a regression tree) to the negative gradient of a differentiable loss function.",
+    "significance": "Friedman unified boosting as functional gradient descent, directly enabling XGBoost, LightGBM, and CatBoost\u2014still the state of the art for structured tabular ML.",
+    "open_question": "Can differentiable tree ensembles or hybrid neural-GBDT layers combine GBDT tabular accuracy with LLM text features?",
+    "connections": [
+      "decision-trees",
+      "gradient-descent",
+      "supervised-learning"
+    ]
+  },
+  {
+    "year": 2001,
+    "slug": "viola-jones-cascaded-detection",
+    "title": "Cascaded Real-Time Feature Classifiers",
+    "group": "Foundations and Theory",
+    "tags": [
+      "efficiency",
+      "classification",
+      "systems"
+    ],
+    "citation": "Viola & Jones (2001), Rapid Object Detection using a Boosted Cascade of Simple Features, CVPR 2001",
+    "source_url": "https://doi.org/10.1109/CVPR.2001.990517",
+    "definition": "An attentional cascade architecture that applies cheap early-exit classifiers to reject easy negatives quickly and reserves heavy computation for hard ambiguous inputs.",
+    "significance": "While famous for real-time face detection, the cascaded early-exit principle now reappears across modern LLM routing, speculative decoding, and tiered safety guardrails.",
+    "open_question": "How well can learned confidence cascades route easy queries to small LLMs without losing frontier-model accuracy on subtle edge cases?",
+    "connections": [
+      "classification-algorithms",
+      "llm-inference",
+      "efficient-attention"
+    ]
+  },
+  {
+    "year": 2002,
+    "slug": "structured-perceptron",
+    "title": "Structured Perceptron and Averaged Perceptron",
+    "group": "Training and Optimization",
+    "tags": [
+      "nlp",
+      "sequence-labeling",
+      "optimization"
+    ],
+    "citation": "Collins (2002), Discriminative Training Methods for Hidden Markov Models: Theory and Experiments with Perceptron Algorithms, EMNLP 2002",
+    "source_url": "https://aclanthology.org/W02-1001/",
+    "definition": "A fast online discriminative training algorithm for structured output models (taggers, parsers) that updates feature weights whenever Viterbi decoding disagrees with the gold structure.",
+    "significance": "Collins's averaged structured perceptron provided a remarkably simple, partition-function-free alternative to CRFs that dominated NLP tagging and parsing for a decade.",
+    "open_question": "What online margin-based structured updates remain useful for sequence-level LLM reranking?",
+    "connections": [
+      "conditional-random-fields",
+      "hidden-markov-models",
+      "parsing"
+    ]
+  },
+  {
+    "year": 2002,
+    "slug": "contrastive-divergence",
+    "title": "Contrastive Divergence",
+    "group": "Training and Optimization",
+    "tags": [
+      "training",
+      "generative",
+      "probabilistic"
+    ],
+    "citation": "Hinton (2002), Training Products of Experts by Minimizing Contrastive Divergence, Neural Computation 14(8):1771\u20131800",
+    "source_url": "https://doi.org/10.1162/089976602760128018",
+    "definition": "An approximate gradient method for energy-based models that replaces intractable equilibrium MCMC sampling with a few steps of Gibbs sampling initialized at the training data.",
+    "significance": "Made training Restricted Boltzmann Machines computationally feasible, directly catalyzing the 2006 deep-belief-network breakthrough that reignited neural network research.",
+    "open_question": "How do modern score-matching and flow-matching objectives compare theoretically to short-run contrastive divergence?",
+    "connections": [
+      "restricted-boltzmann-machines",
+      "boltzmann-machine",
+      "markov-chain-monte-carlo"
+    ]
+  },
+  {
+    "year": 2002,
+    "slug": "kernel-methods-and-rkhs",
+    "title": "Reproducing Kernel Hilbert Spaces in ML",
+    "group": "Foundations and Theory",
+    "tags": [
+      "foundations",
+      "theory"
+    ],
+    "citation": "Sch\u00f6lkopf & Smola (2002), Learning with Kernels: Support Vector Machines, Regularization, Optimization, and Beyond, MIT Press",
+    "source_url": "https://mitpress.mit.edu/9780262536578/learning-with-kernels/",
+    "definition": "The functional-analytic framework characterizing positive-definite kernel functions as inner products in high-dimensional Hilbert spaces, unifying SVMs, Gaussian processes, and kernel PCA.",
+    "significance": "Established the mathematical toolkit of statistical learning in the 2000s and later re-emerged in deep learning theory through the Neural Tangent Kernel (NTK) and kernel interpretations of attention.",
+    "open_question": "Where does the kernel (lazy) regime break down in favor of active feature learning during LLM training?",
+    "connections": [
+      "support-vector-machine",
+      "attention",
+      "regularization"
+    ]
+  },
+  {
+    "year": 2003,
+    "slug": "latent-dirichlet-allocation",
+    "title": "Latent Dirichlet Allocation (Topic Modeling)",
+    "group": "Representations",
+    "tags": [
+      "nlp",
+      "unsupervised",
+      "probabilistic"
+    ],
+    "citation": "Blei, Ng, & Jordan (2003), Latent Dirichlet Allocation, JMLR 3:993\u20131022",
+    "source_url": "https://www.jmlr.org/papers/v3/blei03a.html",
+    "definition": "A three-level hierarchical Bayesian generative model representing each document as a mixture over latent topics, where each topic is a probability distribution over words.",
+    "significance": "LDA became the defining method of probabilistic topic modeling and variational Bayes in NLP, digital humanities, and corpus exploration for over 15 years.",
+    "open_question": "How do neural embedding-based topic models and SAE feature dictionaries compare to LDA for interpretable corpus auditing?",
+    "connections": [
+      "unsupervised-learning",
+      "bag-of-words-tf-idf",
+      "markov-chain-monte-carlo"
+    ]
+  },
+  {
+    "year": 2003,
+    "slug": "phrase-based-statistical-mt",
+    "title": "Phrase-Based Statistical Machine Translation",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "nlp",
+      "translation",
+      "history"
+    ],
+    "citation": "Koehn, Och, & Marcu (2003), Statistical Phrase-Based Translation, HLT-NAACL 2003",
+    "source_url": "https://aclanthology.org/N03-1017/",
+    "definition": "Statistical machine translation translating contiguous multi-word phrases via log-linear feature combinations of translation tables, reordering models, and n-gram language models.",
+    "significance": "Replaced word-based IBM models and served as the dominant production machine translation paradigm (Moses, early Google Translate) until neural seq2seq MT arrived in 2014\u20132016.",
+    "open_question": "Do phrase-table constraints or lexicon memories still help neural MT on extremely low-resource or technical terminology domains?",
+    "connections": [
+      "machine-translation",
+      "n-gram-language-models",
+      "beam-search"
+    ]
+  },
+  {
+    "year": 2003,
+    "slug": "minimum-error-rate-training",
+    "title": "Minimum Error Rate Training (MERT)",
+    "group": "Training and Optimization",
+    "tags": [
+      "optimization",
+      "nlp",
+      "evaluation"
+    ],
+    "citation": "Och (2003), Minimum Error Rate Training in Statistical Machine Translation, ACL 2003",
+    "source_url": "https://aclanthology.org/P03-1021/",
+    "definition": "A coordinate-ascent optimization method that directly tunes model weights to maximize non-differentiable sequence evaluation metrics such as BLEU over k-best translation lists.",
+    "significance": "Demonstrated the value of optimizing directly for task-level sequence metrics rather than surrogate likelihood\u2014an idea echoed today in sequence-level RL and GRPO.",
+    "open_question": "How closely do modern direct-metric RL objectives avoid overfitting to automatic metrics compared to MERT's BLEU overfitting?",
+    "connections": [
+      "machine-translation",
+      "evaluation-metrics",
+      "policy-gradient-methods"
+    ]
+  },
+  {
+    "year": 2004,
+    "slug": "rouge-summarization-metric",
+    "title": "ROUGE Evaluation Metrics",
+    "group": "Evaluation and Interpretability",
+    "tags": [
+      "evaluation",
+      "summarization",
+      "nlp"
+    ],
+    "citation": "Lin (2004), ROUGE: A Package for Automatic Evaluation of Summaries, ACL 2004 Workshop on Text Summarization",
+    "source_url": "https://aclanthology.org/W04-1013/",
+    "definition": "A family of recall-oriented n-gram and longest-common-subsequence overlap metrics (ROUGE-N, ROUGE-L) comparing machine-generated summaries against human reference summaries.",
+    "significance": "ROUGE standardized automatic summarization evaluation for two decades before neural semantic metrics (BERTScore) and LLM-as-a-judge highlighted its blindness to paraphrasing and factual errors.",
+    "open_question": "What reference-free faithfulness and salience metrics best replace ROUGE for evaluating modern LLM summarization?",
+    "connections": [
+      "summarization",
+      "evaluation-metrics",
+      "factuality"
+    ]
+  },
+  {
+    "year": 2004,
+    "slug": "max-margin-markov-networks",
+    "title": "Max-Margin Structured Prediction (M3N)",
+    "group": "Foundations and Theory",
+    "tags": [
+      "foundations",
+      "sequence-labeling",
+      "optimization"
+    ],
+    "citation": "Taskar, Guestrin, & Koller (2004), Max-Margin Markov Networks, NeurIPS 2003 / 2004",
+    "source_url": "https://papers.nips.cc/paper/2003/hash/878d5691c824ee2bbf77aebdc7e67c98-Abstract.html",
+    "definition": "Structured prediction models that generalize support vector machine margin maximization to exponentially large structured output spaces such as sequences and parse trees.",
+    "significance": "Bridged graphical models and large-margin learning (alongside Structural SVMs), shaping structured NLP before end-to-end neural decoders.",
+    "open_question": "Are margin-based structured losses useful when fine-tuning LLMs for structured JSON or graph generation?",
+    "connections": [
+      "support-vector-machine",
+      "conditional-random-fields",
+      "parsing"
+    ]
+  },
+  {
+    "year": 2004,
+    "slug": "spectral-clustering-and-graph-laplacians",
+    "title": "Spectral Graph Methods and Label Propagation",
+    "group": "Foundations and Theory",
+    "tags": [
+      "unsupervised",
+      "foundations",
+      "graphs"
+    ],
+    "citation": "Zhou, Bousquet, Lal, Weston, & Sch\u00f6lkopf (2004), Learning with Local and Global Consistency, NeurIPS 2003 / 2004",
+    "source_url": "https://papers.nips.cc/paper/2003/hash/87682805257e619d49b8e0dfdc14affa-Abstract.html",
+    "definition": "Semi-supervised and clustering algorithms that exploit the eigenvectors of graph similarity Laplacians to propagate labels and discover non-convex clusters.",
+    "significance": "Showed how unlabeled data geometry can dramatically improve classification via graph smoothness, laying groundwork for later Graph Neural Networks.",
+    "open_question": "How can graph-based spectral clustering over dense LLM embeddings improve large-scale corpus deduplication and topic discovery?",
+    "connections": [
+      "unsupervised-learning",
+      "dimensionality-reduction",
+      "dense-retrieval"
+    ]
+  },
+  {
+    "year": 2005,
+    "slug": "minimum-spanning-tree-dependency-parsing",
+    "title": "Graph-Based MST Dependency Parsing",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "nlp",
+      "syntax"
+    ],
+    "citation": "McDonald, Pereira, Ribarov, & Haji\u010d (2005), Non-projective Dependency Parsing using Spanning Tree Algorithms, HLT-EMNLP 2005",
+    "source_url": "https://aclanthology.org/H05-1066/",
+    "definition": "Formulating dependency parsing as finding the maximum spanning tree (via Chu-Liu-Edmonds) over a complete directed graph of word-pair edge scores.",
+    "significance": "Enabled exact, fast non-projective dependency parsing for free-word-order languages and established the graph-based paradigm later supercharged by neural biaffine scorers.",
+    "open_question": "How do non-projective cross-lingual dependencies challenge strictly sequential autoregressive models?",
+    "connections": [
+      "dependency-parsing",
+      "parsing",
+      "multilingual-models"
+    ]
+  },
+  {
+    "year": 2005,
+    "slug": "score-matching",
+    "title": "Score Matching",
+    "group": "Training and Optimization",
+    "tags": [
+      "generative",
+      "probabilistic",
+      "foundations"
+    ],
+    "citation": "Hyv\u00e4rinen (2005), Estimation of Non-Normalized Statistical Models by Score Matching, JMLR 6:695\u2013709",
+    "source_url": "https://www.jmlr.org/papers/v6/hyvarinen05a.html",
+    "definition": "A method for estimating unnormalized probability densities by matching the gradient of the log-density (the score function) without ever computing the intractable partition function.",
+    "significance": "Originally a statistical estimation technique for energy models, denoising score matching became the mathematical engine behind modern score-based diffusion generative models.",
+    "open_question": "How effectively can discrete score matching rival autoregressive next-token likelihood for discrete language modeling?",
+    "connections": [
+      "boltzmann-machine",
+      "autoencoders",
+      "loss-functions"
+    ]
+  },
+  {
+    "year": 2005,
+    "slug": "hierarchical-softmax",
+    "title": "Hierarchical Softmax for Large Vocabularies",
+    "group": "Training and Optimization",
+    "tags": [
+      "language-modeling",
+      "efficiency",
+      "nlp"
+    ],
+    "citation": "Morin & Bengio (2005), Hierarchical Probabilistic Neural Network Language Model, AISTATS 2005",
+    "source_url": "https://proceedings.mlr.press/r5/morin05a.html",
+    "definition": "Factorizing the output softmax over a binary tree of vocabulary words so computing next-word probabilities scales as O(log V) rather than O(V).",
+    "significance": "Removed a major computational bottleneck in early neural language models and Word2Vec before subword BPE vocabularies and GPU tensor cores made full softmax tractable.",
+    "open_question": "As multilingual and multimodal vocabularies expand beyond 250k tokens, will structured output factorizations return for efficiency?",
+    "connections": [
+      "language-modeling",
+      "word-embeddings",
+      "cross-entropy"
+    ]
+  },
+  {
+    "year": 2006,
+    "slug": "connectionist-temporal-classification",
+    "title": "Connectionist Temporal Classification (CTC)",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "speech",
+      "sequence-modeling",
+      "training"
+    ],
+    "citation": "Graves, Fern\u00e1ndez, Gomez, & Schmidhuber (2006), Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks, ICML 2006",
+    "source_url": "https://doi.org/10.1145/1143844.1143891",
+    "definition": "A sequence alignment loss using a special blank token and dynamic programming to train neural networks directly on unsegmented input-output sequence pairs of differing lengths.",
+    "significance": "Eliminated forced frame-level phonetic alignments in speech recognition and handwriting OCR, paving the way for end-to-end neural ASR.",
+    "open_question": "When does non-autoregressive CTC decoding beat autoregressive encoder-decoder ASR on streaming latency?",
+    "connections": [
+      "speech-recognition",
+      "recurrent-neural-networks",
+      "lstm"
+    ]
+  },
+  {
+    "year": 2006,
+    "slug": "deep-belief-networks",
+    "title": "Deep Belief Networks and Layerwise Pretraining",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "history",
+      "deep-learning"
+    ],
+    "citation": "Hinton, Osindero, & Teh (2006), A Fast Learning Algorithm for Deep Belief Nets, Neural Computation 18(7):1527\u20131554",
+    "source_url": "https://doi.org/10.1162/neco.2006.18.7.1527",
+    "definition": "Multi-layer generative neural networks constructed by greedily stacking Restricted Boltzmann Machines pretrained unsupervised layer by layer before supervised fine-tuning.",
+    "significance": "Broke the decade-long belief that deep neural networks could not be trained effectively, launching the modern 'deep learning' brand and wave of research.",
+    "open_question": "Are there regimes where layerwise progressive growing still reduces total pretraining FLOPs for large Transformers?",
+    "connections": [
+      "restricted-boltzmann-machines",
+      "deep-learning",
+      "pretraining"
+    ]
+  },
+  {
+    "year": 2006,
+    "slug": "monte-carlo-tree-search-uct",
+    "title": "Monte Carlo Tree Search (UCT)",
+    "group": "Generation and Control",
+    "tags": [
+      "search",
+      "rl",
+      "reasoning"
+    ],
+    "citation": "Kocsis & Szepesv\u00e1ri (2006), Bandit Based Monte-Carlo Planning, ECML 2006",
+    "source_url": "https://doi.org/10.1007/11871842_29",
+    "definition": "A best-first asymmetric tree search algorithm that balances exploration and exploitation via Upper Confidence Bounds applied to Trees (UCT) combined with random or learned rollouts.",
+    "significance": "Transformed computer Go, powered AlphaGo and AlphaZero, and now underpins verifier-guided test-time search in math and coding LLMs.",
+    "open_question": "When does MCTS over LLM reasoning steps outperform simpler parallel best-of-N sampling at fixed inference compute?",
+    "connections": [
+      "tree-of-thoughts",
+      "reinforcement-learning",
+      "beam-search"
+    ]
+  },
+  {
+    "year": 2007,
+    "slug": "open-information-extraction",
+    "title": "Open Information Extraction (OpenIE)",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "nlp",
+      "knowledge",
+      "extraction"
+    ],
+    "citation": "Banko, Cafarella, Soderland, Broadhead, & Etzioni (2007), Open Information Extraction from the Web, IJCAI 2007",
+    "source_url": "https://www.ijcai.org/Proceedings/07/Papers/429.pdf",
+    "definition": "Extracting domain-independent relational tuples `(subject, relation, object)` directly from web text without a predefined ontology or relation schema.",
+    "significance": "Shifted information extraction from narrow hand-annotated relation schemas to web-scale knowledge harvesting, anticipating LLM-driven open knowledge graph construction.",
+    "open_question": "How can open relation tuples extracted by LLMs be canonicalized reliably into structured Wikidata-like graphs?",
+    "connections": [
+      "entity-linking",
+      "named-entity-recognition",
+      "semantic-role-labeling"
+    ]
+  },
+  {
+    "year": 2007,
+    "slug": "random-fourier-features",
+    "title": "Random Fourier Features for Kernel Approximation",
+    "group": "Foundations and Theory",
+    "tags": [
+      "foundations",
+      "efficiency",
+      "theory"
+    ],
+    "citation": "Rahimi & Recht (2007), Random Features for Large-Scale Kernel Machines, NeurIPS 2007",
+    "source_url": "https://papers.nips.cc/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html",
+    "definition": "Mapping data into a randomized low-dimensional trigonometric feature space whose inner products approximate shift-invariant kernels in linear time.",
+    "significance": "Winner of the NeurIPS 2017 Test-of-Time Award; later directly inspired FAVOR+ random-feature approximations of linear-time Transformer attention (Performer).",
+    "open_question": "Why do random-feature linear attention approximations still trail exact softmax attention on sharp associative recall?",
+    "connections": [
+      "efficient-attention",
+      "support-vector-machine",
+      "dimensionality-reduction"
+    ]
+  },
+  {
+    "year": 2007,
+    "slug": "semantic-hashing",
+    "title": "Semantic Hashing",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "retrieval",
+      "representation",
+      "efficiency"
+    ],
+    "citation": "Salakhutdinov & Hinton (2007/2009), Semantic Hashing, SIGIR 2007 Workshop / Int. J. Approximate Reasoning 50(7):969\u2013978",
+    "source_url": "https://doi.org/10.1016/j.ijar.2008.11.006",
+    "definition": "Using deep autoencoders to map documents into compact binary memory addresses so semantically similar texts can be retrieved in constant time via Hamming-ball lookup.",
+    "significance": "Early neural precursor to modern dense retrieval and binary vector quantization used in billion-scale RAG vector databases.",
+    "open_question": "How many bits per embedding dimension are strictly necessary for lossless billion-scale semantic retrieval?",
+    "connections": [
+      "dense-retrieval",
+      "autoencoders",
+      "quantization"
+    ]
+  },
+  {
+    "year": 2008,
+    "slug": "t-sne-visualization",
+    "title": "t-Distributed Stochastic Neighbor Embedding (t-SNE)",
+    "group": "Representations",
+    "tags": [
+      "representation",
+      "visualization",
+      "unsupervised"
+    ],
+    "citation": "van der Maaten & Hinton (2008), Visualizing Data using t-SNE, JMLR 9:2579\u20132605",
+    "source_url": "https://www.jmlr.org/papers/v9/vandermaaten08a.html",
+    "definition": "A nonlinear dimensionality reduction technique that minimizes KL divergence between pairwise Gaussian neighborhood probabilities in high dimensions and heavy-tailed Student-t probabilities in 2D/3D.",
+    "significance": "Became the standard visualization method for inspecting learned neural representations, word embeddings, and feature clusters.",
+    "open_question": "How can low-dimensional visualizations avoid misleading viewers about global distances and density in high-dimensional LLM embeddings?",
+    "connections": [
+      "dimensionality-reduction",
+      "word-embeddings",
+      "unsupervised-learning"
+    ]
+  },
+  {
+    "year": 2008,
+    "slug": "unified-multitask-nlp-collobert-weston",
+    "title": "Unified Multitask Neural NLP",
+    "group": "Training and Optimization",
+    "tags": [
+      "nlp",
+      "transfer-learning",
+      "history"
+    ],
+    "citation": "Collobert & Weston (2008), A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning, ICML 2008",
+    "source_url": "https://doi.org/10.1145/1390156.1390177",
+    "definition": "A single shared neural network trained jointly with semi-supervised language-modeling embeddings across POS tagging, chunking, NER, and semantic role labeling without task-specific feature engineering.",
+    "significance": "Winner of the ICML 2018 Test-of-Time Award; pioneered the paradigm of 'NLP almost from scratch' via unsupervised word embeddings plus shared neural backbones.",
+    "open_question": "What causes negative interference versus positive transfer when jointly training a single model across dozens of heterogeneous tasks?",
+    "connections": [
+      "transfer-learning",
+      "word-embeddings",
+      "pretraining",
+      "natural-language-processing"
+    ]
+  },
+  {
+    "year": 2008,
+    "slug": "crowdsourced-nlp-annotation",
+    "title": "Crowdsourced Linguistic Annotation",
+    "group": "Data and Society",
+    "tags": [
+      "data",
+      "evaluation",
+      "nlp"
+    ],
+    "citation": "Snow, O'Connor, Jurafsky, & Ng (2008), Cheap and Fast\u2014But is it Good? Evaluating Non-Expert Annotations for Natural Language Tasks, EMNLP 2008",
+    "source_url": "https://aclanthology.org/D08-1027/",
+    "definition": "Using aggregated non-expert crowd workers (e.g., Mechanical Turk) with bias-correction models to produce large-scale labeled NLP datasets at a fraction of expert annotation cost.",
+    "significance": "Enabled the dataset explosion of the 2010s (SQuAD, SNLI, MultiNLI, RLHF preference data) while introducing annotator-artifact and label-disagreement challenges still active today.",
+    "open_question": "How should benchmark datasets represent legitimate human annotator disagreement rather than collapsing to a single majority-vote label?",
+    "connections": [
+      "training-data",
+      "evaluation-benchmarks",
+      "instruction-tuning"
+    ]
+  },
+  {
+    "year": 2009,
+    "slug": "imagenet-and-benchmark-driven-scaling",
+    "title": "Large-Scale Benchmark Curation (ImageNet Paradigm)",
+    "group": "Data and Society",
+    "tags": [
+      "data",
+      "evaluation",
+      "history"
+    ],
+    "citation": "Deng, Dong, Socher, Li, Li, & Fei-Fei (2009), ImageNet: A Large-Scale Hierarchical Image Database, CVPR 2009",
+    "source_url": "https://doi.org/10.1109/CVPR.2009.5206848",
+    "definition": "Constructing massive, hierarchically structured, publicly benchmarked datasets to catalyze algorithmic breakthroughs and transfer learning across an entire AI subfield.",
+    "significance": "Anchored on WordNet's lexical hierarchy, ImageNet demonstrated that massive labeled datasets paired with GPU compute could unlock deep neural networks\u2014a blueprint later adapted to NLP and multimodal foundation models.",
+    "open_question": "What dynamic, contamination-resistant benchmark paradigms can play ImageNet's catalytic role for frontier reasoning agents?",
+    "connections": [
+      "training-data",
+      "evaluation-benchmarks",
+      "convolutional-neural-networks"
+    ]
+  },
+  {
+    "year": 2009,
+    "slug": "curriculum-learning",
+    "title": "Curriculum Learning",
+    "group": "Training and Optimization",
+    "tags": [
+      "training",
+      "optimization",
+      "data"
+    ],
+    "citation": "Bengio, Louradour, Collobert, & Weston (2009), Curriculum Learning, ICML 2009",
+    "source_url": "https://doi.org/10.1145/1553374.1553380",
+    "definition": "Training models by ordering examples from simpler to more complex\u2014mirroring human pedagogy\u2014to accelerate convergence and guide non-convex optimization toward better minima.",
+    "significance": "Modernized in frontier LLM pretraining as data-mixing schedules, mid-training annealing on high-quality math/code, and progressive context-length extension.",
+    "open_question": "How can automated online data curricula dynamically select the highest-value next batch during multi-trillion-token pretraining?",
+    "connections": [
+      "pretraining",
+      "training-data",
+      "optimizers"
+    ]
+  },
+  {
+    "year": 2009,
+    "slug": "distant-supervision",
+    "title": "Distant Supervision for Relation Extraction",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "nlp",
+      "data",
+      "knowledge"
+    ],
+    "citation": "Mintz, Bills, Snow, & Jurafsky (2009), Distant Supervision for Relation Extraction without Labeled Data, ACL-IJCNLP 2009",
+    "source_url": "https://aclanthology.org/P09-1113/",
+    "definition": "Automatically generating noisy training labels by aligning existing knowledge-base triples (e.g., Freebase/Wikidata) with sentences mentioning both entities in large unlabeled text corpora.",
+    "significance": "Unlocked large-scale relation extraction without manual sentence annotation and anticipated modern weak-supervision and synthetic-data pipelines.",
+    "open_question": "How can distant supervision and synthetic data generation be combined to keep factual knowledge graphs fresh?",
+    "connections": [
+      "entity-linking",
+      "named-entity-recognition",
+      "training-data"
+    ]
+  },
+  {
+    "year": 2010,
+    "slug": "rnn-language-models-mikolov",
+    "title": "Recurrent Neural Network Language Models (RNNLM)",
+    "group": "Architectures",
+    "tags": [
+      "language-modeling",
+      "architecture",
+      "history"
+    ],
+    "citation": "Mikolov, Karafi\u00e1t, Burget, \u010cernock\u00fd, & Khudanpur (2010), Recurrent Neural Network Based Language Model, INTERSPEECH 2010",
+    "source_url": "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html",
+    "definition": "Applying recurrent hidden states to word-level language modeling so predictions condition on arbitrarily long preceding contexts rather than a fixed n-gram window.",
+    "significance": "Cut speech-recognition perplexity dramatically over interpolated Kneser-Ney n-grams and established neural sequence models as the successor to count-based language modeling.",
+    "open_question": "What lessons from RNNLM hidden-state compression inform modern linear-time recurrent LLMs?",
+    "connections": [
+      "recurrent-neural-networks",
+      "language-modeling",
+      "n-gram-language-models"
+    ]
+  },
+  {
+    "year": 2010,
+    "slug": "glorot-xavier-initialization",
+    "title": "Variance-Preserving Weight Initialization (Glorot/He)",
+    "group": "Training and Optimization",
+    "tags": [
+      "training",
+      "optimization",
+      "architecture"
+    ],
+    "citation": "Glorot & Bengio (2010), Understanding the Difficulty of Training Deep Feedforward Neural Networks, AISTATS 2010",
+    "source_url": "https://proceedings.mlr.press/v9/glorot10a.html",
+    "definition": "Principled initialization schemes that scale initial layer weights inversely with fan-in and fan-out so forward activations and backward gradients neither vanish nor explode across depth.",
+    "significance": "Solved one of the core obstacles to training deep networks from scratch and evolved into Maximal Update Parameterization (muP) for width-transferable LLM hyperparameter scaling.",
+    "open_question": "Can initialization and parameterization theory completely eliminate per-scale hyperparameter tuning for trillion-parameter models?",
+    "connections": [
+      "deep-learning",
+      "backpropagation",
+      "activation-functions"
+    ]
+  },
+  {
+    "year": 2010,
+    "slug": "distributional-semantics-matrices",
+    "title": "Vector Space Models of Distributional Semantics",
+    "group": "Representations",
+    "tags": [
+      "representation",
+      "nlp",
+      "semantics"
+    ],
+    "citation": "Turney & Pantel (2010), From Frequency to Meaning: Vector Space Models of Semantics, JAIR 37:141\u2013188",
+    "source_url": "https://doi.org/10.1613/jair.2934",
+    "definition": "A unified survey and taxonomy of term-document, word-context, and pair-pattern vector representations grounded in Harris's distributional hypothesis.",
+    "significance": "Codified PPMI, LSA, and distributional similarity right before dense neural embeddings (Word2Vec, GloVe) were shown to implicitly factorize shifted PPMI matrices.",
+    "open_question": "What semantic phenomena (negation, quantifiers, entailment) remain fundamentally awkward to express in purely distributional vector spaces?",
+    "connections": [
+      "word-embeddings",
+      "bag-of-words-tf-idf",
+      "dimensionality-reduction"
+    ]
+  },
+  {
+    "year": 2011,
+    "slug": "adagrad-adaptive-gradients",
+    "title": "Adaptive Subgradient Optimization (AdaGrad)",
+    "group": "Training and Optimization",
+    "tags": [
+      "optimization",
+      "training"
+    ],
+    "citation": "Duchi, Hazan, & Singer (2011), Adaptive Subgradient Methods for Online Learning and Stochastic Optimization, JMLR 12:2121\u20132159",
+    "source_url": "https://www.jmlr.org/papers/v12/duchi11a.html",
+    "definition": "An online optimization algorithm that scales each parameter's learning rate inversely with the square root of the sum of its past squared gradients, favoring rare informative features.",
+    "significance": "Pioneered per-parameter adaptive learning rates\u2014especially impactful for sparse NLP features\u2014and directly inspired RMSProp, Adam, and AdamW.",
+    "open_question": "Why do per-parameter diagonal preconditioners work so well on Zipfian language token distributions?",
+    "connections": [
+      "optimizers",
+      "gradient-descent",
+      "training-data"
+    ]
+  },
+  {
+    "year": 2011,
+    "slug": "recursive-neural-tensor-networks",
+    "title": "Recursive Neural Networks for Compositional Semantics",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "nlp",
+      "semantics"
+    ],
+    "citation": "Socher, Lin, Ng, & Manning (2011), Parsing Natural Scenes and Natural Language with Recursive Neural Networks, ICML 2011",
+    "source_url": "https://icml.cc/2011/papers/125_icmlpaper.pdf",
+    "definition": "Tree-structured neural networks that recursively compose phrase vectors bottom-up along a syntactic parse tree using shared composition weights.",
+    "significance": "Explored explicit syntactic compositionality in neural NLP (later yielding Tree-LSTMs and the Stanford Sentiment Treebank) before attention showed soft latent composition could scale without gold trees.",
+    "open_question": "Do flat Transformers ever truly match tree-structured inductive biases on deep recursive out-of-distribution generalization?",
+    "connections": [
+      "constituency-parsing",
+      "sentiment-analysis",
+      "recurrent-neural-networks"
+    ]
+  },
+  {
+    "year": 2011,
+    "slug": "brown-clusters-and-semi-supervised-nlp",
+    "title": "Unsupervised Word Representations for Semi-Supervised NLP",
+    "group": "Representations",
+    "tags": [
+      "representation",
+      "nlp",
+      "transfer-learning"
+    ],
+    "citation": "Turian, Ratinov, & Bengio (2010/2011), Word Representations: A Simple and General Method for Semi-Supervised Learning, ACL 2010 / 2011 benchmark wave",
+    "source_url": "https://aclanthology.org/P10-1040/",
+    "definition": "Systematically evaluating unsupervised word representations (Brown hierarchical clusters, Collobert-Weston, HLBL embeddings) as drop-in features for supervised NLP tasks.",
+    "significance": "Demonstrated across NER and chunking that unsupervised pretraining on raw text reliably improves supervised NLP\u2014bridging discrete clustering and dense neural embeddings.",
+    "open_question": "Can discrete hierarchical word/concept clusterings still aid interpretability and efficient routing inside LLMs?",
+    "connections": [
+      "word-embeddings",
+      "named-entity-recognition",
+      "transfer-learning"
+    ]
+  },
+  {
+    "year": 2012,
+    "slug": "alexnet-gpu-deep-learning",
+    "title": "GPU-Accelerated Deep Learning (AlexNet)",
+    "group": "Foundations and Theory",
+    "tags": [
+      "deep-learning",
+      "systems",
+      "history"
+    ],
+    "citation": "Krizhevsky, Sutskever, & Hinton (2012), ImageNet Classification with Deep Convolutional Neural Networks, NeurIPS 2012",
+    "source_url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+    "definition": "Training an 8-layer deep convolutional network with ReLU activations, dropout, and data augmentation across CUDA GPUs to win ImageNet by a massive margin.",
+    "significance": "Widely regarded as the watershed moment of modern AI: proved that scaling deep neural networks with GPU compute and large datasets decisively beats hand-engineered pipelines.",
+    "open_question": "How tightly coupled are modern AI architectural winners to GPU/accelerator hardware design ('the hardware lottery')?",
+    "connections": [
+      "deep-learning",
+      "convolutional-neural-networks",
+      "activation-functions",
+      "dropout"
+    ]
+  },
+  {
+    "year": 2012,
+    "slug": "winograd-schema-challenge",
+    "title": "Winograd Schema Challenge",
+    "group": "Evaluation and Interpretability",
+    "tags": [
+      "evaluation",
+      "commonsense",
+      "nlp"
+    ],
+    "citation": "Levesque, Davis, & Morgenstern (2012), The Winograd Schema Challenge, KR 2012",
+    "source_url": "https://cdn.aaai.org/ocs/index.php/KR/KR12/paper/view/4492",
+    "definition": "A commonsense reasoning benchmark consisting of minimal pairs of ambiguous pronoun-resolution sentences whose correct referent flips when a single word changes.",
+    "significance": "Proposed as a rigorous alternative to the Turing Test resistant to simple statistical co-occurrence, spurring commonsense benchmarks (WinoGrande) until large pretrained Transformers reached near-human accuracy.",
+    "open_question": "What post-Winograd benchmarks reliably separate genuine causal world models from sophisticated textual pattern matching?",
+    "connections": [
+      "coreference-resolution",
+      "evaluation-benchmarks",
+      "natural-language-inference"
+    ]
+  },
+  {
+    "year": 2012,
+    "slug": "hogwild-and-distributed-sgd",
+    "title": "Distributed Large-Scale Neural Training (DistBelief / Downpour SGD)",
+    "group": "Training and Optimization",
+    "tags": [
+      "systems",
+      "optimization",
+      "scaling"
+    ],
+    "citation": "Dean et al. (2012), Large Scale Distributed Deep Networks, NeurIPS 2012",
+    "source_url": "https://papers.nips.cc/paper/2012/hash/6aca97005c68f1206823815f66102863-Abstract.html",
+    "definition": "Scaling neural network training across clusters of machines using parameter servers, model parallelism, and asynchronous or synchronous distributed SGD.",
+    "significance": "Laid the distributed systems foundation for multi-thousand-accelerator pretraining frameworks (Megatron-LM, FSDP, ZeRO) used to train frontier LLMs.",
+    "open_question": "Can low-communication decentralized or asynchronous training (like DiLoCo) match tightly coupled datacenter clusters at frontier scale?",
+    "connections": [
+      "gradient-descent",
+      "pretraining",
+      "scaling-laws"
+    ]
+  },
+  {
+    "year": 2013,
+    "slug": "variational-autoencoders",
+    "title": "Variational Autoencoders (VAE) & Reparameterization Trick",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "generative",
+      "probabilistic"
+    ],
+    "citation": "Kingma & Welling (2013/2014), Auto-Encoding Variational Bayes, ICLR 2014 (arXiv:1312.6114)",
+    "source_url": "https://arxiv.org/abs/1312.6114",
+    "definition": "A deep latent-variable generative model trained by maximizing the Evidence Lower Bound (ELBO) using amortized variational inference and the reparameterization trick for low-variance gradients.",
+    "significance": "Unified deep neural networks with Bayesian variational inference; VAE latent spaces remain central to latent diffusion models and continuous-latent generative modeling.",
+    "open_question": "Can continuous VAE or VQ-VAE bottlenecks unlock faster, higher-level semantic planning in language models?",
+    "connections": [
+      "autoencoders",
+      "unsupervised-learning",
+      "loss-functions"
+    ]
+  },
+  {
+    "year": 2013,
+    "slug": "deep-q-networks",
+    "title": "Deep Q-Networks (DQN) and Experience Replay",
+    "group": "Training and Optimization",
+    "tags": [
+      "rl",
+      "deep-learning",
+      "history"
+    ],
+    "citation": "Mnih et al. (2013/2015), Playing Atari with Deep Reinforcement Learning, NeurIPS 2013 Workshop / Nature 2015",
+    "source_url": "https://arxiv.org/abs/1312.5602",
+    "definition": "Combining deep convolutional value approximation with experience replay buffers and target networks to learn control policies directly from raw high-dimensional sensory inputs.",
+    "significance": "Launched the modern deep reinforcement learning era by stabilizing off-policy TD learning with deep neural networks.",
+    "open_question": "How can off-policy experience replay be harnessed effectively for long-horizon LLM agent training without distribution collapse?",
+    "connections": [
+      "reinforcement-learning",
+      "temporal-difference-learning",
+      "convolutional-neural-networks"
+    ]
+  },
+  {
+    "year": 2013,
+    "slug": "adversarial-examples",
+    "title": "Adversarial Examples in Neural Networks",
+    "group": "Alignment and Safety",
+    "tags": [
+      "safety",
+      "robustness",
+      "security"
+    ],
+    "citation": "Szegedy et al. (2013/2014), Intriguing Properties of Neural Networks, ICLR 2014 (arXiv:1312.6199)",
+    "source_url": "https://arxiv.org/abs/1312.6199",
+    "definition": "Imperceptible or seemingly benign input perturbations crafted to cause high-confidence misclassification or misbehavior in neural networks, often transferring across distinct models.",
+    "significance": "Exposed deep fragility in neural decision boundaries and initiated adversarial robustness research\u2014now directly mirrored by discrete adversarial suffixes (GCG) and jailbreaks in LLMs.",
+    "open_question": "Is adversarial robustness fundamentally achievable for open-domain language models, or are worst-case adversarial inputs inevitable in high dimensions?",
+    "connections": [
+      "prompt-injection",
+      "red-teaming",
+      "deep-learning"
+    ]
+  },
+  {
+    "year": 2014,
+    "slug": "adam-optimizer",
+    "title": "Adam Optimizer",
+    "group": "Training and Optimization",
+    "tags": [
+      "optimization",
+      "training"
+    ],
+    "citation": "Kingma & Ba (2014/2015), Adam: A Method for Stochastic Optimization, ICLR 2015 (arXiv:1412.6980)",
+    "source_url": "https://arxiv.org/abs/1412.6980",
+    "definition": "An adaptive first-order optimizer combining bias-corrected exponential moving averages of first moments (momentum) and second moments (uncentered variance) for every parameter.",
+    "significance": "One of the most cited papers in all of science; together with its decoupled weight-decay variant AdamW (2017), Adam became the universal default optimizer for deep learning and LLMs.",
+    "open_question": "Why does Adam outperform SGD so dramatically on Transformer architectures compared to convolutional vision networks?",
+    "connections": [
+      "optimizers",
+      "gradient-descent",
+      "regularization"
+    ]
+  },
+  {
+    "year": 2014,
+    "slug": "glove-global-vectors",
+    "title": "GloVe (Global Vectors for Word Representation)",
+    "group": "Representations",
+    "tags": [
+      "representation",
+      "nlp"
+    ],
+    "citation": "Pennington, Socher, & Manning (2014), GloVe: Global Vectors for Word Representation, EMNLP 2014",
+    "source_url": "https://aclanthology.org/D14-1162/",
+    "definition": "A log-bilinear regression model that learns dense word vectors directly from global corpus word-word co-occurrence count ratios.",
+    "significance": "Bridged global matrix factorization methods (LSA) with local context-window prediction (Word2Vec), providing a widely used static embedding standard across 2010s NLP.",
+    "open_question": "Where do ultra-fast static embeddings like GloVe or Model2Vec still offer practical value in lightweight retrieval and edge NLP?",
+    "connections": [
+      "word-embeddings",
+      "dimensionality-reduction",
+      "natural-language-processing"
+    ]
+  },
+  {
+    "year": 2014,
+    "slug": "neural-turing-machines",
+    "title": "Neural Turing Machines and Differentiable Memory",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "memory",
+      "reasoning"
+    ],
+    "citation": "Graves, Wayne, & Danihelka (2014), Neural Turing Machines, arXiv:1410.5401",
+    "source_url": "https://arxiv.org/abs/1410.5401",
+    "definition": "Neural architectures coupling a controller network to an external differentiable read-write memory matrix accessed via soft content-based and location-based attention heads.",
+    "significance": "Pioneered explicit external memory augmentation and soft key-value addressing in neural networks\u2014concepts echoed in Transformer KV caches, RAG, and test-time memory architectures.",
+    "open_question": "Can differentiable external read-write memories overcome fixed-context limits better than external tool-managed agent memory?",
+    "connections": [
+      "attention",
+      "state-space-models",
+      "language-agents"
+    ]
+  },
+  {
+    "year": 2015,
+    "slug": "diffusion-probabilistic-models",
+    "title": "Diffusion Probabilistic Models",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "generative",
+      "probabilistic"
+    ],
+    "citation": "Sohl-Dickstein, Weiss, Maheswaranathan, & Ganguli (2015), Deep Unsupervised Learning using Nonequilibrium Thermodynamics, ICML 2015",
+    "source_url": "https://arxiv.org/abs/1503.03585",
+    "definition": "Generative models that learn to reverse a gradual Markov noising process, iteratively transforming pure noise into structured data samples.",
+    "significance": "Laid the thermodynamic and variational foundation later scaled by DDPM (2020), Stable Diffusion, and discrete language diffusion models (LLaDA, 2025).",
+    "open_question": "Will discrete diffusion models achieve parity with autoregressive Transformers across both text generation speed and perplexity?",
+    "connections": [
+      "autoencoders",
+      "generative-adversarial-networks",
+      "large-language-diffusion-models"
+    ]
+  },
+  {
+    "year": 2015,
+    "slug": "highway-networks-and-gating",
+    "title": "Highway Networks and Deep Information Flow",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "optimization",
+      "history"
+    ],
+    "citation": "Srivastava, Greff, & Schmidhuber (2015), Training Very Deep Networks, NeurIPS 2015",
+    "source_url": "https://arxiv.org/abs/1507.06228",
+    "definition": "Very deep feedforward architectures using learned LSTM-inspired transform and carry gates to allow unimpeded information and gradient flow across hundreds of layers.",
+    "significance": "First demonstrated training 100+ layer feedforward networks end-to-end, directly preceding ResNet's simplified ungated identity skip connections.",
+    "open_question": "Do learned gated residual highways improve deep Transformer expressivity over plain additive residual streams?",
+    "connections": [
+      "residual-networks",
+      "lstm",
+      "deep-learning"
+    ]
+  },
+  {
+    "year": 2015,
+    "slug": "skip-thought-and-universal-sentence-encoders",
+    "title": "Skip-Thought Vectors",
+    "group": "Representations",
+    "tags": [
+      "representation",
+      "pretraining",
+      "nlp"
+    ],
+    "citation": "Kiros et al. (2015), Skip-Thought Vectors, NeurIPS 2015",
+    "source_url": "https://arxiv.org/abs/1506.06726",
+    "definition": "An unsupervised encoder-decoder framework that learns generic sentence embeddings by training an encoder to predict the immediately preceding and following sentences in a book corpus.",
+    "significance": "Extended the distributional hypothesis from words to whole sentences and pioneered large-scale BookCorpus unsupervised pretraining for downstream transfer.",
+    "open_question": "How does discourse-level next-sentence prediction compare to contrastive objectives for long-document embeddings?",
+    "connections": [
+      "sentence-embeddings",
+      "pretraining",
+      "sequence-to-sequence"
+    ]
+  },
+  {
+    "year": 2016,
+    "slug": "layer-normalization",
+    "title": "Layer Normalization",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "optimization"
+    ],
+    "citation": "Ba, Kiros, & Hinton (2016), Layer Normalization, arXiv:1607.06450",
+    "source_url": "https://arxiv.org/abs/1607.06450",
+    "definition": "Normalizing activations across all hidden features of a single token/example independently of batch size, removing BatchNorm's cross-batch dependency.",
+    "significance": "Became an indispensable stabilizing component of every Transformer block (later streamlined into RMSNorm in modern LLMs).",
+    "open_question": "How do LayerNorm/RMSNorm nonlinearities interact with linear feature representations in mechanistic interpretability?",
+    "connections": [
+      "batch-normalization",
+      "transformer",
+      "residual-networks"
+    ]
+  },
+  {
+    "year": 2016,
+    "slug": "wavenet-dilated-causal-convolutions",
+    "title": "Dilated Causal Convolutions (WaveNet)",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "speech",
+      "generation"
+    ],
+    "citation": "van den Oord et al. (2016), WaveNet: A Generative Model for Raw Audio, arXiv:1609.03499",
+    "source_url": "https://arxiv.org/abs/1609.03499",
+    "definition": "An autoregressive generative model over raw audio samples using stacked exponentially dilated causal convolutions to achieve wide receptive fields with parallelizable training.",
+    "significance": "Revolutionized neural text-to-speech naturalness and proved autoregressive generative modeling could operate directly on high-rate continuous/quantized waveforms.",
+    "open_question": "How do modern neural audio codec Transformers compare to continuous flow-matching vocoders in speech synthesis?",
+    "connections": [
+      "text-to-speech",
+      "convolutional-neural-networks",
+      "causal-language-modeling"
+    ]
+  },
+  {
+    "year": 2016,
+    "slug": "concrete-problems-in-ai-safety",
+    "title": "Concrete Problems in AI Safety",
+    "group": "Alignment and Safety",
+    "tags": [
+      "safety",
+      "alignment",
+      "rl"
+    ],
+    "citation": "Amodei, Olah, Steinhardt, Christiano, Schulman, & Man\u00e9 (2016), Concrete Problems in AI Safety, arXiv:1606.06565",
+    "source_url": "https://arxiv.org/abs/1606.06565",
+    "definition": "A foundational technical taxonomy framing AI accident risk around five empirical ML problems: avoiding negative side effects, avoiding reward hacking, scalable oversight, safe exploration, and robustness to distributional shift.",
+    "significance": "Bridged theoretical AI safety concerns with mainstream empirical deep learning and RL, directly catalyzing RLHF, scalable oversight, and modern frontier safety agendas.",
+    "open_question": "Which of the five 2016 concrete safety problems remain farthest from solved in autonomous LLM agents a decade later?",
+    "connections": [
+      "ai-alignment",
+      "reward-hacking",
+      "scalable-oversight"
+    ]
+  },
+  {
+    "year": 2017,
+    "slug": "proximal-policy-optimization",
+    "title": "Proximal Policy Optimization (PPO)",
+    "group": "Training and Optimization",
+    "tags": [
+      "rl",
+      "optimization",
+      "post-training"
+    ],
+    "citation": "Schulman, Wolski, Dhariwal, Radford, & Klimov (2017), Proximal Policy Optimization Algorithms, arXiv:1707.06347",
+    "source_url": "https://arxiv.org/abs/1707.06347",
+    "definition": "A first-order actor-critic policy-gradient algorithm that stabilizes reinforcement learning by clipping the probability ratio between updated and old policies within a trust-region interval.",
+    "significance": "Replaced complex second-order TRPO as the default general-purpose RL algorithm and served as the primary policy optimizer for InstructGPT and early RLHF.",
+    "open_question": "In what LLM post-training settings does a learned value critic (PPO) still outperform critic-free group estimators like GRPO?",
+    "connections": [
+      "policy-gradient-methods",
+      "grpo",
+      "instruction-tuning",
+      "reinforcement-learning"
+    ]
+  },
+  {
+    "year": 2017,
+    "slug": "graph-neural-networks-mpnn",
+    "title": "Graph Neural Networks and Message Passing (MPNN / GCN)",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "graphs",
+      "representation"
+    ],
+    "citation": "Kipf & Welling (2017), Semi-Supervised Classification with Graph Convolutional Networks, ICLR 2017 (arXiv:1609.02907); Gilmer et al. (2017), ICML 2017",
+    "source_url": "https://arxiv.org/abs/1609.02907",
+    "definition": "Neural architectures operating directly on arbitrary graph topologies by iteratively aggregating and transforming representations from neighboring nodes via learned message-passing functions.",
+    "significance": "Unified geometric deep learning across molecules, knowledge graphs, and citation networks; Transformers themselves can be viewed as GNNs over fully connected graphs.",
+    "open_question": "How can GraphRAG and GNN-augmented LLMs best combine relational graph traversal with natural-language reasoning?",
+    "connections": [
+      "self-attention",
+      "entity-linking",
+      "deep-learning"
+    ]
+  },
+  {
+    "year": 2017,
+    "slug": "model-agnostic-meta-learning",
+    "title": "Model-Agnostic Meta-Learning (MAML)",
+    "group": "Training and Optimization",
+    "tags": [
+      "training",
+      "meta-learning",
+      "generalization"
+    ],
+    "citation": "Finn, Abbeel, & Levine (2017), Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks, ICML 2017",
+    "source_url": "https://arxiv.org/abs/1703.03400",
+    "definition": "A bi-level optimization algorithm that learns a parameter initialization explicitly optimized so a few gradient steps on any new task yield strong generalization.",
+    "significance": "Became the canonical optimization-based meta-learning algorithm and directly informed recent test-time training (TTT) architectures that update fast weights during inference.",
+    "open_question": "How does bi-level meta-learning compare to scale-driven in-context learning for rapid test-time adaptation?",
+    "connections": [
+      "metalearning",
+      "in-context-learning",
+      "fine-tuning"
+    ]
+  },
+  {
+    "year": 2018,
+    "slug": "neural-tangent-kernel",
+    "title": "Neural Tangent Kernel (NTK)",
+    "group": "Foundations and Theory",
+    "tags": [
+      "theory",
+      "deep-learning",
+      "optimization"
+    ],
+    "citation": "Jacot, Gabriel, & Hongler (2018), Neural Tangent Kernel: Convergence and Generalization in Neural Networks, NeurIPS 2018",
+    "source_url": "https://arxiv.org/abs/1806.07572",
+    "definition": "An analytical kernel describing gradient-descent training dynamics of infinitely wide neural networks, showing that in the lazy limit training behaves like linear kernel regression.",
+    "significance": "Sparked a wave of rigorous deep learning theory distinguishing the lazy kernel regime from the rich feature-learning regime (muP) essential for real neural representations.",
+    "open_question": "What mathematical framework best captures rich nonlinear feature learning in finite-width Transformers?",
+    "connections": [
+      "deep-learning",
+      "gradient-descent",
+      "overfitting"
+    ]
+  },
+  {
+    "year": 2018,
+    "slug": "lottery-ticket-hypothesis",
+    "title": "The Lottery Ticket Hypothesis",
+    "group": "Training and Optimization",
+    "tags": [
+      "efficiency",
+      "pruning",
+      "theory"
+    ],
+    "citation": "Frankle & Carbin (2018/2019), The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks, ICLR 2019 (arXiv:1803.03635)",
+    "source_url": "https://arxiv.org/abs/1803.03635",
+    "definition": "The empirical observation that dense, randomly initialized neural networks contain sparse subnetworks ('winning tickets') that\u2014when trained in isolation from their original initialization\u2014match the full network's accuracy.",
+    "significance": "Won ICLR 2019 Best Paper and reshaped research on neural pruning, sparse training, and why overparameterization aids optimization.",
+    "open_question": "Why has dynamic sparse training from scratch struggled to match dense pretraining plus post-hoc structured pruning or MoE at LLM scale?",
+    "connections": [
+      "overfitting",
+      "mixture-of-experts",
+      "quantization"
+    ]
+  },
+  {
+    "year": 2018,
+    "slug": "datasheets-for-datasets",
+    "title": "Datasheets for Datasets & Model Cards",
+    "group": "Data and Society",
+    "tags": [
+      "data",
+      "governance",
+      "society"
+    ],
+    "citation": "Gebru et al. (2018/2021), Datasheets for Datasets, Communications of the ACM 64(12):86\u201392 (arXiv:1803.09010)",
+    "source_url": "https://arxiv.org/abs/1803.09010",
+    "definition": "Standardized documentation protocols requiring dataset and model creators to disclose provenance, collection methodology, intended uses, ethical caveats, and known biases.",
+    "significance": "Paired with Model Cards (Mitchell et al., 2019), datasheets established transparency norms adopted across Hugging Face, major AI conferences, and regulatory frameworks.",
+    "open_question": "How can provenance and contamination auditing scale automatically for multi-trillion-token web and synthetic training mixtures?",
+    "connections": [
+      "training-data",
+      "bias",
+      "ai-governance"
+    ]
+  },
+  {
+    "year": 2019,
+    "slug": "double-descent",
+    "title": "Deep Double Descent",
+    "group": "Foundations and Theory",
+    "tags": [
+      "theory",
+      "generalization",
+      "scaling"
+    ],
+    "citation": "Belkin, Hsu, Ma, & Mandal (2019), Reconciling Modern Machine-Learning Practice and the Classical Bias-Variance Trade-off, PNAS 116(32):15849\u201315854; Nakkiran et al. (2019)",
+    "source_url": "https://doi.org/10.1073/pnas.1903070116",
+    "definition": "The phenomenon in which test error initially falls, spikes sharply around the interpolation threshold where a model barely fits training data, and then decreases again as model size or training epochs grow further.",
+    "significance": "Reconciled classical bias-variance theory with the empirical success of massively overparameterized deep networks.",
+    "open_question": "How do double-descent interpolation peaks manifest in multi-epoch LLM pretraining or fine-tuning on noisy preference data?",
+    "connections": [
+      "overfitting",
+      "regularization",
+      "scaling-laws",
+      "grokking"
+    ]
+  },
+  {
+    "year": 2019,
+    "slug": "transformer-xl-and-kv-recurrence",
+    "title": "Segment-Level Recurrence (Transformer-XL)",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "long-context",
+      "attention"
+    ],
+    "citation": "Dai, Yang, Yang, Carbonell, Le, & Salakhutdinov (2019), Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context, ACL 2019",
+    "source_url": "https://aclanthology.org/P19-1285/",
+    "definition": "Extending Transformer context windows beyond fixed segment boundaries by caching hidden states from prior segments and introducing relative positional encodings.",
+    "significance": "Solved context fragmentation in early Transformers and introduced relative positional encoding ideas that led directly to ALiBi and RoPE.",
+    "open_question": "Can segment-level recurrence and compressed memory caches eliminate quadratic attention costs over multi-million-token streams?",
+    "connections": [
+      "positional-encoding",
+      "efficient-attention",
+      "transformer"
+    ]
+  },
+  {
+    "year": 2019,
+    "slug": "multi-query-attention",
+    "title": "Multi-Query and Grouped-Query Attention (MQA / GQA)",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "efficiency",
+      "inference"
+    ],
+    "citation": "Shazeer (2019), Fast Transformer Decoding: One Write-Head is All You Need, arXiv:1911.02150",
+    "source_url": "https://arxiv.org/abs/1911.02150",
+    "definition": "Attention variants that share key and value projection heads across all query heads (MQA) or groups of query heads (GQA) to dramatically shrink KV-cache memory bandwidth during autoregressive decoding.",
+    "significance": "Became an architectural standard across modern open and frontier LLMs (PaLM, Llama 2/3, Mistral, Qwen) to unlock fast long-context serving.",
+    "open_question": "How does Grouped-Query Attention compare to low-rank Multi-Head Latent Attention (MLA) in quality-per-KV-byte?",
+    "connections": [
+      "efficient-attention",
+      "llm-inference",
+      "self-attention"
+    ]
+  },
+  {
+    "year": 2020,
+    "slug": "vision-transformer",
+    "title": "Vision Transformer (ViT)",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "architecture",
+      "vision",
+      "multimodal"
+    ],
+    "citation": "Dosovitskiy et al. (2020/2021), An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, ICLR 2021 (arXiv:2010.11929)",
+    "source_url": "https://arxiv.org/abs/2010.11929",
+    "definition": "Applying a standard Transformer encoder directly to sequences of flattened image patches with minimal vision-specific inductive bias.",
+    "significance": "Unified vision and language under one shared Transformer architecture, making modern native multimodal LLMs straightforward to train.",
+    "open_question": "Will native dynamic-resolution patch tokenization completely replace fixed-grid ViT image encoders in multimodal models?",
+    "connections": [
+      "transformer",
+      "multimodal-models",
+      "convolutional-neural-networks"
+    ]
+  },
+  {
+    "year": 2020,
+    "slug": "contrastive-self-supervised-learning",
+    "title": "Contrastive Self-Supervised Learning (SimCLR / InfoNCE)",
+    "group": "Training and Optimization",
+    "tags": [
+      "representation",
+      "self-supervised",
+      "training"
+    ],
+    "citation": "Chen, Kornblith, Norouzi, & Hinton (2020), A Simple Framework for Contrastive Learning of Visual Representations, ICML 2020 (arXiv:2002.05709)",
+    "source_url": "https://arxiv.org/abs/2002.05709",
+    "definition": "Learning invariant embeddings by pulling augmented views (or positive text pairs) together in representation space while pushing unrelated negative samples apart via the InfoNCE loss.",
+    "significance": "Transformed unsupervised representation learning across vision, audio, and text\u2014powering CLIP, SimCSE sentence embeddings, and modern dense retrievers.",
+    "open_question": "Can non-contrastive joint-embedding predictive architectures (JEPA) avoid the large batch-size and hard-negative bottlenecks of InfoNCE?",
+    "connections": [
+      "self-supervised-learning",
+      "sentence-embeddings",
+      "dense-retrieval",
+      "multimodal-models"
+    ]
+  },
+  {
+    "year": 2020,
+    "slug": "stochastic-weight-averaging-and-zero-sharding",
+    "title": "ZeRO Sharded Data Parallelism",
+    "group": "Training and Optimization",
+    "tags": [
+      "systems",
+      "scaling",
+      "training"
+    ],
+    "citation": "Rajbhandari, Rasley, Ruwase, & He (2020), ZeRO: Memory Optimizations Toward Training Trillion Parameter Models, SC20 (arXiv:1910.02054)",
+    "source_url": "https://arxiv.org/abs/1910.02054",
+    "definition": "Eliminating memory redundancy in data-parallel distributed training by partitioning optimizer states, gradients, and parameters across GPUs rather than replicating them.",
+    "significance": "Enabled training 100B+ parameter LLMs across commodity GPU clusters and inspired PyTorch FSDP (Fully Sharded Data Parallel).",
+    "open_question": "How do 3D/5D parallelism strategies evolve for sparse Mixture-of-Experts models with million-token context windows?",
+    "connections": [
+      "pretraining",
+      "optimizers",
+      "scaling-laws"
+    ]
+  },
+  {
+    "year": 2021,
+    "slug": "stochastic-parrots-and-llm-risks",
+    "title": "Sociotechnical Risks of Large Language Models",
+    "group": "Data and Society",
+    "tags": [
+      "society",
+      "bias",
+      "data",
+      "governance"
+    ],
+    "citation": "Bender, Gebru, McMillan-Major, & Shmitchell (2021), On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?, FAccT 2021",
+    "source_url": "https://doi.org/10.1145/3442188.3445922",
+    "definition": "A critical sociotechnical analysis examining environmental costs, uncurated web-corpus bias, linguistic hegemony, and the illusion of communicative intent in web-scale language models.",
+    "significance": "Sparked enduring debates on dataset documentation, data curation versus raw scale, and whether statistical form alone suffices for grounded meaning.",
+    "open_question": "How can empirical evaluations reconcile form-versus-meaning critiques with emergent reasoning and tool-grounded behavior in frontier LLMs?",
+    "connections": [
+      "bias",
+      "training-data",
+      "ai-governance",
+      "large-language-models"
+    ]
+  },
+  {
+    "year": 2021,
+    "slug": "code-language-models-codex-humaneval",
+    "title": "Code Language Models and Functional Execution Evaluation",
+    "group": "Tasks and Modalities",
+    "tags": [
+      "tasks",
+      "code",
+      "evaluation"
+    ],
+    "citation": "Chen et al. (2021), Evaluating Large Language Models Trained on Code, arXiv:2107.03374",
+    "source_url": "https://arxiv.org/abs/2107.03374",
+    "definition": "Pretraining language models on massive open-source code repositories and evaluating generated programs by unit-test execution (`pass@k`) rather than text overlap.",
+    "significance": "Introduced Codex, HumanEval, and the unbiased `pass@k` estimator\u2014demonstrating executable verification as a gold-standard objective that later fueled RLVR and autonomous coding agents.",
+    "open_question": "What repository-level and long-horizon software engineering benchmarks remain resistant to memorization and test-suite gaming?",
+    "connections": [
+      "evaluation-benchmarks",
+      "large-language-models",
+      "language-agents"
+    ]
+  },
+  {
+    "year": 2021,
+    "slug": "prompt-tuning-and-prefix-tuning",
+    "title": "Soft Prompt Tuning and Prefix Tuning",
+    "group": "Training and Optimization",
+    "tags": [
+      "training",
+      "adaptation",
+      "prompting"
+    ],
+    "citation": "Li & Liang (2021), Prefix-Tuning: Optimizing Continuous Prompts for Generation, ACL 2021; Lester et al. (2021), EMNLP 2021",
+    "source_url": "https://aclanthology.org/2021.acl-long.353/",
+    "definition": "Adapting a frozen pretrained language model by optimizing a small sequence of continuous virtual prompt vectors prepended to inputs or attention keys/values.",
+    "significance": "Showed that conditioning frozen LLMs via continuous prompt vectors approaches full fine-tuning performance as model scale grows, complementing LoRA in the PEFT ecosystem.",
+    "open_question": "Why did weight-space low-rank adapters (LoRA) win out practically over input-space soft prompts for most fine-tuning workflows?",
+    "connections": [
+      "parameter-efficient-tuning",
+      "in-context-learning",
+      "fine-tuning"
+    ]
+  },
+  {
+    "year": 2022,
+    "slug": "constitutional-ai-and-rlaif",
+    "title": "Constitutional AI and RLAIF",
+    "group": "Alignment and Safety",
+    "tags": [
+      "alignment",
+      "post-training",
+      "safety"
+    ],
+    "citation": "Bai et al. (2022), Constitutional AI: Harmlessness from AI Feedback, arXiv:2212.08073",
+    "source_url": "https://arxiv.org/abs/2212.08073",
+    "definition": "A post-training alignment method that uses an explicit written constitution of principles to have an AI critique, revise, and rank its own outputs (RLAIF) instead of relying solely on human harmfulness labels.",
+    "significance": "Demonstrated scalable principle-guided AI feedback and transparent written behavioral specifications, now widely used alongside RLHF in frontier safety training.",
+    "open_question": "How can written model constitutions be audited democratically and enforced reliably under adversarial or out-of-distribution prompts?",
+    "connections": [
+      "ai-alignment",
+      "instruction-tuning",
+      "post-training",
+      "scalable-oversight"
+    ]
+  },
+  {
+    "year": 2022,
+    "slug": "speculative-decoding",
+    "title": "Speculative Decoding",
+    "group": "Generation and Control",
+    "tags": [
+      "inference",
+      "efficiency",
+      "decoding"
+    ],
+    "citation": "Leviathan, Kalman, & Matias (2022/2023), Fast Inference from Transformers via Speculative Decoding, ICML 2023 (arXiv:2211.17192)",
+    "source_url": "https://arxiv.org/abs/2211.17192",
+    "definition": "An exact, lossless LLM acceleration technique in which a small fast draft model proposes multiple candidate tokens that the large target model verifies in parallel in a single forward pass.",
+    "significance": "Exploits memory-bandwidth slack during autoregressive decoding to deliver 2\u20133x latency speedups while mathematically preserving the exact output distribution of the target model.",
+    "open_question": "Can self-speculative multi-token prediction heads (like Medusa/EAGLE/MTP) supersede separate draft models across all serving regimes?",
+    "connections": [
+      "llm-inference",
+      "text-generation",
+      "knowledge-distillation"
+    ]
+  },
+  {
+    "year": 2022,
+    "slug": "model-editing-rome-memit",
+    "title": "Localized Knowledge Editing in LLMs (ROME / MEMIT)",
+    "group": "Evaluation and Interpretability",
+    "tags": [
+      "interpretability",
+      "factuality",
+      "adaptation"
+    ],
+    "citation": "Meng, Bau, Andonian, & Belinkov (2022), Locating and Editing Factual Associations in GPT, NeurIPS 2022 (arXiv:2202.05262)",
+    "source_url": "https://arxiv.org/abs/2202.05262",
+    "definition": "Using causal tracing to localize factual associations inside mid-layer MLP projections and applying closed-form rank-one weight updates to edit individual facts without retraining.",
+    "significance": "Advanced mechanistic understanding of parametric factual storage while subsequent studies revealed ripple-effect and multi-hop consistency limits of localized weight edits.",
+    "open_question": "Can parametric model editing ever keep factual knowledge globally consistent across multi-hop logical implications?",
+    "connections": [
+      "activation-patching",
+      "factuality",
+      "multilayer-perceptrons",
+      "mechanistic-interpretability"
+    ]
+  },
+  {
+    "year": 2023,
+    "slug": "direct-preference-optimization",
+    "title": "Direct Preference Optimization (DPO)",
+    "group": "Training and Optimization",
+    "tags": [
+      "post-training",
+      "alignment",
+      "optimization"
+    ],
+    "citation": "Rafailov, Sharma, Mitchell, Ermon, Manning, & Finn (2023), Direct Preference Optimization: Your Language Model is Secretly a Reward Model, NeurIPS 2023 (arXiv:2305.18290)",
+    "source_url": "https://arxiv.org/abs/2305.18290",
+    "definition": "An RL-free preference alignment algorithm that analytically eliminates the explicit reward model in KL-constrained RLHF, reducing preference optimization to a simple supervised binary cross-entropy loss on chosen vs. rejected response pairs.",
+    "significance": "Dramatically simplified LLM preference tuning across the open-source ecosystem and spawned a large family of offline preference objectives (IPO, KTO, ORPO, SimPO).",
+    "open_question": "When does online on-policy RL (PPO/GRPO) fundamentally beat offline DPO due to distribution shift between static preference datasets and the evolving policy?",
+    "connections": [
+      "post-training",
+      "instruction-tuning",
+      "policy-gradient-methods",
+      "ai-alignment"
+    ]
+  },
+  {
+    "year": 2023,
+    "slug": "paged-attention-and-vllm",
+    "title": "PagedAttention and Virtualized KV-Cache Serving",
+    "group": "Generation and Control",
+    "tags": [
+      "systems",
+      "inference",
+      "efficiency"
+    ],
+    "citation": "Kwon et al. (2023), Efficient Memory Management for Large Language Model Serving with PagedAttention, SOSP 2023 (arXiv:2309.06180)",
+    "source_url": "https://arxiv.org/abs/2309.06180",
+    "definition": "Applying operating-system virtual memory paging to LLM KV caches so non-contiguous GPU memory blocks can be allocated dynamically and shared across requests and beams with near-zero fragmentation.",
+    "significance": "Created vLLM and lifted production LLM serving throughput by an order of magnitude alongside continuous batching and prefix caching.",
+    "open_question": "How should disaggregated prefill/decode clusters coordinate paged KV caches across RDMA networks at million-token context lengths?",
+    "connections": [
+      "llm-inference",
+      "efficient-attention",
+      "context-engineering"
+    ]
+  },
+  {
+    "year": 2023,
+    "slug": "process-supervision-and-prms",
+    "title": "Process Supervision and Process Reward Models (PRMs)",
+    "group": "Training and Optimization",
+    "tags": [
+      "reasoning",
+      "post-training",
+      "alignment"
+    ],
+    "citation": "Lightman et al. (2023), Let's Verify Step by Step, ICLR 2024 (arXiv:2305.20050)",
+    "source_url": "https://arxiv.org/abs/2305.20050",
+    "definition": "Rewarding each intermediate reasoning step rather than only the final answer (outcome supervision) to train Process Reward Models that verify and guide multi-step mathematical and logical derivations.",
+    "significance": "Showed strong gains for test-time reranking and reduced plausible-sounding reasoning errors, informing both test-time compute scaling and debates over outcome-vs-process RLVR.",
+    "open_question": "Are Process Reward Models vulnerable to reward hacking during RL training compared to simple verifiable outcome rewards?",
+    "connections": [
+      "chain-of-thought",
+      "reward-hacking",
+      "scalable-oversight",
+      "tree-of-thoughts"
+    ]
+  },
+  {
+    "year": 2024,
+    "slug": "test-time-compute-scaling",
+    "title": "Test-Time Compute Scaling",
+    "group": "Generation and Control",
+    "tags": [
+      "reasoning",
+      "scaling",
+      "inference"
+    ],
+    "citation": "Snell, Lee, Xu, & Kumar (2024), Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters, arXiv:2408.03314",
+    "source_url": "https://arxiv.org/abs/2408.03314",
+    "definition": "Allocating variable extra computation at inference time\u2014via iterative revision, extended chain-of-thought, or verifier-guided search\u2014as a second scaling axis complementary to pretraining compute.",
+    "significance": "Established formal compute-optimal trade-offs between model size and inference compute right as reasoning models (OpenAI o1, DeepSeek-R1) unlocked a new paradigm of inference-time scaling.",
+    "open_question": "Where do inference-time thinking tokens hit hard diminishing returns compared to weight-updating test-time training?",
+    "connections": [
+      "scaling-laws",
+      "chain-of-thought",
+      "tree-of-thoughts",
+      "grpo"
+    ]
+  },
+  {
+    "year": 2024,
+    "slug": "multi-head-latent-attention",
+    "title": "Multi-Head Latent Attention (MLA)",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "efficiency",
+      "attention"
+    ],
+    "citation": "DeepSeek-AI (2024), DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model, arXiv:2405.04434",
+    "source_url": "https://arxiv.org/abs/2405.04434",
+    "definition": "A low-rank key-value joint compression attention mechanism that caches only a compact latent vector per token and absorbs up-projection matrices into query/output weights during inference.",
+    "significance": "Cut KV-cache memory by over 90% relative to standard MHA while outperforming GQA\u2014powering DeepSeek-V2/V3 and reshaping open-weight frontier attention design.",
+    "open_question": "How well does MLA compose with hardware-aligned sparse attention mechanisms at 1M+ token contexts?",
+    "connections": [
+      "efficient-attention",
+      "llm-inference",
+      "mixture-of-experts",
+      "multi-query-attention"
+    ]
+  },
+  {
+    "year": 2024,
+    "slug": "sparse-autoencoder-dictionary-learning",
+    "title": "Scaled Sparse Autoencoders for LLM Interpretability",
+    "group": "Evaluation and Interpretability",
+    "tags": [
+      "interpretability",
+      "mechanistic",
+      "safety"
+    ],
+    "citation": "Templeton et al. (2024), Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet, Transformer Circuits Thread (2024); Gao et al. (2024), arXiv:2406.04093",
+    "source_url": "https://arxiv.org/abs/2406.04093",
+    "definition": "Training wide, overcomplete sparse autoencoders (SAEs) on frontier LLM residual streams to decompose polysemantic activations into millions of human-interpretable, causally steerable monosemantic features.",
+    "significance": "Scaled dictionary learning from toy models to production frontier LLMs, uncovering abstract concepts (code vulnerabilities, deception, multilingual entities) and enabling activation steering.",
+    "open_question": "Can SAE-based feature monitoring and steering outperform simpler linear probes on real-world safety and hallucination detection benchmarks?",
+    "connections": [
+      "mechanistic-interpretability",
+      "superposition",
+      "polysemanticity",
+      "sparse-coding",
+      "autoencoders"
+    ]
+  },
+  {
+    "year": 2025,
+    "slug": "rlvr-reasoning-emergence",
+    "title": "Reinforcement Learning with Verifiable Rewards (RLVR)",
+    "group": "Training and Optimization",
+    "tags": [
+      "rl",
+      "reasoning",
+      "post-training"
+    ],
+    "citation": "DeepSeek-AI (2025), DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning, arXiv:2501.12948",
+    "source_url": "https://arxiv.org/abs/2501.12948",
+    "definition": "Post-training language models at scale using pure reinforcement learning against deterministic, rule-based verifiers (math answers, unit tests, formal checkers) rather than learned human preference reward models.",
+    "significance": "DeepSeek-R1 demonstrated that pure RLVR with GRPO spontaneously elicits self-verification, backtracking, and extended test-time thinking\u2014and that those reasoning traces can be distilled cleanly into small dense models.",
+    "open_question": "How can RLVR extend beyond formally verifiable math and code into open-ended scientific, legal, and creative domains?",
+    "connections": [
+      "grpo",
+      "post-training",
+      "test-time-compute-scaling",
+      "chain-of-thought",
+      "knowledge-distillation"
+    ]
+  },
+  {
+    "year": 2025,
+    "slug": "large-language-diffusion-models",
+    "title": "Large Language Diffusion Models (LLaDA)",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "generative",
+      "language-modeling"
+    ],
+    "citation": "Nie et al. (2025), Large Language Diffusion Models, arXiv:2502.09992",
+    "source_url": "https://arxiv.org/abs/2502.09992",
+    "definition": "Non-autoregressive discrete masked diffusion language models trained from scratch at billion-to-100B parameter scale using a bidirectional Transformer that iteratively unmasks tokens in parallel.",
+    "significance": "Challenged the dogma that scalable LLM intelligence requires strictly left-to-right autoregressive modeling, showing competitive 8B\u2013100B performance while avoiding the reversal curse and enabling parallel block decoding.",
+    "open_question": "Can discrete diffusion LLMs match autoregressive KV-cache efficiency while offering faster parallel multi-token generation?",
+    "connections": [
+      "masked-language-modeling",
+      "causal-language-modeling",
+      "diffusion-probabilistic-models",
+      "large-language-models"
+    ]
+  },
+  {
+    "year": 2025,
+    "slug": "native-sparse-attention",
+    "title": "Native Sparse Attention (NSA)",
+    "group": "Architectures",
+    "tags": [
+      "architecture",
+      "efficiency",
+      "long-context"
+    ],
+    "citation": "Yuan et al. (2025), Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention, arXiv:2502.11089",
+    "source_url": "https://arxiv.org/abs/2502.11089",
+    "definition": "An end-to-end trainable, GPU-kernel-aligned hierarchical sparse attention architecture combining coarse token compression, fine-grained block selection, and local sliding-window branches.",
+    "significance": "Overcame the inference-only fragility of post-hoc sparse attention by training sparsity natively from scratch, matching or exceeding full attention quality while delivering major wall-clock speedups at 64k+ contexts.",
+    "open_question": "How does natively trained sparse attention compare to hybrid attention + linear-recurrence (SSM) architectures at million-token scale?",
+    "connections": [
+      "efficient-attention",
+      "multi-head-latent-attention",
+      "state-space-models"
+    ]
+  },
+  {
+    "year": 2026,
+    "slug": "tool-verified-test-time-rl",
+    "title": "Tool-Verified Test-Time Reinforcement Learning (TTRL / T3RL)",
+    "group": "Training and Optimization",
+    "tags": [
+      "rl",
+      "test-time",
+      "agents",
+      "reasoning"
+    ],
+    "citation": "Zuo et al. (2025), TTRL: Test-Time Reinforcement Learning, arXiv:2504.16084; Tool Verification for Test-Time Reinforcement Learning (T3RL), arXiv:2603.02203 (2026)",
+    "source_url": "https://arxiv.org/abs/2603.02203",
+    "definition": "Adapting a reasoning model's weights on-the-fly during deployment on unlabeled test problems by combining self-consistency rollouts with executable tool verification (Python interpreters, SMT solvers) to construct reliable online RL rewards.",
+    "significance": "Merges test-time compute scaling, test-time training (TTT), and executable tool verification into a self-evolving inference loop that prevents unverified majority-vote mode collapse.",
+    "open_question": "How can online test-time weight updates remain safe, reversible, and immune to prompt-injected reward poisoning in multi-tenant deployments?",
+    "connections": [
+      "rlvr-reasoning-emergence",
+      "test-time-compute-scaling",
+      "function-calling",
+      "self-consistency"
+    ]
+  },
+  {
+    "year": 2026,
+    "slug": "conformal-test-time-llm-reasoning",
+    "title": "Conformal Risk-Controlled Test-Time Reasoning",
+    "group": "Evaluation and Interpretability",
+    "tags": [
+      "evaluation",
+      "reasoning",
+      "calibration",
+      "efficiency"
+    ],
+    "citation": "Test-Time Training Enables Generalizable Conformal LLM Reasoning, arXiv:2604.01170 (2026)",
+    "source_url": "https://arxiv.org/abs/2604.01170",
+    "definition": "Applying conformal prediction and online test-time calibration to allocate test-time reasoning budgets dynamically with finite-sample statistical error guarantees.",
+    "significance": "Addresses a major bottleneck of 2025\u20132026 reasoning models\u2014wasting thousands of thinking tokens on easy queries\u2014by cutting inference compute 40\u201367% under distribution shift with controlled risk.",
+    "open_question": "Can conformal early-stopping guarantees extend reliably from closed-answer math benchmarks to open-ended multi-file agent trajectories?",
+    "connections": [
+      "test-time-compute-scaling",
+      "evaluation-metrics",
+      "hallucination",
+      "llm-inference"
+    ]
+  },
+  {
+    "year": 2026,
+    "slug": "test-time-self-play-without-verifier",
+    "title": "Verifier-Free Test-Time Self-Play (TTSP)",
+    "group": "Generation and Control",
+    "tags": [
+      "reasoning",
+      "rl",
+      "test-time",
+      "self-improvement"
+    ],
+    "citation": "Test-Time Self-Play: Scaling without a Verifier, arXiv:2611.07367 (2026)",
+    "source_url": "https://arxiv.org/abs/2611.07367",
+    "definition": "An asymmetric test-time scaling framework that improves LLM problem solving without an external oracle verifier by pitting candidate solution generation against adversarial test/critique generation in self-play.",
+    "significance": "Tackles the core boundary of RLVR\u2014tasks lacking an external ground-truth verifier\u2014achieving large gains on competitive coding and open-ended reasoning as verifier strength weakens.",
+    "open_question": "How closely does asymmetric verifier-free self-play converge to human-aligned truth versus persuasive mutual agreement (echo-chamber failure)?",
+    "connections": [
+      "rlvr-reasoning-emergence",
+      "scalable-oversight",
+      "test-time-compute-scaling",
+      "reflexion"
+    ]
+  }
+]

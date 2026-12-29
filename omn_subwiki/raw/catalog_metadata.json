@@ -1,0 +1,122 @@
+[
+  {
+    "id": "wikipedia-ai",
+    "name": "Wikipedia: AI, ML & NLP Glossaries and Outlines",
+    "url": "https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence",
+    "kind": "encyclopedia-wiki",
+    "license": "CC-BY-SA-4.0",
+    "scope": "AI, ML, NLP",
+    "description": "English Wikipedia's Glossary of Artificial Intelligence plus Outlines of Machine Learning and Natural Language Processing, linking to canonical encyclopedic articles.",
+    "indexed_titles": 1385
+  },
+  {
+    "id": "scholarpedia-ml",
+    "name": "Scholarpedia: Computational Intelligence & Machine Learning",
+    "url": "http://www.scholarpedia.org/article/Encyclopedia:Computational_intelligence",
+    "kind": "peer-reviewed-wiki",
+    "license": "CC-BY-NC-SA-3.0",
+    "scope": "ML, Neural Networks, Computational Intelligence",
+    "description": "Peer-reviewed open-access encyclopedia written by invited researchers (e.g., Bengio, Schmidhuber, Hinton, Sutton) covering neural networks, RL, and statistical learning.",
+    "indexed_titles": 103
+  },
+  {
+    "id": "google-ml-glossary",
+    "name": "Google Machine Learning & Generative AI Glossary",
+    "url": "https://developers.google.com/machine-learning/glossary",
+    "kind": "reference-glossary",
+    "license": "CC-BY-4.0",
+    "scope": "ML, Deep Learning, LLMs",
+    "description": "Maintained reference glossary of 700+ machine learning, deep learning, fairness, and generative AI / LLM definitions.",
+    "indexed_titles": 738
+  },
+  {
+    "id": "ml-glossary",
+    "name": "ML Glossary (ml-cheatsheet)",
+    "url": "https://ml-cheatsheet.readthedocs.io/en/latest/",
+    "kind": "open-wiki-docs",
+    "license": "MIT",
+    "scope": "Core ML, Neural Networks, Math",
+    "description": "Open-source Sphinx/GitHub reference wiki covering activation functions, loss functions, backpropagation, optimizers, architectures, and core ML concepts.",
+    "indexed_titles": 272
+  },
+  {
+    "id": "hf-llm-course",
+    "name": "Hugging Face LLM & NLP Course",
+    "url": "https://huggingface.co/learn/llm-course",
+    "kind": "open-course-wiki",
+    "license": "Apache-2.0",
+    "scope": "NLP, Transformers, LLMs",
+    "description": "Open-source modular course and conceptual reference on Transformer models, tokenizers, fine-tuning, datasets, alignment/post-training, and applied NLP tasks.",
+    "indexed_titles": 96
+  },
+  {
+    "id": "d2l",
+    "name": "Dive into Deep Learning (D2L.ai)",
+    "url": "https://d2l.ai/",
+    "kind": "open-textbook",
+    "license": "CC-BY-SA-4.0",
+    "scope": "Deep Learning, NLP, Attention, Optimization",
+    "description": "Interactive open-source textbook covering linear models, CNNs, RNNs, attention & Transformers, optimization, pretraining, and NLP applications.",
+    "indexed_titles": 179
+  },
+  {
+    "id": "jurafsky-martin-slp3",
+    "name": "Speech and Language Processing, 3rd ed. (Jurafsky & Martin)",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/",
+    "kind": "reference-textbook",
+    "license": "Free-online-draft",
+    "scope": "NLP, Speech, LLMs",
+    "description": "Standard computational linguistics and NLP textbook (continuously updated through 2026) spanning n-grams, embeddings, Transformers, post-training, parsing, semantics, and speech.",
+    "indexed_titles": 35
+  },
+  {
+    "id": "nlp-progress",
+    "name": "NLP-Progress (Sebastian Ruder)",
+    "url": "https://nlpprogress.com/",
+    "kind": "task-taxonomy-wiki",
+    "license": "MIT",
+    "scope": "NLP Tasks & Benchmarks",
+    "description": "Community-maintained GitHub wiki tracking canonical NLP tasks, datasets, evaluation metrics, and state-of-the-art progress across languages.",
+    "indexed_titles": 90
+  },
+  {
+    "id": "prompting-guide",
+    "name": "Prompt Engineering Guide (DAIR.AI)",
+    "url": "https://www.promptingguide.ai/",
+    "kind": "open-wiki-guide",
+    "license": "MIT",
+    "scope": "LLMs, Prompting, Agents, RAG",
+    "description": "Open community guide covering LLM prompting techniques, reasoning methods, retrieval-augmented generation, agents, context engineering, and safety risks.",
+    "indexed_titles": 127
+  },
+  {
+    "id": "pathmind-ai-wiki",
+    "name": "Pathmind Artificial Intelligence Wiki",
+    "url": "https://wiki.pathmind.com/",
+    "kind": "topic-wiki",
+    "license": "Web-reference",
+    "scope": "AI, Deep Learning, RL",
+    "description": "Conceptual AI and deep learning wiki explaining neural architectures, reinforcement learning, embeddings, optimization, and evaluation metrics.",
+    "indexed_titles": 31
+  },
+  {
+    "id": "neel-mech-interp",
+    "name": "Mechanistic Interpretability Explainer & Glossary (Neel Nanda)",
+    "url": "https://www.neelnanda.io/mechanistic-interpretability/glossary",
+    "kind": "specialist-glossary",
+    "license": "Web-reference",
+    "scope": "Mechanistic Interpretability, Transformers",
+    "description": "Canonical practitioner glossary of transformer circuits, superposition, sparse autoencoders, induction heads, activation patching, and residual stream mechanics.",
+    "indexed_titles": 222
+  },
+  {
+    "id": "aisafety-info",
+    "name": "AISafety.info (Stampy AI Safety Wiki)",
+    "url": "https://aisafety.info/",
+    "kind": "qa-wiki",
+    "license": "CC-BY-4.0",
+    "scope": "AI Safety, Alignment, Governance",
+    "description": "Collaborative Q&A wiki covering AI alignment, interpretability, RLHF, scalable oversight, mesa-optimization, governance, and frontier model risks.",
+    "indexed_titles": 358
+  }
+]

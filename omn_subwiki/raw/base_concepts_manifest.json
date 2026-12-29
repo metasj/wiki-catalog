@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "word-embeddings",
+    "title": "Word Embeddings",
+    "summary": "Vectors that stand for words, learned so that words used in similar ways lie close together.",
+    "source_page": "concepts/word-embeddings",
+    "source_url": "https://naiad.newpedia.net/w/concepts/word-embeddings",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "contextual-embeddings",
+    "title": "Contextual Embeddings",
+    "summary": "Word vectors computed from the whole sentence, so the same word gets different vectors in different uses.",
+    "source_page": "concepts/contextual-embeddings",
+    "source_url": "https://naiad.newpedia.net/w/concepts/contextual-embeddings",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "tokenization",
+    "title": "Tokenization",
+    "summary": "Splitting text into the units that a model reads, today usually pieces of words.",
+    "source_page": "concepts/tokenization",
+    "source_url": "https://naiad.newpedia.net/w/concepts/tokenization",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "sentence-embeddings",
+    "title": "Sentence Embeddings",
+    "summary": "One vector for a whole sentence, so that sentences with similar meaning lie close together.",
+    "source_page": "concepts/sentence-embeddings",
+    "source_url": "https://naiad.newpedia.net/w/concepts/sentence-embeddings",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "transformer",
+    "title": "Transformer",
+    "summary": "Neural architecture using self-attention layers instead of recurrence for sequence modeling.",
+    "source_page": "concepts/transformer",
+    "source_url": "https://naiad.newpedia.net/w/concepts/transformer",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "self-attention",
+    "title": "Self-Attention",
+    "summary": "Attention mechanism where each position attends to all positions in the same sequence, enabling parallel computation.",
+    "source_page": "concepts/self-attention",
+    "source_url": "https://naiad.newpedia.net/w/concepts/self-attention",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "sequence-to-sequence",
+    "title": "Sequence-to-Sequence Learning",
+    "summary": "Turning one sequence into another of a different length, with an encoder that reads and a decoder that writes.",
+    "source_page": "concepts/sequence-to-sequence",
+    "source_url": "https://naiad.newpedia.net/w/concepts/sequence-to-sequence",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "attention",
+    "title": "Attention",
+    "summary": "Letting a model weigh all parts of its input each time it produces an output.",
+    "source_page": "concepts/attention",
+    "source_url": "https://naiad.newpedia.net/w/concepts/attention",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "positional-encoding",
+    "title": "Positional Encoding",
+    "summary": "Information about word order that is added to a model which otherwise treats its input as an unordered set.",
+    "source_page": "concepts/positional-encoding",
+    "source_url": "https://naiad.newpedia.net/w/concepts/positional-encoding",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "efficient-attention",
+    "title": "Efficient Attention",
+    "summary": "Ways to lower the cost of attention, which grows with the square of the text length.",
+    "source_page": "concepts/efficient-attention",
+    "source_url": "https://naiad.newpedia.net/w/concepts/efficient-attention",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "mixture-of-experts",
+    "title": "Mixture of Experts",
+    "summary": "Models with many specialized parts, of which only a few are used for each input.",
+    "source_page": "concepts/mixture-of-experts",
+    "source_url": "https://naiad.newpedia.net/w/concepts/mixture-of-experts",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "state-space-models",
+    "title": "State Space Models",
+    "summary": "Sequence models that carry a compact running state forward instead of looking back at every position.",
+    "source_page": "concepts/state-space-models",
+    "source_url": "https://naiad.newpedia.net/w/concepts/state-space-models",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "pretraining",
+    "title": "Pretraining",
+    "summary": "Unsupervised training on large text corpora before task-specific fine-tuning.",
+    "source_page": "concepts/pretraining",
+    "source_url": "https://naiad.newpedia.net/w/concepts/pretraining",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "language-modeling",
+    "title": "Language Modeling",
+    "summary": "Predicting the next word, or a missing word, from the words around it.",
+    "source_page": "concepts/language-modeling",
+    "source_url": "https://naiad.newpedia.net/w/concepts/language-modeling",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "transfer-learning",
+    "title": "Transfer Learning",
+    "summary": "Reusing what a model learned on one task or body of text to do better on another.",
+    "source_page": "concepts/transfer-learning",
+    "source_url": "https://naiad.newpedia.net/w/concepts/transfer-learning",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "in-context-learning",
+    "title": "In-Context Learning",
+    "summary": "Doing a new task from instructions or a few examples in the prompt, without changing the model.",
+    "source_page": "concepts/in-context-learning",
+    "source_url": "https://naiad.newpedia.net/w/concepts/in-context-learning",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "scaling-laws",
+    "title": "Scaling Laws",
+    "summary": "Regular relations between the size of a model, its data and computing time, and how well it predicts.",
+    "source_page": "concepts/scaling-laws",
+    "source_url": "https://naiad.newpedia.net/w/concepts/scaling-laws",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "parameter-efficient-tuning",
+    "title": "Parameter-Efficient Tuning",
+    "summary": "Adapting a large model by training only a small number of added or chosen weights.",
+    "source_page": "concepts/parameter-efficient-tuning",
+    "source_url": "https://naiad.newpedia.net/w/concepts/parameter-efficient-tuning",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "knowledge-distillation",
+    "title": "Knowledge Distillation",
+    "summary": "Training a small model to imitate a larger one.",
+    "source_page": "concepts/knowledge-distillation",
+    "source_url": "https://naiad.newpedia.net/w/concepts/knowledge-distillation",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "instruction-tuning",
+    "title": "Instruction Tuning and Human Feedback",
+    "summary": "Training a language model to do what a person asks, using example answers and people's preferences.",
+    "source_page": "concepts/instruction-tuning",
+    "source_url": "https://naiad.newpedia.net/w/concepts/instruction-tuning",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "chain-of-thought",
+    "title": "Chain-of-Thought Prompting",
+    "summary": "Having a model write out intermediate steps before its answer.",
+    "source_page": "concepts/chain-of-thought",
+    "source_url": "https://naiad.newpedia.net/w/concepts/chain-of-thought",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "text-generation",
+    "title": "Text Generation and Decoding",
+    "summary": "Choosing words one after another from a model's predictions to make a text.",
+    "source_page": "concepts/text-generation",
+    "source_url": "https://naiad.newpedia.net/w/concepts/text-generation",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "language-agents",
+    "title": "Language Agents and Tools",
+    "summary": "Language models that act in steps, for example by searching, and use what they find to go on.",
+    "source_page": "concepts/language-agents",
+    "source_url": "https://naiad.newpedia.net/w/concepts/language-agents",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "machine-translation",
+    "title": "Machine Translation",
+    "summary": "Translating text from one language into another automatically.",
+    "source_page": "concepts/machine-translation",
+    "source_url": "https://naiad.newpedia.net/w/concepts/machine-translation",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "question-answering",
+    "title": "Question Answering",
+    "summary": "Answering questions in ordinary language, from a given text or from general knowledge.",
+    "source_page": "concepts/question-answering",
+    "source_url": "https://naiad.newpedia.net/w/concepts/question-answering",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "summarization",
+    "title": "Summarization",
+    "summary": "Writing a short version of a text that keeps its main points.",
+    "source_page": "concepts/summarization",
+    "source_url": "https://naiad.newpedia.net/w/concepts/summarization",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "dense-retrieval",
+    "title": "Dense Retrieval",
+    "summary": "Finding relevant passages by comparing learned vectors instead of matching words.",
+    "source_page": "concepts/dense-retrieval",
+    "source_url": "https://naiad.newpedia.net/w/concepts/dense-retrieval",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "retrieval-augmented-generation",
+    "title": "Retrieval-Augmented Generation",
+    "summary": "Finding relevant documents first, then writing an answer based on them.",
+    "source_page": "concepts/retrieval-augmented-generation",
+    "source_url": "https://naiad.newpedia.net/w/concepts/retrieval-augmented-generation",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "sentiment-analysis",
+    "title": "Sentiment Analysis",
+    "summary": "Deciding whether a text expresses a positive or a negative opinion.",
+    "source_page": "concepts/sentiment-analysis",
+    "source_url": "https://naiad.newpedia.net/w/concepts/sentiment-analysis",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "named-entity-recognition",
+    "title": "Named Entity Recognition",
+    "summary": "Finding the names in a text and sorting them into kinds, such as people, places and organizations.",
+    "source_page": "concepts/named-entity-recognition",
+    "source_url": "https://naiad.newpedia.net/w/concepts/named-entity-recognition",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "parsing",
+    "title": "Syntactic Parsing",
+    "summary": "Working out the grammatical structure of a sentence.",
+    "source_page": "concepts/parsing",
+    "source_url": "https://naiad.newpedia.net/w/concepts/parsing",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "multilingual-models",
+    "title": "Multilingual Models",
+    "summary": "Single models that work in many languages.",
+    "source_page": "concepts/multilingual-models",
+    "source_url": "https://naiad.newpedia.net/w/concepts/multilingual-models",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "speech-recognition",
+    "title": "Speech Recognition",
+    "summary": "Turning spoken language into text.",
+    "source_page": "concepts/speech-recognition",
+    "source_url": "https://naiad.newpedia.net/w/concepts/speech-recognition",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "multimodal-models",
+    "title": "Multimodal Models",
+    "summary": "Models that connect language with images, sound or other media.",
+    "source_page": "concepts/multimodal-models",
+    "source_url": "https://naiad.newpedia.net/w/concepts/multimodal-models",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "evaluation-benchmarks",
+    "title": "Evaluation and Benchmarks",
+    "summary": "Shared tasks and scores that make it possible to compare models.",
+    "source_page": "concepts/evaluation-benchmarks",
+    "source_url": "https://naiad.newpedia.net/w/concepts/evaluation-benchmarks",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "evaluation-metrics",
+    "title": "Automatic Evaluation Metrics",
+    "summary": "Formulas that score a generated text, usually by comparing it with one written by a person.",
+    "source_page": "concepts/evaluation-metrics",
+    "source_url": "https://naiad.newpedia.net/w/concepts/evaluation-metrics",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "interpretability",
+    "title": "Interpretability",
+    "summary": "Finding out what a model has learned and how it reaches its output.",
+    "source_page": "concepts/interpretability",
+    "source_url": "https://naiad.newpedia.net/w/concepts/interpretability",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "factuality",
+    "title": "Factuality",
+    "summary": "Whether the statements in a generated text are true, and supported by a source.",
+    "source_page": "concepts/factuality",
+    "source_url": "https://naiad.newpedia.net/w/concepts/factuality",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "training-data",
+    "title": "Training Data",
+    "summary": "The collections of text that models learn from, and how they are chosen, cleaned and described.",
+    "source_page": "concepts/training-data",
+    "source_url": "https://naiad.newpedia.net/w/concepts/training-data",
+    "origin": "base-concepts"
+  },
+  {
+    "slug": "bias",
+    "title": "Bias and Fairness",
+    "summary": "Unfair patterns that models learn from text, and ways to measure and reduce them.",
+    "source_page": "concepts/bias",
+    "source_url": "https://naiad.newpedia.net/w/concepts/bias",
+    "origin": "base-concepts"
+  }
+]
