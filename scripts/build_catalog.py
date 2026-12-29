@@ -2,8 +2,8 @@
 """
 Build the Living Wiki Library 3-shard catalog:
   - tier1.db : Open Definition 2.1 wikis (CC0, PD, CC BY, CC BY-SA, GFDL+CC BY-SA)
-  - tier2.db : Restricted open wikis (CC BY-NC, CC BY-NC-SA, CC BY-NC-ND)
-  - tier3.db : Comprehensive world catalog of copyrighted/unknown wikis and
+  - tier2.db : NonCommercial derivative-allowing wikis (CC BY-NC-SA, CC BY-NC; no -ND)
+  - tier3.db : Comprehensive world catalog of -ND, copyrighted, and unknown-license wikis plus
                large collaborative knowledge projects with Future-PD & cultural
                snapshot tracking.
   - catalog_all.db : Combined cross-tier index.
@@ -32,6 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,6 +42,13 @@ SCHEMA_PATH = ROOT / "schema.sql"
 SHARDS_DIR = ROOT / "shards"
 DATA_DIR = ROOT / "data"
 CACHE_DIR = ROOT / ".cache"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from risk_noise_eval import (  # noqa: E402
+    EVAL_VERSION as RISK_NOISE_EVAL_VERSION,
+    SUPPRESS_THRESHOLD as RISK_NOISE_SUPPRESS_THRESHOLD,
+    evaluate_risk_noise,
+)
 
 USER_AGENT = "LivingWikiLibraryCatalog/0.1 (https://github.com/metasj/wiki-catalog; polite metadata cataloger)"
 
@@ -1510,7 +1518,11 @@ def build_all():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     schema_sql = SCHEMA_PATH.read_text(encoding="utf-8")
 
-    # Precompute endangered + engagement for every wiki
+    # Precompute endangered + engagement + fast composite risk+noise score for every wiki
+    t_rn0 = time.perf_counter()
+    rn_level_counts: Counter = Counter()
+    rn_signal_counts: Counter = Counter()
+    rn_tier_listed: dict[int, dict[str, int]] = {1: {"default_listed": 0, "suppressed": 0}, 2: {"default_listed": 0, "suppressed": 0}, 3: {"default_listed": 0, "suppressed": 0}}
     for wid, w in wikis.items():
         srcs = sources_map.get(wid, [])
         escore, elevel, ereasons, rprio = compute_endangered(w, srcs)
@@ -1522,6 +1534,18 @@ def build_all():
         emode, eprof = infer_engagement(w, srcs)
         w["engagement_mode"] = emode
         w["engagement_json"] = json.dumps(eprof)
+
+        rn_score, rn_level, rn_signals, default_listed = evaluate_risk_noise(w)
+        w["risk_noise_score"] = rn_score
+        w["risk_noise_level"] = rn_level
+        w["risk_noise_signals"] = json.dumps(rn_signals)
+        w["risk_noise_eval_version"] = RISK_NOISE_EVAL_VERSION
+        w["default_listed"] = default_listed
+        rn_level_counts[rn_level] += 1
+        for sg in rn_signals:
+            rn_signal_counts[sg] += 1
+        rn_tier_listed[w["tier"]]["default_listed" if default_listed else "suppressed"] += 1
+
         w["updated_at"] = now_iso
 
         # Fill default Tier 3 Future-PD notes where blank
@@ -1530,6 +1554,13 @@ def build_all():
                 w["pd_horizon_notes"] = "License unverified in WikiStats; run live siteinfo probe (may be eligible for immediate promotion to Tier 1/2!)."
             else:
                 w["pd_horizon_notes"] = "Copyrighted; monitor Wayback/Common Crawl/WikiTeam cultural snapshots and re-evaluate upon relicensing or PD expiration."
+    rn_elapsed_ms = round((time.perf_counter() - t_rn0) * 1000.0, 1)
+    print(
+        f"  Evaluated {len(wikis):,} wikis with {RISK_NOISE_EVAL_VERSION} in {rn_elapsed_ms} ms "
+        f"(default_listed={sum(v['default_listed'] for v in rn_tier_listed.values()):,}, "
+        f"suppressed_longlist={sum(v['suppressed'] for v in rn_tier_listed.values()):,})",
+        flush=True,
+    )
 
     def write_shard(db_path: Path, filter_tier: int | None):
         if db_path.exists():
@@ -1538,7 +1569,7 @@ def build_all():
         conn.executescript(schema_sql)
         cur = conn.cursor()
         selected = [w for w in wikis.values() if filter_tier is None or w["tier"] == filter_tier]
-        selected.sort(key=lambda x: (-x["good_pages"], x["wiki_id"]))
+        selected.sort(key=lambda x: (-x["default_listed"], -x["good_pages"], x["wiki_id"]))
 
         cols = [
             "wiki_id", "canonical_name", "canonical_url", "host", "project_kind",
@@ -1549,15 +1580,18 @@ def build_all():
             "wikidata_qid", "canonical_fork_of", "superseded_by",
             "endangered_score", "endangered_level", "endangered_reasons", "rescue_priority",
             "engagement_mode", "engagement_json",
+            "risk_noise_score", "risk_noise_level", "risk_noise_signals", "risk_noise_eval_version", "default_listed",
             "pd_horizon_notes", "estimated_pd_year", "cultural_snapshot_status", "integration_readiness",
             "updated_at",
         ]
         q_wiki = f"INSERT INTO wikis ({','.join(cols)}) VALUES ({','.join(['?']*len(cols))})"
         cur.executemany(q_wiki, [[w[c] for c in cols] for w in selected])
 
+        # Only store outbound source URLs for default_listed=1 wikis (do not point people to risky/noisy items)
+        listed_ids = {w["wiki_id"] for w in selected if w["default_listed"] == 1}
         selected_ids = {w["wiki_id"] for w in selected}
         src_rows = []
-        for wid in selected_ids:
+        for wid in listed_ids:
             for stype, url, label, fmt, sdate, size_b, notes in sources_map.get(wid, []):
                 src_rows.append((wid, stype, url, label, fmt, sdate, size_b, notes))
         cur.executemany(
@@ -1568,38 +1602,59 @@ def build_all():
         alias_rows = [(ah, wid, rel) for ah, (wid, rel) in aliases_map.items() if wid in selected_ids]
         cur.executemany("INSERT OR IGNORE INTO wiki_aliases (alias_host, wiki_id, relation) VALUES (?,?,?)", alias_rows)
 
-        # Populate FTS5 index
+        # Populate default FTS5 index STRICTLY with default_listed = 1 entries
         cur.execute("""
             INSERT INTO wikis_fts(rowid, wiki_id, canonical_name, host, farm, language, topic, license_spdx, endangered_reasons)
-            SELECT rowid, wiki_id, canonical_name, host, farm, language, topic, license_spdx, endangered_reasons FROM wikis
+            SELECT rowid, wiki_id, canonical_name, host, farm, language, topic, license_spdx, endangered_reasons
+            FROM wikis
+            WHERE default_listed = 1
         """)
 
         meta_rows = [(k, str(v), now_iso) for k, v in meta_counts.items()]
         meta_rows.append(("shard_tier", str(filter_tier if filter_tier is not None else "all"), now_iso))
         meta_rows.append(("wiki_count", str(len(selected)), now_iso))
+        meta_rows.append(("default_listed_count", str(len(listed_ids)), now_iso))
+        meta_rows.append(("suppressed_longlist_count", str(len(selected) - len(listed_ids)), now_iso))
         meta_rows.append(("source_count", str(len(src_rows)), now_iso))
+        meta_rows.append(("risk_noise_eval_version", RISK_NOISE_EVAL_VERSION, now_iso))
+        meta_rows.append(("risk_noise_suppress_threshold", str(RISK_NOISE_SUPPRESS_THRESHOLD), now_iso))
         cur.executemany("INSERT OR REPLACE INTO catalog_meta (key, value, updated_at) VALUES (?,?,?)", meta_rows)
 
         conn.commit()
         conn.execute("VACUUM")
         conn.close()
-        return len(selected), len(src_rows)
+        return len(selected), len(listed_ids), len(src_rows)
 
     counts = {}
     for label, f_tier in [("tier1", 1), ("tier2", 2), ("tier3", 3), ("catalog_all", None)]:
         p = SHARDS_DIR / f"{label}.db"
-        nw, ns_c = write_shard(p, f_tier)
-        counts[label] = {"wikis": nw, "sources": ns_c, "db_bytes": p.stat().st_size}
-        print(f"  Wrote {p.name}: {nw:,} wikis, {ns_c:,} sources ({p.stat().st_size / 1e6:.2f} MB)", flush=True)
+        nw, nl, ns_c = write_shard(p, f_tier)
+        counts[label] = {
+            "wikis_total": nw,
+            "default_listed": nl,
+            "suppressed_longlist": nw - nl,
+            "sources": ns_c,
+            "db_bytes": p.stat().st_size,
+        }
+        print(f"  Wrote {p.name}: {nl:,} listed + {nw - nl:,} suppressed ({nw:,} total), {ns_c:,} sources ({p.stat().st_size / 1e6:.2f} MB)", flush=True)
 
     # Summary analytics JSON
     summary = {
         "generated_at": now_iso,
         "upstream_registries": meta_counts,
+        "risk_noise_eval": {
+            "eval_version": RISK_NOISE_EVAL_VERSION,
+            "suppress_threshold": RISK_NOISE_SUPPRESS_THRESHOLD,
+            "eval_runtime_ms": rn_elapsed_ms,
+            "level_counts": dict(rn_level_counts.most_common()),
+            "by_tier": {f"tier{k}": v for k, v in rn_tier_listed.items()},
+            "top_signals": dict(rn_signal_counts.most_common(25)),
+        },
         "shards": counts,
         "tier1_breakdown_by_farm": {},
         "tier1_totals": {
-            "wikis": 0, "good_pages": 0, "total_pages": 0, "files_count": 0, "edits": 0,
+            "wikis": 0, "default_listed": 0, "suppressed_longlist": 0,
+            "good_pages": 0, "total_pages": 0, "files_count": 0, "edits": 0,
             "excluding_superseded_fandom_good_pages": 0,
         },
         "top_endangered_tier1": [],
@@ -1609,22 +1664,30 @@ def build_all():
         if w["tier"] == 1:
             t = summary["tier1_totals"]
             t["wikis"] += 1
+            if w["default_listed"]:
+                t["default_listed"] += 1
+            else:
+                t["suppressed_longlist"] += 1
             t["good_pages"] += w["good_pages"]
             t["total_pages"] += w["total_pages"]
             t["files_count"] += w["files_count"]
             t["edits"] += w["edits"]
-            if not w["superseded_by"]:
+            if not w["superseded_by"] and w["default_listed"]:
                 t["excluding_superseded_fandom_good_pages"] += w["good_pages"]
             fb = summary["tier1_breakdown_by_farm"].setdefault(
-                w["farm"], {"wikis": 0, "good_pages": 0, "total_pages": 0, "files_count": 0}
+                w["farm"], {"wikis": 0, "default_listed": 0, "suppressed": 0, "good_pages": 0, "total_pages": 0, "files_count": 0}
             )
             fb["wikis"] += 1
+            if w["default_listed"]:
+                fb["default_listed"] += 1
+            else:
+                fb["suppressed"] += 1
             fb["good_pages"] += w["good_pages"]
             fb["total_pages"] += w["total_pages"]
             fb["files_count"] += w["files_count"]
 
     t1_endangered = sorted(
-        [w for w in wikis.values() if w["tier"] == 1 and not w["superseded_by"] and w["endangered_score"] >= 35],
+        [w for w in wikis.values() if w["tier"] == 1 and w["default_listed"] and not w["superseded_by"] and w["endangered_score"] >= 35],
         key=lambda x: -x["rescue_priority"],
     )[:25]
     summary["top_endangered_tier1"] = [
@@ -1632,16 +1695,18 @@ def build_all():
             "wiki_id": w["wiki_id"], "name": w["canonical_name"], "farm": w["farm"],
             "good_pages": w["good_pages"], "endangered_score": w["endangered_score"],
             "endangered_level": w["endangered_level"], "rescue_priority": w["rescue_priority"],
+            "risk_noise_score": w["risk_noise_score"],
             "reasons": json.loads(w["endangered_reasons"]),
         }
         for w in t1_endangered
     ]
 
-    t3_top = sorted([w for w in wikis.values() if w["tier"] == 3], key=lambda x: -x["good_pages"])[:25]
+    t3_top = sorted([w for w in wikis.values() if w["tier"] == 3 and w["default_listed"]], key=lambda x: -x["good_pages"])[:25]
     summary["top_tier3_projects"] = [
         {
             "wiki_id": w["wiki_id"], "name": w["canonical_name"], "kind": w["project_kind"],
             "license": w["license_spdx"], "good_pages": w["good_pages"],
+            "risk_noise_score": w["risk_noise_score"],
             "snapshot_status": w["cultural_snapshot_status"], "readiness": w["integration_readiness"],
             "estimated_pd_year": w["estimated_pd_year"],
         }

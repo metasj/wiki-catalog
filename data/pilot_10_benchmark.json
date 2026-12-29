@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:46:28Z",
+  "generated_at": "2026-12-29T21:35:31Z",
   "pilot_wikis": [
     {
       "slug": "angwiki",
@@ -11,12 +11,12 @@
       "download_bytes": 6355848,
       "download_s": 0.0,
       "extract_s": 0.0,
-      "convert_s": 23.977,
+      "convert_s": 25.264,
       "stats": {
         "total_xml_pages": 18900,
         "duplicate_page_blocks_deduped": 0,
-        "mainspace_written": 1211,
-        "redirects_written": 1289,
+        "mainspace_written": 1498,
+        "redirects_written": 1002,
         "categories_written": 500,
         "templates_seen": 2580,
         "files_seen": 272,
@@ -26,8 +26,9 @@
         "pages_with_raw_html": 44,
         "templates_harmonized": 277,
         "templates_unmapped": 2538,
-        "media_embeds": 718,
-        "max_page_bytes": 92594,
+        "media_embeds": 857,
+        "max_page_bytes": 92561,
+        "dangling_redirects_flagged": 287,
         "top_unmapped_templates": [
           [
             "stycce",
@@ -63,8 +64,8 @@
           ]
         ]
       },
-      "naiad_import_s": 2.362,
-      "total_s": 26.339,
+      "naiad_import_s": 1.724,
+      "total_s": 26.988,
       "naiad_exit_code": 0,
       "naiad_stdout": "3000 pages",
       "naiad_left_out_count": 0,
@@ -80,12 +81,12 @@
       "download_bytes": 47854,
       "download_s": 0.0,
       "extract_s": 0.0,
-      "convert_s": 0.131,
+      "convert_s": 0.145,
       "stats": {
         "total_xml_pages": 93,
         "duplicate_page_blocks_deduped": 33,
-        "mainspace_written": 27,
-        "redirects_written": 1,
+        "mainspace_written": 28,
+        "redirects_written": 0,
         "categories_written": 0,
         "templates_seen": 0,
         "files_seen": 28,
@@ -95,12 +96,13 @@
         "pages_with_raw_html": 6,
         "templates_harmonized": 0,
         "templates_unmapped": 0,
-        "media_embeds": 24,
-        "max_page_bytes": 9519,
+        "media_embeds": 26,
+        "max_page_bytes": 9514,
+        "dangling_redirects_flagged": 1,
         "top_unmapped_templates": []
       },
-      "naiad_import_s": 0.167,
-      "total_s": 0.298,
+      "naiad_import_s": 0.158,
+      "total_s": 0.303,
       "naiad_exit_code": 0,
       "naiad_stdout": "28 pages",
       "naiad_left_out_count": 0,
@@ -116,12 +118,12 @@
       "download_bytes": 51041,
       "download_s": 0.0,
       "extract_s": 0.0,
-      "convert_s": 0.065,
+      "convert_s": 0.07,
       "stats": {
         "total_xml_pages": 219,
         "duplicate_page_blocks_deduped": 2,
-        "mainspace_written": 15,
-        "redirects_written": 1,
+        "mainspace_written": 16,
+        "redirects_written": 0,
         "categories_written": 25,
         "templates_seen": 100,
         "files_seen": 50,
@@ -131,8 +133,9 @@
         "pages_with_raw_html": 0,
         "templates_harmonized": 26,
         "templates_unmapped": 1,
-        "media_embeds": 0,
-        "max_page_bytes": 2867,
+        "media_embeds": 24,
+        "max_page_bytes": 2995,
+        "dangling_redirects_flagged": 1,
         "top_unmapped_templates": [
           [
             "character",
@@ -156,8 +159,8 @@
           ]
         ]
       },
-      "naiad_import_s": 0.156,
-      "total_s": 0.221,
+      "naiad_import_s": 0.147,
+      "total_s": 0.217,
       "naiad_exit_code": 0,
       "naiad_stdout": "41 pages",
       "naiad_left_out_count": 0,
@@ -173,7 +176,7 @@
       "download_bytes": 65971,
       "download_s": 0.0,
       "extract_s": 0.0,
-      "convert_s": 0.34,
+      "convert_s": 0.377,
       "stats": {
         "total_xml_pages": 158,
         "duplicate_page_blocks_deduped": 86,
@@ -189,7 +192,7 @@
         "templates_harmonized": 62,
         "templates_unmapped": 0,
         "media_embeds": 0,
-        "max_page_bytes": 16066,
+        "max_page_bytes": 16073,
         "top_unmapped_templates": [
           [
             "infobox song",
@@ -213,8 +216,8 @@
           ]
         ]
       },
-      "naiad_import_s": 0.184,
-      "total_s": 0.524,
+      "naiad_import_s": 0.187,
+      "total_s": 0.564,
       "naiad_exit_code": 0,
       "naiad_stdout": "63 pages",
       "naiad_left_out_count": 0,
@@ -230,7 +233,7 @@
       "download_bytes": 434208,
       "download_s": 0.0,
       "extract_s": 0.0,
-      "convert_s": 1.598,
+      "convert_s": 1.872,
       "stats": {
         "total_xml_pages": 924,
         "duplicate_page_blocks_deduped": 216,
@@ -246,7 +249,7 @@
         "templates_harmonized": 0,
         "templates_unmapped": 33,
         "media_embeds": 0,
-        "max_page_bytes": 30873,
+        "max_page_bytes": 30729,
         "top_unmapped_templates": [
           [
             "\u30c7\u30d5\u30a9\u30eb\u30c8\u30bd\u30fc\u30c8:\u306f\u3061\u3084\u308a\u306a",
@@ -282,8 +285,8 @@
           ]
         ]
       },
-      "naiad_import_s": 0.296,
-      "total_s": 1.894,
+      "naiad_import_s": 0.261,
+      "total_s": 2.133,
       "naiad_exit_code": 0,
       "naiad_stdout": "429 pages",
       "naiad_left_out_count": 0,
@@ -298,12 +301,12 @@
       "archive_url": "https://archive.org/download/wiki-editthisinfo_supernatural/editthisinfo_supernatural-20140117-history.xml.7z",
       "download_bytes": 141484,
       "download_s": 0.0,
-      "extract_s": 0.019,
-      "convert_s": 0.13,
+      "extract_s": 0.02,
+      "convert_s": 0.036,
       "stats": {
         "total_xml_pages": 73,
         "duplicate_page_blocks_deduped": 1,
-        "mainspace_written": 72,
+        "mainspace_written": 12,
         "redirects_written": 0,
         "categories_written": 0,
         "templates_seen": 0,
@@ -314,14 +317,15 @@
         "pages_with_raw_html": 2,
         "templates_harmonized": 0,
         "templates_unmapped": 0,
-        "media_embeds": 60,
-        "max_page_bytes": 29444,
+        "media_embeds": 0,
+        "max_page_bytes": 29366,
+        "spam_pages_skipped": 60,
         "top_unmapped_templates": []
       },
-      "naiad_import_s": 0.237,
-      "total_s": 0.386,
+      "naiad_import_s": 0.149,
+      "total_s": 0.205,
       "naiad_exit_code": 0,
-      "naiad_stdout": "72 pages",
+      "naiad_stdout": "12 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": []
     },
@@ -335,7 +339,7 @@
       "download_bytes": 100038,
       "download_s": 0.0,
       "extract_s": 0.0,
-      "convert_s": 0.469,
+      "convert_s": 0.532,
       "stats": {
         "total_xml_pages": 166,
         "duplicate_page_blocks_deduped": 0,
@@ -350,8 +354,8 @@
         "pages_with_raw_html": 1,
         "templates_harmonized": 41,
         "templates_unmapped": 50,
-        "media_embeds": 10,
-        "max_page_bytes": 17265,
+        "media_embeds": 13,
+        "max_page_bytes": 17199,
         "top_unmapped_templates": [
           [
             "episode",
@@ -387,8 +391,8 @@
           ]
         ]
       },
-      "naiad_import_s": 0.235,
-      "total_s": 0.704,
+      "naiad_import_s": 0.204,
+      "total_s": 0.736,
       "naiad_exit_code": 0,
       "naiad_stdout": "69 pages",
       "naiad_left_out_count": 0,
@@ -403,16 +407,16 @@
       "archive_url": "https://archive.org/download/wiki-wiki.chaos.jetzt-20261219/wiki.chaos.jetzt-20261219-pages.7z",
       "download_bytes": 278679,
       "download_s": 0.0,
-      "extract_s": 0.06,
-      "convert_s": 0.163,
+      "extract_s": 0.062,
+      "convert_s": 0.194,
       "stats": {
         "total_txt_files": 192,
         "mainspace_written": 192,
         "empty_or_invalid_title": 0,
-        "max_page_bytes": 69309
+        "max_page_bytes": 69259
       },
-      "naiad_import_s": 0.351,
-      "total_s": 0.574,
+      "naiad_import_s": 0.367,
+      "total_s": 0.623,
       "naiad_exit_code": 0,
       "naiad_stdout": "192 pages",
       "naiad_left_out_count": 0,
@@ -427,17 +431,17 @@
       "archive_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_srn_all_nopic_2026-10.zim",
       "download_bytes": 1323149,
       "download_s": 0.0,
-      "extract_s": 0.004,
-      "convert_s": 10.82,
+      "extract_s": 0.005,
+      "convert_s": 11.297,
       "stats": {
         "total_zim_entries": 1526,
         "mainspace_written": 1232,
         "redirects_written": 123,
         "non_html_skipped": 171,
-        "max_page_bytes": 13955
+        "max_page_bytes": 13923
       },
-      "naiad_import_s": 0.679,
-      "total_s": 11.503,
+      "naiad_import_s": 0.601,
+      "total_s": 11.903,
       "naiad_exit_code": 0,
       "naiad_stdout": "1355 pages",
       "naiad_left_out_count": 0,
@@ -452,15 +456,15 @@
       "archive_url": "https://huggingface.co/datasets/PhilSad/SCP-Wiki-Dataset/resolve/main/data/train-00000-of-00001.parquet",
       "download_bytes": 10250902,
       "download_s": 0.0,
-      "extract_s": 0.358,
-      "convert_s": 0.609,
+      "extract_s": 0.478,
+      "convert_s": 0.971,
       "stats": {
         "total_rows": 2311,
         "mainspace_written": 1000,
-        "max_page_bytes": 20798
+        "max_page_bytes": 20781
       },
-      "naiad_import_s": 1.536,
-      "total_s": 2.503,
+      "naiad_import_s": 1.597,
+      "total_s": 3.046,
       "naiad_exit_code": 0,
       "naiad_stdout": "1000 pages",
       "naiad_left_out_count": 0,
@@ -468,51 +472,50 @@
     }
   ],
   "naiad_benchmark": {
-    "db_bytes": 18821120,
-    "pages": 6259,
-    "names": 25279,
-    "links": 32592,
-    "tags": 6041,
-    "redlink_names": 19050,
-    "bytes_per_page": 3007.0,
+    "db_bytes": 18833408,
+    "pages": 6199,
+    "names": 24474,
+    "links": 32307,
+    "tags": 5746,
+    "redlink_names": 18305,
+    "bytes_per_page": 3038.1,
     "dbstat_bytes": {
-      "revisions": 7680000,
-      "search_data": 7155712,
-      "sqlite_autoindex_names_1": 851968,
-      "names": 765952,
-      "links_page": 364544,
-      "links": 348160,
-      "pages": 233472,
-      "sqlite_autoindex_pages_1": 208896,
-      "tags_page": 196608,
-      "tags": 192512,
-      "revisions_page": 98304,
+      "revisions": 7454720,
+      "search_data": 6873088,
+      "sqlite_autoindex_names_1": 823296,
+      "names": 741376,
+      "links_page": 360448,
+      "links": 356352,
+      "pages": 221184,
+      "sqlite_autoindex_pages_1": 196608,
+      "tags": 131072,
+      "tags_page": 126976,
+      "revisions_page": 94208,
       "search_docsize": 81920,
       "pages_name": 73728,
-      "search_idx": 36864,
+      "search_idx": 57344,
       "users": 4096,
       "sqlite_schema": 4096,
       "sqlite_autoindex_users_1": 4096,
       "sqlite_autoindex_sessions_1": 4096,
+      "sessions_expires": 4096,
       "sessions": 4096,
       "search_config": 4096,
-      "revisions_own": 4096
+      "revisions_own": 4096,
+      "pages_deleted": 4096
     },
-    "http_404_count": 2,
+    "http_404_count": 0,
     "http_errors": 0,
-    "http_error_samples": [
-      "404 /w/spacemally/Main%20Page",
-      "404 /w/spacemally/Main%20Page?brief"
-    ],
+    "http_error_samples": [],
     "http_latency_ms": {
-      "page_html_p50": 1.37,
-      "page_html_p95": 7.47,
-      "page_raw_p50": 0.84,
-      "page_raw_p95": 1.3,
-      "page_brief_p50": 0.94,
-      "page_brief_p95": 1.79,
-      "search_p50": 13.41,
-      "search_p95": 20.46
+      "page_html_p50": 1.21,
+      "page_html_p95": 5.25,
+      "page_raw_p50": 0.78,
+      "page_raw_p95": 1.5,
+      "page_brief_p50": 0.9,
+      "page_brief_p95": 2.83,
+      "search_p50": 11.03,
+      "search_p95": 12.45
     }
   }
 }

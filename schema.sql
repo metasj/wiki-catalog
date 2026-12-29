@@ -52,6 +52,13 @@ CREATE TABLE IF NOT EXISTS wikis (
     engagement_mode        TEXT NOT NULL DEFAULT 'mediawiki_api_polite',
     engagement_json        TEXT NOT NULL DEFAULT '{}', -- JSON: robots.txt, agents.md, llms.txt, maxlag, rest_api, datadump, recommended_rps, notes
 
+    -- First-Pass Risk + Noise Evaluation & Default Suppression Longlist
+    risk_noise_score       INTEGER NOT NULL DEFAULT 0, -- 0..100 composite score (higher = riskier/noisier)
+    risk_noise_level       TEXT NOT NULL DEFAULT 'clean', -- clean | caution | noisy | suppressed
+    risk_noise_signals     TEXT NOT NULL DEFAULT '[]', -- JSON array of explicit signal tags
+    risk_noise_eval_version TEXT NOT NULL DEFAULT '',  -- e.g. risk_noise_eval_v0.1.0
+    default_listed         INTEGER NOT NULL DEFAULT 1 CHECK (default_listed IN (0, 1)), -- 0 = suppressed longlist (excluded from default FTS5)
+
     -- Tier 3 / Future Public Domain Integration Readiness ("Longest Now")
     pd_horizon_notes       TEXT DEFAULT '',
     estimated_pd_year      INTEGER,
@@ -70,6 +77,15 @@ CREATE INDEX IF NOT EXISTS idx_wikis_good_pages ON wikis(good_pages DESC);
 CREATE INDEX IF NOT EXISTS idx_wikis_endangered ON wikis(endangered_score DESC);
 CREATE INDEX IF NOT EXISTS idx_wikis_rescue ON wikis(rescue_priority DESC);
 CREATE INDEX IF NOT EXISTS idx_wikis_superseded ON wikis(superseded_by);
+CREATE INDEX IF NOT EXISTS idx_wikis_risk_noise ON wikis(risk_noise_score DESC);
+CREATE INDEX IF NOT EXISTS idx_wikis_default_listed ON wikis(default_listed, tier, good_pages DESC);
+
+CREATE VIEW IF NOT EXISTS wikis_default AS
+SELECT * FROM wikis WHERE default_listed = 1;
+
+CREATE VIEW IF NOT EXISTS wikis_suppressed_longlist AS
+SELECT wiki_id, host, tier, farm, risk_noise_score, risk_noise_level, risk_noise_signals, risk_noise_eval_version, updated_at
+FROM wikis WHERE default_listed = 0;
 
 CREATE TABLE IF NOT EXISTS wiki_sources (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -101,6 +117,8 @@ CREATE TABLE IF NOT EXISTS catalog_meta (
     updated_at    TEXT NOT NULL
 );
 
+-- Default FTS5 index: populated strictly with `default_listed = 1` entries so risky/noisy items
+-- never appear in default searches while remaining tracked in `wikis_suppressed_longlist`.
 CREATE VIRTUAL TABLE IF NOT EXISTS wikis_fts USING fts5(
     wiki_id UNINDEXED,
     canonical_name,
@@ -109,7 +127,5 @@ CREATE VIRTUAL TABLE IF NOT EXISTS wikis_fts USING fts5(
     language,
     topic,
     license_spdx,
-    endangered_reasons,
-    content='wikis',
-    content_rowid='rowid'
+    endangered_reasons
 );
