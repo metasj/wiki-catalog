@@ -4,6 +4,21 @@ All notable dataset builds, evaluator versions, schema changes, and importer upg
 
 ---
 
+## `2026-12-29` — Pipeline `v0.3.0` (5×-Scale 10-Wiki Pilot, 30-Page Browser & Stress-Test Fixes)
+
+### 5×-Scale Pilot Benchmark (`data/pilot_10_5x_manifest.json` & `data/pilot_10_5x_benchmark.json`)
+- Selected 10 larger archived wikis across 5 archive formats (`mediawiki_xml`, `dokuwiki_ia`, `kiwix_zim`, `git_markdown`) and 6 languages/scripts (`kw`, `fr`, `en`, `zh`, `ru`, `pt`): `kwwiki`, `frwikivoyage`, `esolangs` (`CC0-1.0`), `postmarketos`, `lostmedia`, `zhpolandball`, `rtishchevo`, `openwrt-dw`, `ptwikivoyage-zim`, and `tldr-git` (`MIT`).
+- Imported **33,815 pages** (`5.45×` Pilot 1's `6,199` pages; `152,536` wikilinks, `56,026` global tag assignments, `0` `left_out`, `0` HTTP 404s, `0` HTTP errors) into a fresh Naiad SQLite vault (`1.71 ms` HTML p50, `0.91 ms` `?raw` p50, `0.98 ms` `?brief` p50, `13.12 ms` FTS5 search p50).
+- Added [`scripts/build_pilot_browser.py`](scripts/build_pilot_browser.py) to generate standalone interactive HTML pilot browsers (3 live-verified spotlight pages per source = 30 pages, 1× vs 5× scaling comparison, fenced code & Obsidian callout rendering, and `localStorage` review triage).
+
+### Importer Stress-Test Fixes (`scripts/import_to_naiad.py`)
+- **WikiTeam `zstd --long=31` support:** Set `zstd.ZstdDecompressor(max_window_size=1 << 31)` in `open_xml_stream` (resolved `Frame requires too much memory for decoding` on `zhpolandball`).
+- **Kiwix ZIM dangling-redirect guard:** Added two-pass `valid_titles` verification in `import_kiwix_zim`, emitting `quality: [broken-redirect]` + `> [!note] Unresolved Redirect` for out-of-slice ZIM redirects (eliminated 404s on `ptwikivoyage-zim`).
+- **Code block & plugin preservation:** Preserved MediaWiki `<syntaxhighlight>`/`<source>`/`<pre>` and DokuWiki `<code>`/`<file>` blocks as fenced Markdown code; harmonized French Wikivoyage travel listings (`{{Voir}}`, `{{Manger}}`, etc.) and `{{Info ...}}` infoboxes; converted DokuWiki `---- datatable/dataentry ----` plugin blocks to `> [!infobox]` callouts and stripped `<color>`/`<nowiki>`.
+- **Multilingual & caption polish:** Added Cornish/French/Russian/Chinese/Portuguese/Polish `Category:`/`File:`/`#REDIRECT` aliases, stripped `DEFAULTSORT:`/`デフォルトソート:`, switched media captions to `_caption_` (eliminating list-regex collision on `kwwiki`), and upgraded `import_git_markdown` to global tags + optional `subdir` filtering.
+
+---
+
 ## `2026-12-29` — Dataset `v0.2.0` (`risk_noise_eval_v0.1.0` + `FORMAT.md` `db45034`)
 
 ### Risk + Noise First-Pass Cleanup (`risk_noise_eval_v0.1.0`)

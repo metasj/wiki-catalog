@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "kwwiki",
+    "name": "Cornish Wikipedia (Wikimedia Official XML)",
+    "archetype": "wikimedia_wikipedia_xml",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://kw.wikipedia.org",
+    "url": "https://dumps.wikimedia.org/kwwiki/latest/kwwiki-latest-pages-articles.xml.bz2",
+    "filename": "kwwiki-latest-pages-articles.xml.bz2",
+    "max_pages": 5000
+  },
+  {
+    "slug": "frwikivoyage",
+    "name": "French Wikivoyage (Wikimedia Travel Guide XML)",
+    "archetype": "wikimedia_wikivoyage_xml",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://fr.wikivoyage.org",
+    "url": "https://dumps.wikimedia.org/frwikivoyage/latest/frwikivoyage-latest-pages-articles.xml.bz2",
+    "filename": "frwikivoyage-latest-pages-articles.xml.bz2",
+    "max_pages": 4000
+  },
+  {
+    "slug": "esolangs",
+    "name": "Esolang Wiki (Independent MediaWiki, CC0)",
+    "archetype": "independent_mediawiki_cc0_zst",
+    "format": "mediawiki_xml",
+    "license": "CC0-1.0",
+    "base_url": "https://esolangs.org",
+    "url": "https://archive.org/download/wiki-esolangs.org_w-20250225/esolangs.org_w-20250225-current.xml.zst",
+    "filename": "esolangs.org_w-20250225-current.xml.zst",
+    "max_pages": 4500
+  },
+  {
+    "slug": "postmarketos",
+    "name": "postmarketOS Wiki (Independent Linux MediaWiki)",
+    "archetype": "independent_foss_mediawiki_zst",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://wiki.postmarketos.org",
+    "url": "https://archive.org/download/wiki-wiki.postmarketos.org-20250225/wiki.postmarketos.org-20250225-current.xml.zst",
+    "filename": "wiki.postmarketos.org-20250225-current.xml.zst",
+    "max_pages": 4000
+  },
+  {
+    "slug": "lostmedia",
+    "name": "Lost Media Archive (Fandom MediaWiki .7z)",
+    "archetype": "fandom_mediawiki_7z",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-3.0",
+    "base_url": "https://lostmediaarchive.fandom.com",
+    "url": "https://archive.org/download/wiki-lostmediaarchivefandomcom/lostmediaarchivefandomcom-20200216-history.xml.7z",
+    "filename": "lostmediaarchivefandomcom-20200216-history.xml.7z",
+    "max_pages": 3500
+  },
+  {
+    "slug": "zhpolandball",
+    "name": "Chinese Polandball Wiki (Miraheze CJK .zst)",
+    "archetype": "miraheze_cjk_zst",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://zhpolandball.miraheze.org",
+    "url": "https://archive.org/download/wiki-zhpolandball.miraheze.org_w-20230826/zhpolandball.miraheze.org_w-20230826-history.xml.zst",
+    "filename": "zhpolandball.miraheze.org_w-20230826-history.xml.zst",
+    "max_pages": 3500
+  },
+  {
+    "slug": "rtishchevo",
+    "name": "Rtishchevo Encyclopedia (ShoutWiki Cyrillic .7z)",
+    "archetype": "shoutwiki_cyrillic_7z",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-3.0",
+    "base_url": "https://wikirtishchevo.shoutwiki.com",
+    "url": "https://archive.org/download/wiki-wikirtishchevoshoutwikicom_w/wikirtishchevoshoutwikicom_w-20140131-history.xml.7z",
+    "filename": "wikirtishchevoshoutwikicom_w-20140131-history.xml.7z",
+    "max_pages": 3500
+  },
+  {
+    "slug": "openwrt-dw",
+    "name": "OpenWrt Wiki (DokuWiki Technical Docs .7z)",
+    "archetype": "dokuwiki_ia_7z",
+    "format": "dokuwiki_ia",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://openwrt.org",
+    "url": "https://archive.org/download/wiki-openwrt.org-20230923/openwrt.org-20230923-pages.7z",
+    "filename": "openwrt.org-20230923-pages.7z",
+    "include_prefixes": ["docs/", "toh/"],
+    "max_pages": 3000
+  },
+  {
+    "slug": "ptwikivoyage-zim",
+    "name": "Portuguese Wikivoyage (Kiwix ZIM HTML)",
+    "archetype": "kiwix_zim_html",
+    "format": "kiwix_zim",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://pt.wikivoyage.org",
+    "url": "https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_pt_all_nopic_2026-12.zim",
+    "filename": "wikivoyage_pt_all_nopic_2026-12.zim",
+    "max_pages": 3000
+  },
+  {
+    "slug": "tldr-git",
+    "name": "tldr-pages CLI Wiki (Git Markdown Repo)",
+    "archetype": "git_markdown_wiki",
+    "format": "git_markdown",
+    "license": "MIT",
+    "base_url": "https://github.com/tldr-pages/tldr/blob/main",
+    "url": "https://github.com/tldr-pages/tldr.git",
+    "subdir": "pages",
+    "max_pages": 3000
+  }
+]
