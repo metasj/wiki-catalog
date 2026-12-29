@@ -1,18 +1,18 @@
 # wiki-catalog
 
-A unified, one-entry-per-wiki catalog of **116,026+ public wikis & collaborative knowledge projects** (`509,137` linked sources), split into three license-clean SQLite shards (`tier1.db`, `tier2.db`, `tier3.db`), plus polite live engagement & license probers and archive-first multi-format importers.
+A unified catalog of **115,000+ public wikis & collaborative knowledge projects** (from `500,000` linked sources), split into three SQLite shards (`tier1`, `tier2`, `tier3`). With tools for polite engagement with archives and live sites, license probers, and archive-first multi-format importers.
 
-Designed to be useful both **standalone** (for WikiTeam archival triage, open-knowledge research, dataset pipelines, and WCP/[`wiki-mcp`](https://github.com/metasj/wiki-mcp) discovery routing) and as an ingestion source for [`naiad`](https://github.com/metasj/naiad) vaults.
+Designed to be useful both standalone (for WikiTeam archival triage, open-knowledge research, dataset pipelines, and WCP/[`wiki-mcp`](https://github.com/metasj/wiki-mcp) discovery routing), as an ingestion source for [`naiad`](https://github.com/metasj/naiad) vaults, and as a reference for claim extraction for the evidence.guide.
 
 ## 3-Shard License Architecture
 
 | Shard | Scope | License Policy | Current Snapshot |
 | :--- | :--- | :--- | ---: |
-| **`tier1.db`** | **Living Open Library** | Open Definition 2.1 (`CC0`, `PD`, `CC BY`, `CC BY-SA 3.0/4.0`, `GFDL` dual, `ODbL`) | `97,326` wikis (`10.24 MB` `.jsonl.gz`) |
-| **`tier2.db`** | **NC-SA Quarantine** | NonCommercial derivative-allowing (`CC BY-NC-SA`, `CC BY-NC`; includes media wikis `nccommons.org` & `openverse.org`). **Zero `-ND` entries.** | `270` wikis (`0.04 MB` `.jsonl.gz`) |
-| **`tier3.db`** | **World Knowledge Catalog ("Longest Now")** | All `-ND` (`CC BY-ND`, `CC BY-NC-ND`), copyrighted, proprietary, or unverified-license wikis & collaborative knowledge projects; tracks cultural snapshots & PD horizons | `18,430` wikis (`1.59 MB` `.jsonl.gz`) |
+| **`tier1.db`** | **Living Open Library** | Any [free license](https://freedomdefined.org/Definition), including `CC0`, `PD`, `CC BY`, `CC BY-SA 3.0/4.0`, `GFDL` dual, `ODbL` | `97,326` wikis (`10.24 MB` `.jsonl.gz`) |
+| **`tier2.db`** | **NC-SA Library** | Non-commercial licenses (`CC BY-NC-SA`, `CC BY-NC`; includes media wikis `nccommons.org` & `openverse.org`). **Zero `-ND` entries.** | `270` wikis (`0.04 MB` `.jsonl.gz`) |
+| **`tier3.db`** | **World Knowledge Catalog ("Longest Now")** | All `-ND` (`CC BY-ND`, `CC BY-NC-ND`); works licensed for research or university use only; unverified wikis; and copyrighted or proprietary knowledge projects. Tracks cultural snapshots & PD horizons | `18,430` wikis (`1.59 MB` `.jsonl.gz`) |
 
-See [`schema.sql`](schema.sql) for the shared SQLite + FTS5 schema and [`data/catalog_summary.json`](data/catalog_summary.json) for per-farm totals and top endangered rescue priorities.
+See [`schema.sql`](schema.sql) for the shared SQLite + FTS5 schema and [`data/catalog_summary.json`](data/catalog_summary.json) for per-farm totals and rescue priorities for endangered wikis.
 
 ## Repository Layout
 
@@ -54,5 +54,5 @@ python3 scripts/import_to_naiad.py \
 
 ## Companion Repositories
 
-- **[`metasj/wiki-mcp`](https://github.com/metasj/wiki-mcp)** (WCP) — Lean MCP gateway & protocol for agents interacting with Wikimedia and other public wikis.
+- **[`metasj/wiki-mcp`](https://github.com/metasj/wiki-mcp)** (WCP) — A simple MCP gateway & protocol for agents interacting with Wikimedia and other public wikis.
 - **[`metasj/naiad`](https://github.com/metasj/naiad)** — Minimal Markdown/SQLite wiki engine (`Light`, `Spring`, `Stream`, `Rapids`).
