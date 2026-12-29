@@ -1461,6 +1461,47 @@ def build_all():
             add_source(wid, stype, url, label, fmt)
     meta_counts["curated_projects"] = len(CURATED_KNOWLEDGE_PROJECTS)
 
+    # Apply verified ShoutWiki siteinfo sweep (IA siteinfo.json + polite live sample) if available
+    sw_sweep_path = DATA_DIR / "shoutwiki_siteinfo_sweep.json"
+    if sw_sweep_path.exists():
+        try:
+            sw_data = json.loads(sw_sweep_path.read_text(encoding="utf-8"))
+            sw_applied = 0
+            for r in sw_data.get("results", []):
+                if not r.get("ok") or not r.get("classified"):
+                    continue
+                host = r["host"].lower()
+                w = ensure_wiki(host, {
+                    "canonical_name": r.get("sitename") or host.split(".")[0],
+                    "canonical_url": f"https://{host}/",
+                    "host": host, "farm": "shoutwiki", "engine": "mediawiki",
+                })
+                w["tier"] = r["classified"]["tier"]
+                w["license_spdx"] = r["classified"]["spdx"]
+                w["license_raw"] = r.get("rights_text") or r.get("rights_url") or w.get("license_raw", "")
+                w["license_confidence"] = "verified_api"
+                if r.get("sitename"):
+                    w["canonical_name"] = r["sitename"]
+                if r.get("lang"):
+                    w["language"] = r["lang"]
+                if r.get("generator"):
+                    w["engine_version"] = r["generator"]
+                if r.get("articles", 0) > w.get("good_pages", 0):
+                    w["good_pages"] = r["articles"]
+                if r.get("pages", 0) > w.get("total_pages", 0):
+                    w["total_pages"] = r["pages"]
+                if r.get("edits", 0) > w.get("edits", 0):
+                    w["edits"] = r["edits"]
+                if r.get("images", 0) > w.get("files_count", 0):
+                    w["files_count"] = r["images"]
+                if r.get("ia_identifier"):
+                    add_source(host, "ia_wikiteam", f"https://archive.org/details/{r['ia_identifier']}", f"IA WikiTeam snapshot ({r.get('ia_date', '')})", "xml_zst")
+                sw_applied += 1
+            meta_counts["shoutwiki_siteinfo_verified"] = sw_applied
+            print(f"  Applied {sw_applied} verified ShoutWiki siteinfo records (IA + live)", flush=True)
+        except Exception as e:
+            print(f"  [warn] failed loading {sw_sweep_path.name}: {e}", flush=True)
+
     # ------------------------------------------------------------------
     # 7. Compute Endangered Status, Engagement Profiles & Write Shards
     # ------------------------------------------------------------------

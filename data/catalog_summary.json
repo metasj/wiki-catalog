@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:51:40Z",
+  "generated_at": "2026-12-29T15:07:12Z",
   "upstream_registries": {
     "wikistats_wikipedias": 364,
     "wikistats_wiktionaries": 198,
@@ -40,28 +40,29 @@
     "wikibase_cloud": 1591,
     "kiwix_opds_total": 3706,
     "kiwix_opds_matched": 1325,
-    "curated_projects": 34
+    "curated_projects": 34,
+    "shoutwiki_siteinfo_verified": 141
   },
   "shards": {
     "tier1": {
-      "wikis": 97339,
-      "sources": 458949,
-      "db_bytes": 234631168
+      "wikis": 97326,
+      "sources": 458979,
+      "db_bytes": 234647552
     },
     "tier2": {
-      "wikis": 250,
-      "sources": 1213,
-      "db_bytes": 704512
+      "wikis": 270,
+      "sources": 1308,
+      "db_bytes": 774144
     },
     "tier3": {
       "wikis": 18430,
       "sources": 48850,
-      "db_bytes": 34963456
+      "db_bytes": 34959360
     },
     "catalog_all": {
-      "wikis": 116019,
-      "sources": 509012,
-      "db_bytes": 269926400
+      "wikis": 116026,
+      "sources": 509137,
+      "db_bytes": 269996032
     }
   },
   "tier1_breakdown_by_farm": {
@@ -138,10 +139,10 @@
       "files_count": 1296
     },
     "shoutwiki": {
-      "wikis": 4409,
-      "good_pages": 0,
-      "total_pages": 0,
-      "files_count": 0
+      "wikis": 4396,
+      "good_pages": 5082,
+      "total_pages": 24168,
+      "files_count": 9368
     },
     "wikkii": {
       "wikis": 3267,
@@ -223,12 +224,12 @@
     }
   },
   "tier1_totals": {
-    "wikis": 97339,
-    "good_pages": 902364912,
-    "total_pages": 1514495464,
-    "files_count": 233569008,
-    "edits": 9583645427,
-    "excluding_superseded_fandom_good_pages": 900927312
+    "wikis": 97326,
+    "good_pages": 902369994,
+    "total_pages": 1514519632,
+    "files_count": 233578376,
+    "edits": 9583758531,
+    "excluding_superseded_fandom_good_pages": 900932394
   },
   "top_endangered_tier1": [
     {
