@@ -1,6 +1,6 @@
 ---
 source: http://www.guildwiki.es/wiki/Portada
-license: CC-BY-NC-3.0
+license: CC-BY-NC-SA-3.0
 tags: [tier:2, farm:independent, engine:mediawiki, endangered:critical, lang:es]
 ---
 # GuildWiki.es
@@ -11,7 +11,7 @@ tier: 2
 kind: wiki
 engine: MediaWiki 1.19.0
 farm: independent
-license: CC-BY-NC-3.0 (verified_api)
+license: CC-BY-NC-SA-3.0 (verified_api)
 good_pages: 14,449
 total_pages: 39,437
 files: 15,342

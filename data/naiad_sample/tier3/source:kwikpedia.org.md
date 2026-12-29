@@ -1,33 +1,32 @@
 ---
-source: https://wikiapiary.com/wiki/Main_Page
+source: http://kwikpedia.org/api.php
 license: Unknown
-tags: [tier:3, farm:independent, engine:mediawiki, endangered:high, lang:en]
+tags: [tier:3, farm:independent, engine:mediawiki, endangered:high]
 ---
-# WikiApiary
+# Kwikpedia
 
 :::infobox
-wiki_id: wikiapiary.com
+wiki_id: kwikpedia.org
 tier: 3
 kind: wiki
-engine: MediaWiki 1.43.11
+engine: mediawiki
 farm: independent
 license: Unknown (unknown)
-good_pages: 1,065,462
-total_pages: 1,142,438
-files: 30,434
-endangered: high (50/100, rescue_priority=301.38)
+good_pages: 365,698
+total_pages: 419,628
+files: 7
+endangered: high (50/100, rescue_priority=278.16)
 engagement_mode: mediawiki_api_polite
 :::
 
 ## Known Sources & Mirrors
-- **api_mediawiki**: [MediaWiki Action API](https://wikiapiary.com/w/api.php) (`api_json`)
-- **live_web**: [Live website](https://wikiapiary.com/wiki/Main_Page) (`html`)
-- **registry_ref**: [mediawiki-projects-list (standalone)](https://github.com/Markus-Rost/mediawiki-projects-list) (`json`)
+- **api_mediawiki**: [MediaWiki Action API](http://kwikpedia.org/api.php) (`api_json`)
+- **live_web**: [Live website](http://kwikpedia.org/api.php) (`html`)
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
 
 ## Endangered Status & Archival Priority
-- Score: **50/100** (`high`), Rescue priority: **301.38**
-- Risk factors: `http_894_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Score: **50/100** (`high`), Rescue priority: **278.16**
+- Risk factors: `http_892_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

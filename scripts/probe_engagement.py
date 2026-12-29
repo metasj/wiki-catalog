@@ -182,59 +182,82 @@ def probe_one(wiki: dict, api_urls: list[str]) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=20, help="Number of diverse notable wikis to probe live")
+    ap.add_argument("--limit", type=int, default=45, help="Number of diverse notable wikis to probe live")
     args = ap.parse_args()
 
     conn = sqlite3.connect(str(SHARDS_DIR / "catalog_all.db"))
     conn.row_factory = sqlite3.Row
 
-    # Pick a representative sample across Tier 1, Tier 2, Tier 3 (Wikimedia, Miraheze, Wiki.gg, Indie, Wikibase, Unverified)
+    # Representative cross-section: Tier 1, Tier 2, Tier 3 unverified top independent MediaWikis,
+    # and live health checks across the 9 cross-checked farms + Wikibase Cloud + Wikimedia.
     priority_ids = [
-        "en.wikipedia.org", "appropedia.org", "tolkiengateway.net", "en.uesp.net",
-        "wiki.archlinux.org", "minecraft.wiki", "rationalwiki.org", "rosettacode.org",
-        "encyclopediaofmath.org", "wiki.openstreetmap.org", "hereus.miraheze.org",
-        "lexbib.wikibase.cloud", "ballotpedia.org", "proteopedia.org", "scholarpedia.org",
-        "pcgamingwiki.com", "fanlore.org", "snpedia.com", "geschichtewiki.wien.gv.at",
-        "lietuvai.lt",
+        # Wikimedia & Tier 1 anchors
+        "en.wikipedia.org", "en.wiktionary.org", "commons.wikimedia.org", "www.wikidata.org",
+        "appropedia.org", "tolkiengateway.net", "en.uesp.net", "wiki.archlinux.org",
+        "rationalwiki.org", "rosettacode.org", "encyclopediaofmath.org", "wiki.openstreetmap.org",
+        "wiki.debian.org", "wiki.gentoo.org", "mariowiki.com", "sarna.net",
+        # Tier 2 NC-SA & Tier 3 ND checks
+        "minecraft.wiki", "oldschool.runescape.wiki", "terraria.wiki.gg", "bulbapedia.bulbagarden.net",
+        "pcgamingwiki.com", "fanlore.org", "snpedia.com", "geschichtewiki.wien.gv.at", "wikem.org",
+        # Top unverified Tier 3 independent MediaWikis (candidates for live license promotion!)
+        "lietuvai.lt", "help.libreoffice.org", "lsj.gr", "wikiapiary.com",
+        "thethirdturn.com", "youbianku.com", "cdwiki.de", "qiuwenbaike.cn",
+        "rywiki.tsadra.org", "ballotpedia.org", "proteopedia.org", "scholarpedia.org",
+        # 9-farm & Wikibase Cloud representatives
+        "hereus.miraheze.org", "lexbib.wikibase.cloud", "scp-wiki.wikidot.com",
+        "meta.telepedia.net", "skywiki.org", "aceattorney.neoseeker.com",
+        "02horizons.shoutwiki.com", "editthis.info/Choose_Your_Own_Adventure",
     ][: args.limit]
 
     placeholders = ",".join("?" for _ in priority_ids)
     rows = conn.execute(f"SELECT * FROM wikis WHERE wiki_id IN ({placeholders})", priority_ids).fetchall()
-    # Fill up if any missing
-    if len(rows) < args.limit:
-        extra = conn.execute(
-            "SELECT * FROM wikis WHERE engine='mediawiki' AND http_status=200 ORDER BY good_pages DESC LIMIT ?",
-            (args.limit - len(rows),),
-        ).fetchall()
-        seen = {r["wiki_id"] for r in rows}
-        rows = list(rows) + [r for r in extra if r["wiki_id"] not in seen]
-
+    seen = {r["wiki_id"] for r in rows}
+    # Add any requested probe host not yet in DB as a minimal synthetic probe dict
+    extra_hosts = [pid for pid in priority_ids if pid not in seen]
     tasks = []
     for r in rows:
         w = dict(r)
         apis = [s[0] for s in conn.execute("SELECT url FROM wiki_sources WHERE wiki_id=? AND source_type='api_mediawiki'", (w["wiki_id"],)).fetchall()]
         tasks.append((w, apis))
+    for eh in extra_hosts:
+        tasks.append(({"wiki_id": eh, "canonical_name": eh, "host": eh, "farm": "unknown", "engagement_mode": "mediawiki_api_polite"}, []))
     conn.close()
 
     print(f"Probing {len(tasks)} wikis politely (metadata-only)...", flush=True)
     results = []
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=8) as ex:
         futs = [ex.submit(probe_one, w, apis) for w, apis in tasks]
         for fut in as_completed(futs):
             res = fut.result()
             results.append(res)
             lic_str = res["inferred_license"]["spdx"] if res["inferred_license"] else "n/a"
             print(
-                f"  {res['wiki_id']:30s} api={str(res['siteinfo_ok']):5s} rest={str(res['has_rest_api']):5s} "
+                f"  {res['wiki_id']:36s} api={str(res['siteinfo_ok']):5s} rest={str(res['has_rest_api']):5s} "
                 f"agents={str(res['agents_md']):5s} llms={str(res['llms_txt']):5s} "
-                f"ia_dumps={res['ia_wikiteam_dumps']:3d} ({res['ia_latest_dump_date'] or 'none':10s}) lic={lic_str}",
+                f"ia={res['ia_wikiteam_dumps']:4d} ({res['ia_latest_dump_date'] or 'none':10s}) lic={lic_str}",
                 flush=True,
             )
 
     results.sort(key=lambda x: x["wiki_id"])
     out_path = DATA_DIR / "probe_sample.json"
     out_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
-    print(f"\nWrote live probe results to {out_path}", flush=True)
+
+    # Summary counts
+    api_ok = sum(1 for r in results if r["siteinfo_ok"])
+    rest_ok = sum(1 for r in results if r["has_rest_api"])
+    ag_ok = sum(1 for r in results if r["agents_md"])
+    ll_ok = sum(1 for r in results if r["llms_txt"])
+    rob_ok = sum(1 for r in results if r["robots"].get("present"))
+    ai_blk = sum(1 for r in results if r["robots"].get("disallows_ai_bots"))
+    ia_ok = sum(1 for r in results if r["ia_wikiteam_dumps"] > 0)
+    lic_ok = sum(1 for r in results if r["inferred_license"])
+    print(
+        f"\nProbe summary ({len(results)} wikis): siteinfo_api={api_ok}, rest_api={rest_ok}, "
+        f"robots_txt={rob_ok} (ai_bot_rules={ai_blk}), agents_md={ag_ok}, llms_txt={ll_ok}, "
+        f"ia_wikiteam_present={ia_ok}, live_license_verified={lic_ok}",
+        flush=True,
+    )
+    print(f"Wrote live probe results to {out_path}", flush=True)
 
 
 if __name__ == "__main__":

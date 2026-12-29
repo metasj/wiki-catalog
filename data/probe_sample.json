@@ -1,9 +1,73 @@
 [
   {
+    "wiki_id": "02horizons.shoutwiki.com",
+    "canonical_name": "02horizons",
+    "host": "02horizons.shoutwiki.com",
+    "probed_at": "2026-12-29T14:34:03Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 10.0,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "http://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "live_rights_text": "Creative Commons Attribution-Noncommercial-Share Alike 3.0",
+    "inferred_license": {
+      "tier": 2,
+      "spdx": "CC-BY-NC-SA-3.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "PageImages",
+      "Scribunto",
+      "VisualEditor"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 1,
+    "ia_latest_dump_date": "2025-03-22",
+    "ia_latest_identifier": "wiki-02horizons.shoutwiki.com_w-20250322",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.1
+  },
+  {
+    "wiki_id": "aceattorney.neoseeker.com",
+    "canonical_name": "aceattorney",
+    "host": "aceattorney.neoseeker.com",
+    "probed_at": "2026-12-29T14:34:03Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 3,
+    "ia_latest_dump_date": "2022-06-27",
+    "ia_latest_identifier": "wiki-aceattorneyneoseekercom_w-20220627",
+    "recommended_channel": "ia_wikiteam",
+    "recommended_rps": 0.25
+  },
+  {
     "wiki_id": "appropedia.org",
     "canonical_name": "Appropedia",
     "host": "appropedia.org",
-    "probed_at": "2026-12-29T12:50:48Z",
+    "probed_at": "2026-12-29T14:34:03Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -40,7 +104,7 @@
     "wiki_id": "ballotpedia.org",
     "canonical_name": "Ballotpedia",
     "host": "ballotpedia.org",
-    "probed_at": "2026-12-29T12:50:48Z",
+    "probed_at": "2026-12-29T14:34:03Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -62,10 +126,75 @@
     "recommended_rps": 0.5
   },
   {
+    "wiki_id": "bulbapedia.bulbagarden.net",
+    "canonical_name": "Bulbapedia",
+    "host": "bulbapedia.bulbagarden.net",
+    "probed_at": "2026-12-29T14:34:03Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 5.0,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "http://creativecommons.org/licenses/by-nc-sa/2.5/",
+    "live_rights_text": "Attribution-NonCommercial-ShareAlike 2.5",
+    "inferred_license": {
+      "tier": 2,
+      "spdx": "CC-BY-NC-SA-3.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "CirrusSearch",
+      "Math",
+      "PageImages",
+      "Parsoid",
+      "Scribunto",
+      "TextExtracts",
+      "VisualEditor"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 2,
+    "ia_latest_dump_date": "2025-02-25",
+    "ia_latest_identifier": "wiki-bulbapedia.bulbagarden.net_w-20250225",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.2
+  },
+  {
+    "wiki_id": "cdwiki.de",
+    "canonical_name": "CDWiki",
+    "host": "cdwiki.de",
+    "probed_at": "2026-12-29T14:34:03Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": false,
+      "http_status": 0
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 0,
+    "ia_latest_dump_date": "",
+    "ia_latest_identifier": "",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.5
+  },
+  {
     "wiki_id": "commons.wikimedia.org",
     "canonical_name": "Wikimedia Commons",
     "host": "commons.wikimedia.org",
-    "probed_at": "2026-12-29T12:50:55Z",
+    "probed_at": "2026-12-29T14:34:03Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -104,10 +233,38 @@
     "recommended_rps": 0.2
   },
   {
+    "wiki_id": "editthis.info/Choose_Your_Own_Adventure",
+    "canonical_name": "Choose_Your_Own_Adventure",
+    "host": "editthis.info",
+    "probed_at": "2026-12-29T14:34:03Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 1300,
+    "ia_latest_dump_date": "2025-06-13",
+    "ia_latest_identifier": "wiki-editthis.info_charas_project-20250613",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.5
+  },
+  {
     "wiki_id": "en.uesp.net",
     "canonical_name": "UESPWiki",
     "host": "en.uesp.net",
-    "probed_at": "2026-12-29T12:50:48Z",
+    "probed_at": "2026-12-29T14:34:05Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -141,7 +298,7 @@
     "wiki_id": "en.wikipedia.org",
     "canonical_name": "English Wikipedia",
     "host": "en.wikipedia.org",
-    "probed_at": "2026-12-29T12:50:48Z",
+    "probed_at": "2026-12-29T14:34:05Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -181,7 +338,7 @@
     "wiki_id": "en.wiktionary.org",
     "canonical_name": "English Wiktionary",
     "host": "en.wiktionary.org",
-    "probed_at": "2026-12-29T12:50:56Z",
+    "probed_at": "2026-12-29T14:34:05Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -221,7 +378,7 @@
     "wiki_id": "encyclopediaofmath.org",
     "canonical_name": "Encyclopedia of Mathematics",
     "host": "encyclopediaofmath.org",
-    "probed_at": "2026-12-29T12:50:48Z",
+    "probed_at": "2026-12-29T14:34:06Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -253,7 +410,7 @@
     "wiki_id": "fanlore.org",
     "canonical_name": "Fanlore",
     "host": "fanlore.org",
-    "probed_at": "2026-12-29T12:50:48Z",
+    "probed_at": "2026-12-29T14:34:06Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -275,10 +432,63 @@
     "recommended_rps": 0.5
   },
   {
+    "wiki_id": "geschichtewiki.wien.gv.at",
+    "canonical_name": "geschichtewiki.wien.gv.at",
+    "host": "geschichtewiki.wien.gv.at",
+    "probed_at": "2026-12-29T14:34:28Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": false,
+      "http_status": 403
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 3,
+    "ia_latest_dump_date": "2025-10-06",
+    "ia_latest_identifier": "wiki-www.geschichtewiki.wien.gv.at-20251005",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.5
+  },
+  {
+    "wiki_id": "help.libreoffice.org",
+    "canonical_name": "LibreOffice Help",
+    "host": "help.libreoffice.org",
+    "probed_at": "2026-12-29T14:34:06Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 0,
+    "ia_latest_dump_date": "",
+    "ia_latest_identifier": "",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.5
+  },
+  {
     "wiki_id": "hereus.miraheze.org",
     "canonical_name": "Hereusian Universe",
     "host": "hereus.miraheze.org",
-    "probed_at": "2026-12-29T12:50:50Z",
+    "probed_at": "2026-12-29T14:34:06Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -300,15 +510,18 @@
     "recommended_rps": 1.0
   },
   {
-    "wiki_id": "lietuvai.lt",
-    "canonical_name": "Enciklopedija Lietuvai ir Pasauliui (ELIP)",
-    "host": "lietuvai.lt",
-    "probed_at": "2026-12-29T12:50:50Z",
+    "wiki_id": "lexbib.wikibase.cloud",
+    "canonical_name": "lexbib.wikibase.cloud",
+    "host": "lexbib.wikibase.cloud",
+    "probed_at": "2026-12-29T14:34:29Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
-      "present": false,
-      "http_status": 0
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": false
     },
     "siteinfo_ok": false,
     "live_rights_url": "",
@@ -318,17 +531,154 @@
     "has_datadump": false,
     "has_rest_api": false,
     "maxlag_supported": false,
+    "ia_wikiteam_dumps": 0,
+    "ia_latest_dump_date": "",
+    "ia_latest_identifier": "",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.5
+  },
+  {
+    "wiki_id": "lietuvai.lt",
+    "canonical_name": "Enciklopedija Lietuvai ir Pasauliui (ELIP)",
+    "host": "lietuvai.lt",
+    "probed_at": "2026-12-29T14:34:07Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 300.0,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "live_rights_text": "Creative Commons Attribution Share Alike",
+    "inferred_license": {
+      "tier": 1,
+      "spdx": "CC-BY-SA-3.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "Math",
+      "Scribunto"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
     "ia_wikiteam_dumps": 2,
     "ia_latest_dump_date": "2024-01-25",
     "ia_latest_identifier": "wiki-futbolas.lietuvai.lt_w-20240124",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.003
+  },
+  {
+    "wiki_id": "lsj.gr",
+    "canonical_name": "LSJ",
+    "host": "lsj.gr",
+    "probed_at": "2026-12-29T14:34:07Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 1,
+    "ia_latest_dump_date": "2014-03-04",
+    "ia_latest_identifier": "wiki-lsjgr",
     "recommended_channel": "mediawiki_api_polite",
-    "recommended_rps": 0.5
+    "recommended_rps": 0.25
+  },
+  {
+    "wiki_id": "mariowiki.com",
+    "canonical_name": "Super Mario Wiki",
+    "host": "mariowiki.com",
+    "probed_at": "2026-12-29T14:34:07Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 1.0,
+      "disallows_api": true,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "live_rights_text": "Attribution-ShareAlike 4.0 International",
+    "inferred_license": {
+      "tier": 1,
+      "spdx": "CC-BY-SA-4.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "CirrusSearch",
+      "Math",
+      "PageImages",
+      "Scribunto",
+      "TextExtracts"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 3,
+    "ia_latest_dump_date": "2026-02-09",
+    "ia_latest_identifier": "wiki-www.mariowiki.com-20260120",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 1.0
+  },
+  {
+    "wiki_id": "meta.telepedia.net",
+    "canonical_name": "Meta (Telepedia)",
+    "host": "meta.telepedia.net",
+    "probed_at": "2026-12-29T14:34:07Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 2.5,
+      "disallows_api": true,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "live_rights_text": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+    "inferred_license": {
+      "tier": 1,
+      "spdx": "CC-BY-SA-3.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "Parsoid",
+      "Scribunto",
+      "VisualEditor"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 2,
+    "ia_latest_dump_date": "2026-03-30",
+    "ia_latest_identifier": "wiki-meta.telepedia.net-20260330",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.4
   },
   {
     "wiki_id": "minecraft.wiki",
     "canonical_name": "Minecraft Wiki",
     "host": "minecraft.wiki",
-    "probed_at": "2026-12-29T12:50:51Z",
+    "probed_at": "2026-12-29T14:34:08Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -365,10 +715,78 @@
     "recommended_rps": 0.25
   },
   {
+    "wiki_id": "oldschool.runescape.wiki",
+    "canonical_name": "Old School RuneScape Wiki",
+    "host": "oldschool.runescape.wiki",
+    "probed_at": "2026-12-29T14:34:09Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "live_rights_text": "CC BY-NC-SA 3.0",
+    "inferred_license": {
+      "tier": 2,
+      "spdx": "CC-BY-NC-SA-3.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "CirrusSearch",
+      "Math",
+      "PageImages",
+      "Parsoid",
+      "Scribunto",
+      "TextExtracts",
+      "VisualEditor"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 2,
+    "ia_latest_dump_date": "2025-10-09",
+    "ia_latest_identifier": "wiki-oldschool.runescape.wiki-20251006",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.25
+  },
+  {
+    "wiki_id": "pcgamingwiki.com",
+    "canonical_name": "pcgamingwiki.com",
+    "host": "pcgamingwiki.com",
+    "probed_at": "2026-12-29T14:34:28Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 7,
+    "ia_latest_dump_date": "2025-07-07",
+    "ia_latest_identifier": "wiki-www.pcgamingwiki.com_w-20250702",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.25
+  },
+  {
     "wiki_id": "proteopedia.org",
     "canonical_name": "Proteopedia",
     "host": "proteopedia.org",
-    "probed_at": "2026-12-29T12:50:51Z",
+    "probed_at": "2026-12-29T14:34:09Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -390,10 +808,38 @@
     "recommended_rps": 0.5
   },
   {
+    "wiki_id": "qiuwenbaike.cn",
+    "canonical_name": "\u6c42\u95fb\u767e\u79d1",
+    "host": "qiuwenbaike.cn",
+    "probed_at": "2026-12-29T14:34:10Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": true,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 0,
+    "ia_latest_dump_date": "",
+    "ia_latest_identifier": "",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.25
+  },
+  {
     "wiki_id": "rationalwiki.org",
     "canonical_name": "RationalWiki",
     "host": "rationalwiki.org",
-    "probed_at": "2026-12-29T12:50:52Z",
+    "probed_at": "2026-12-29T14:34:10Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -418,7 +864,7 @@
     "wiki_id": "rosettacode.org",
     "canonical_name": "Rosetta Code",
     "host": "rosettacode.org",
-    "probed_at": "2026-12-29T12:50:52Z",
+    "probed_at": "2026-12-29T14:34:10Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -440,10 +886,70 @@
     "recommended_rps": 1.0
   },
   {
+    "wiki_id": "rywiki.tsadra.org",
+    "canonical_name": "Rangjung Yeshe Wiki - Dharma Dictionary",
+    "host": "rywiki.tsadra.org",
+    "probed_at": "2026-12-29T14:34:11Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 5.0,
+      "disallows_api": true,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 1,
+    "ia_latest_dump_date": "2012-08-07",
+    "ia_latest_identifier": "wiki-rywikitsadraorg",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.2
+  },
+  {
+    "wiki_id": "sarna.net",
+    "canonical_name": "BattleTechWiki",
+    "host": "sarna.net",
+    "probed_at": "2026-12-29T14:34:12Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://www.gnu.org/copyleft/fdl.html",
+    "live_rights_text": "GNU FDL 1.2",
+    "inferred_license": null,
+    "extensions_useful": [
+      "PageImages",
+      "Scribunto",
+      "SemanticMediaWiki"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 2,
+    "ia_latest_dump_date": "2025-02-25",
+    "ia_latest_identifier": "wiki-www.sarna.net_wiki-20250225",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.25
+  },
+  {
     "wiki_id": "scholarpedia.org",
     "canonical_name": "Scholarpedia",
     "host": "scholarpedia.org",
-    "probed_at": "2026-12-29T12:50:53Z",
+    "probed_at": "2026-12-29T14:34:14Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -465,10 +971,66 @@
     "recommended_rps": 0.5
   },
   {
+    "wiki_id": "scp-wiki.wikidot.com",
+    "canonical_name": "SCP Foundation Wiki",
+    "host": "scp-wiki.wikidot.com",
+    "probed_at": "2026-12-29T14:34:14Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 0,
+    "ia_latest_dump_date": "",
+    "ia_latest_identifier": "",
+    "recommended_channel": "hf_dataset",
+    "recommended_rps": 0.5
+  },
+  {
+    "wiki_id": "skywiki.org",
+    "canonical_name": "skywiki.org",
+    "host": "skywiki.org",
+    "probed_at": "2026-12-29T14:34:31Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 71,
+    "ia_latest_dump_date": "2025-06-12",
+    "ia_latest_identifier": "wiki-retrohaven.skywiki.org-20250612",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.5
+  },
+  {
     "wiki_id": "snpedia.com",
     "canonical_name": "SNPedia",
     "host": "snpedia.com",
-    "probed_at": "2026-12-29T12:50:53Z",
+    "probed_at": "2026-12-29T14:34:15Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -490,10 +1052,84 @@
     "recommended_rps": 0.5
   },
   {
+    "wiki_id": "terraria.wiki.gg",
+    "canonical_name": "terraria",
+    "host": "terraria.wiki.gg",
+    "probed_at": "2026-12-29T14:34:16Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 1.0,
+      "disallows_api": true,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+    "live_rights_text": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 License",
+    "inferred_license": {
+      "tier": 2,
+      "spdx": "CC-BY-NC-SA-4.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "CirrusSearch",
+      "PageImages",
+      "Parsoid",
+      "Scribunto",
+      "TextExtracts"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 14,
+    "ia_latest_dump_date": "2026-07-19",
+    "ia_latest_identifier": "wiki-changedterraria.wiki.gg-20260719",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 1.0
+  },
+  {
+    "wiki_id": "thethirdturn.com",
+    "canonical_name": "The Third Turn",
+    "host": "thethirdturn.com",
+    "probed_at": "2026-12-29T14:34:18Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 30.0,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "live_rights_text": "Creative Commons Attribution-NonCommercial-ShareAlike",
+    "inferred_license": {
+      "tier": 2,
+      "spdx": "CC-BY-NC-SA-4.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "PageImages",
+      "Scribunto",
+      "SemanticMediaWiki"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 1,
+    "ia_latest_dump_date": "2014-12-12",
+    "ia_latest_identifier": "wiki-thethirdturncom_w",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.033
+  },
+  {
     "wiki_id": "tolkiengateway.net",
     "canonical_name": "Tolkien Gateway",
     "host": "tolkiengateway.net",
-    "probed_at": "2026-12-29T12:50:54Z",
+    "probed_at": "2026-12-29T14:34:18Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -529,10 +1165,46 @@
     "recommended_rps": 0.25
   },
   {
+    "wiki_id": "wikem.org",
+    "canonical_name": "WikEM",
+    "host": "wikem.org",
+    "probed_at": "2026-12-29T14:34:19Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 5.0,
+      "disallows_api": false,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [
+      "CirrusSearch",
+      "PageImages",
+      "Scribunto",
+      "SemanticMediaWiki",
+      "TextExtracts",
+      "Translate",
+      "VisualEditor"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 3,
+    "ia_latest_dump_date": "2023-12-08",
+    "ia_latest_identifier": "wiki-wikem.org_w-20231207",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.2
+  },
+  {
     "wiki_id": "wiki.archlinux.org",
     "canonical_name": "ArchWiki",
     "host": "wiki.archlinux.org",
-    "probed_at": "2026-12-29T12:50:55Z",
+    "probed_at": "2026-12-29T14:34:20Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -564,10 +1236,76 @@
     "recommended_rps": 0.5
   },
   {
+    "wiki_id": "wiki.debian.org",
+    "canonical_name": "wiki.debian.org",
+    "host": "wiki.debian.org",
+    "probed_at": "2026-12-29T14:34:27Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": 20.0,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": false,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": false,
+    "ia_wikiteam_dumps": 0,
+    "ia_latest_dump_date": "",
+    "ia_latest_identifier": "",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.05
+  },
+  {
+    "wiki_id": "wiki.gentoo.org",
+    "canonical_name": "Gentoo Wiki",
+    "host": "wiki.gentoo.org",
+    "probed_at": "2026-12-29T14:34:21Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": true,
+      "disallows_ai_bots": true,
+      "mentions_sitemap": true
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "live_rights_text": "Creative Commons Attribution Share Alike",
+    "inferred_license": {
+      "tier": 1,
+      "spdx": "CC-BY-SA-4.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "Parsoid",
+      "Scribunto",
+      "SemanticMediaWiki",
+      "Translate",
+      "VisualEditor"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 5,
+    "ia_latest_dump_date": "2026-03-18",
+    "ia_latest_identifier": "wiki-wiki.gentoo.org-20260317",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.25
+  },
+  {
     "wiki_id": "wiki.openstreetmap.org",
     "canonical_name": "OpenStreetMap Wiki",
     "host": "wiki.openstreetmap.org",
-    "probed_at": "2026-12-29T12:50:55Z",
+    "probed_at": "2026-12-29T14:34:23Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -603,10 +1341,47 @@
     "recommended_rps": 0.5
   },
   {
+    "wiki_id": "wikiapiary.com",
+    "canonical_name": "WikiApiary",
+    "host": "wikiapiary.com",
+    "probed_at": "2026-12-29T14:34:23Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": true,
+      "crawl_delay": null,
+      "disallows_api": false,
+      "disallows_ai_bots": false,
+      "mentions_sitemap": false
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "live_rights_text": "Creative Commons Attribution Share Alike",
+    "inferred_license": {
+      "tier": 1,
+      "spdx": "CC-BY-SA-3.0",
+      "confidence": "verified_api"
+    },
+    "extensions_useful": [
+      "CirrusSearch",
+      "Scribunto",
+      "SemanticMediaWiki",
+      "Translate"
+    ],
+    "has_datadump": false,
+    "has_rest_api": true,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 2,
+    "ia_latest_dump_date": "2023-12-24",
+    "ia_latest_identifier": "wiki-wikiapiary.com_w-20231222",
+    "recommended_channel": "mediawiki_rest",
+    "recommended_rps": 0.5
+  },
+  {
     "wiki_id": "www.wikidata.org",
     "canonical_name": "Wikidata",
     "host": "www.wikidata.org",
-    "probed_at": "2026-12-29T12:50:55Z",
+    "probed_at": "2026-12-29T14:34:25Z",
     "agents_md": false,
     "llms_txt": false,
     "robots": {
@@ -629,5 +1404,30 @@
     "ia_latest_identifier": "",
     "recommended_channel": "official_dump",
     "recommended_rps": 0.2
+  },
+  {
+    "wiki_id": "youbianku.com",
+    "canonical_name": "Youbianku",
+    "host": "youbianku.com",
+    "probed_at": "2026-12-29T14:34:26Z",
+    "agents_md": false,
+    "llms_txt": false,
+    "robots": {
+      "present": false,
+      "http_status": 403
+    },
+    "siteinfo_ok": true,
+    "live_rights_url": "",
+    "live_rights_text": "",
+    "inferred_license": null,
+    "extensions_useful": [],
+    "has_datadump": false,
+    "has_rest_api": false,
+    "maxlag_supported": true,
+    "ia_wikiteam_dumps": 1,
+    "ia_latest_dump_date": "2014-07-21",
+    "ia_latest_identifier": "wiki-youbiankucom",
+    "recommended_channel": "mediawiki_api_polite",
+    "recommended_rps": 0.5
   }
 ]

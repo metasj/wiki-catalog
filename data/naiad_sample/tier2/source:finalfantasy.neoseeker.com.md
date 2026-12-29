@@ -1,7 +1,7 @@
 ---
 source: https://finalfantasy.neoseeker.com
 license: CC-BY-NC-SA-3.0
-tags: [tier:2, farm:neoseeker, engine:mediawiki, endangered:elevated]
+tags: [tier:2, farm:neoseeker, engine:mediawiki, endangered:low]
 ---
 # finalfantasy
 
@@ -15,18 +15,20 @@ license: CC-BY-NC-SA-3.0 (farm_default)
 good_pages: 6,678
 total_pages: 14,044
 files: 4,742
-endangered: elevated (42/100, rescue_priority=160.64)
+endangered: low (20/100, rescue_priority=76.49)
 engagement_mode: mediawiki_api_polite
 :::
 
 ## Known Sources & Mirrors
 - **api_mediawiki**: [MediaWiki Action API](https://finalfantasy.neoseeker.com/w/api.php) (`api_json`)
+- **ia_wikiteam**: [IA WikiTeam (neoseeker)](https://archive.org/search?query=collection%3Awikiteam+AND+originalurl%3A*finalfantasy.neoseeker.com*) (`mediawiki_xml_zst`)
 - **live_web**: [Live website](https://finalfantasy.neoseeker.com) (`html`)
+- **registry_ref**: [WikiTeam list: neoseeker](https://github.com/WikiTeam/wikiteam/blob/master/listsofwikis/mediawiki/neoseeker.com) (`txt`)
 - **registry_ref**: [WikiStats table: neoseeker](https://wikistats.wmcloud.org/display.php?t=neoseeker) (`csv`)
 
 ## Endangered Status & Archival Priority
-- Score: **42/100** (`elevated`), Rescue priority: **160.64**
-- Risk factors: `http_892_unstable_or_blocked`, `no_known_public_dump_linked`
+- Score: **20/100** (`low`), Rescue priority: **76.49**
+- Risk factors: `http_892_unstable_or_blocked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

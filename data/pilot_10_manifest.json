@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "angwiki",
+    "name": "Old English Wikipedia (Wikimedia Official XML)",
+    "archetype": "wikimedia_wikipedia_xml",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://ang.wikipedia.org",
+    "url": "https://dumps.wikimedia.org/angwiki/latest/angwiki-latest-pages-articles.xml.bz2",
+    "filename": "angwiki-latest-pages-articles.xml.bz2",
+    "max_pages": 2500
+  },
+  {
+    "slug": "biometrics",
+    "name": "Biometrics.wiki (Independent MediaWiki)",
+    "archetype": "independent_mediawiki_zst",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://biometrics.wiki",
+    "url": "https://archive.org/download/wiki-biometrics.wiki-20261227/biometrics.wiki-20261227-history.xml.zst",
+    "filename": "biometrics.wiki-20261227-history.xml.zst",
+    "max_pages": 2500
+  },
+  {
+    "slug": "spacemally",
+    "name": "Space Mally Wiki (Fandom)",
+    "archetype": "fandom_mediawiki_zst",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-3.0",
+    "base_url": "https://space-mally.fandom.com",
+    "url": "https://archive.org/download/wiki-space-mally.fandom.com-20261222/space-mally.fandom.com-20261222-history.xml.zst",
+    "filename": "space-mally.fandom.com-20261222-history.xml.zst",
+    "max_pages": 2500
+  },
+  {
+    "slug": "fex",
+    "name": "FEX Wiki (Miraheze)",
+    "archetype": "miraheze_mediawiki_zst",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://fex.miraheze.org",
+    "url": "https://archive.org/download/wiki-fex.miraheze.org_w-20260503/fex.miraheze.org_w-20260503-history.xml.zst",
+    "filename": "fex.miraheze.org_w-20260503-history.xml.zst",
+    "max_pages": 2500
+  },
+  {
+    "slug": "zatsugaku",
+    "name": "Zatsugakupedia (ShoutWiki, Japanese CJK)",
+    "archetype": "shoutwiki_cjk_zst",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-3.0",
+    "base_url": "https://zatsugakupedia.shoutwiki.com",
+    "url": "https://archive.org/download/wiki-zatsugakupedia.shoutwiki.com_w-20250324/zatsugakupedia.shoutwiki.com_w-20250324-history.xml.zst",
+    "filename": "zatsugakupedia.shoutwiki.com_w-20250324-history.xml.zst",
+    "max_pages": 2500
+  },
+  {
+    "slug": "supernatural-et",
+    "name": "Supernatural Wiki (Legacy EditThis MW 1.15)",
+    "archetype": "legacy_editthis_7z",
+    "format": "mediawiki_xml",
+    "license": "GFDL-1.2-or-later",
+    "base_url": "http://supernatural.editthis.info",
+    "url": "https://archive.org/download/wiki-editthisinfo_supernatural/editthisinfo_supernatural-20140117-history.xml.7z",
+    "filename": "editthisinfo_supernatural-20140117-history.xml.7z",
+    "max_pages": 2500
+  },
+  {
+    "slug": "omib-tp",
+    "name": "Only Murders in the Building Wiki (Telepedia)",
+    "archetype": "telepedia_mediawiki_zst",
+    "format": "mediawiki_xml",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://onlymurdersinthebuilding.telepedia.net",
+    "url": "https://archive.org/download/wiki-onlymurdersinthebuilding.telepedia.net-20230911/onlymurdersinthebuilding.telepedia.net-20230911-history.xml.zst",
+    "filename": "onlymurdersinthebuilding.telepedia.net-20230911-history.xml.zst",
+    "max_pages": 2500
+  },
+  {
+    "slug": "chaosjetzt",
+    "name": "chaos.jetzt (DokuWiki, German)",
+    "archetype": "dokuwiki_ia_7z",
+    "format": "dokuwiki_ia",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://wiki.chaos.jetzt",
+    "url": "https://archive.org/download/wiki-wiki.chaos.jetzt-20261219/wiki.chaos.jetzt-20261219-pages.7z",
+    "filename": "wiki.chaos.jetzt-20261219-pages.7z",
+    "max_pages": 2500
+  },
+  {
+    "slug": "srnwiki-zim",
+    "name": "Sranan Tongo Wikipedia (Kiwix ZIM HTML)",
+    "archetype": "kiwix_zim_html",
+    "format": "kiwix_zim",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://srn.wikipedia.org",
+    "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_srn_all_nopic_2026-10.zim",
+    "filename": "wikipedia_srn_all_nopic_2026-10.zim",
+    "max_pages": 2500
+  },
+  {
+    "slug": "scp",
+    "name": "SCP Foundation (Wikidot via HF Parquet)",
+    "archetype": "wikidot_hf_parquet",
+    "format": "hf_parquet",
+    "dialect": "wikidot",
+    "license": "CC-BY-SA-3.0",
+    "base_url": "https://scp-wiki.wikidot.com",
+    "url": "https://huggingface.co/datasets/PhilSad/SCP-Wiki-Dataset/resolve/main/data/train-00000-of-00001.parquet",
+    "filename": "scp_wiki_train_0.parquet",
+    "max_pages": 1000
+  }
+]

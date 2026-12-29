@@ -89,7 +89,7 @@ FARM_LICENSE_DEFAULTS = {
 HOST_LICENSE_OVERRIDES = {
     "memory-alpha.fandom.com": (2, "CC-BY-NC-4.0", "curated_list"),
     "memory-beta.fandom.com":  (2, "CC-BY-NC-4.0", "curated_list"),
-    "lostpedia.fandom.com":    (2, "CC-BY-NC-ND-3.0", "curated_list"),
+    "lostpedia.fandom.com":    (3, "CC-BY-NC-ND-3.0", "curated_list"),
     "www.wikidata.org":        (1, "CC0-1.0", "verified_api"),
     "commons.wikimedia.org":   (1, "CC-BY-SA-4.0", "verified_api"),
     "en.uesp.net":             (1, "CC-BY-SA-2.5", "curated_list"),
@@ -105,13 +105,16 @@ HOST_LICENSE_OVERRIDES = {
     "oldschool.runescape.wiki":(2, "CC-BY-NC-SA-3.0", "curated_list"),
     "runescape.wiki":          (2, "CC-BY-NC-SA-3.0", "curated_list"),
     "bulbapedia.bulbagarden.net": (2, "CC-BY-NC-SA-2.5", "curated_list"),
-    "www.mariowiki.com":       (1, "CC-BY-SA-3.0", "curated_list"),
-    "mariowiki.com":           (1, "CC-BY-SA-3.0", "curated_list"),
+    "www.mariowiki.com":       (1, "CC-BY-SA-4.0", "verified_api"),
+    "mariowiki.com":           (1, "CC-BY-SA-4.0", "verified_api"),
+    "lietuvai.lt":             (1, "CC-BY-SA-3.0", "verified_api"),
+    "wikiapiary.com":          (1, "CC-BY-SA-3.0", "verified_api"),
+    "thethirdturn.com":        (2, "CC-BY-NC-SA-4.0", "verified_api"),
+    "terraria.wiki.gg":        (2, "CC-BY-NC-SA-4.0", "verified_api"),
     "www.sarna.net":           (1, "CC-BY-SA-3.0", "curated_list"),
     "wiki.tf2.com":            (2, "CC-BY-NC-SA-3.0", "curated_list"),
     "wiki.teamfortress.com":   (2, "CC-BY-NC-SA-3.0", "curated_list"),
     "stardewvalleywiki.com":   (2, "CC-BY-NC-SA-3.0", "curated_list"),
-    "terraria.wiki.gg":        (2, "CC-BY-NC-SA-3.0", "curated_list"),
     "hollowknight.wiki":       (1, "CC-BY-SA-4.0", "curated_list"),
     "rationalwiki.org":        (1, "CC-BY-SA-3.0", "curated_list"),
     "encyclopediaofmath.org":  (1, "CC-BY-SA-3.0", "curated_list"),
@@ -126,7 +129,9 @@ HOST_LICENSE_OVERRIDES = {
     "fanlore.org":             (2, "CC-BY-NC-3.0", "curated_list"),
     "www.snpedia.com":         (2, "CC-BY-NC-SA-3.0", "curated_list"),
     "snpedia.com":             (2, "CC-BY-NC-SA-3.0", "curated_list"),
-    "www.geschichtewiki.wien.gv.at": (2, "CC-BY-NC-ND-4.0", "curated_list"),
+    "www.geschichtewiki.wien.gv.at": (3, "CC-BY-NC-ND-4.0", "curated_list"),
+    "geschichtewiki.wien.gv.at": (3, "CC-BY-NC-ND-4.0", "curated_list"),
+    "wikem.org":               (3, "CC-BY-NC-ND-4.0", "curated_list"),
     "scp-wiki.wikidot.com":    (1, "CC-BY-SA-3.0", "curated_list"),
     "ballotpedia.org":         (3, "Copyrighted", "curated_list"),
     "www.scholarpedia.org":    (3, "Copyrighted", "curated_list"),
@@ -622,18 +627,19 @@ def classify_license_text(raw: str) -> tuple[int, str, str] | None:
     s = raw.lower()
     if "cc0" in s or "public domain" in s or "zero/1.0" in s:
         return (1, "CC0-1.0", "verified_api")
-    if "by-nc-nd" in s or "nc-nd" in s:
-        ver = "4.0" if "4.0" in s else ("3.0" if "3.0" in s else "3.0")
-        return (2, f"CC-BY-NC-ND-{ver}", "verified_api")
-    if "by-nc-sa" in s or "nc-sa" in s or "noncommercial-sharealike" in s or "non-commercial" in s and "share" in s:
-        ver = "4.0" if "4.0" in s else ("2.0" if "2.0" in s else "3.0")
+    if "by-nc-nd" in s or "nc-nd" in s or (("noncommercial" in s or "non-commercial" in s) and ("noderiv" in s or "no-deriv" in s or "no deriv" in s)):
+        ver = "4.0" if "4.0" in s else ("2.5" if "2.5" in s else "3.0")
+        return (3, f"CC-BY-NC-ND-{ver}", "verified_api")
+    if "by-nd" in s or "noderiv" in s or "no-deriv" in s or "no deriv" in s:
+        ver = "4.0" if "4.0" in s else ("2.5" if "2.5" in s else "3.0")
+        return (3, f"CC-BY-ND-{ver}", "verified_api")
+    if "by-nc-sa" in s or "nc-sa" in s or "noncommercial-sharealike" in s or (("noncommercial" in s or "non-commercial" in s) and "share" in s):
+        ver = "4.0" if "4.0" in s else ("2.5" if "2.5" in s else ("2.0" if "2.0" in s else "3.0"))
         return (2, f"CC-BY-NC-SA-{ver}", "verified_api")
     if "by-nc" in s or "noncommercial" in s or "non-commercial" in s:
-        ver = "4.0" if "4.0" in s else "3.0"
+        ver = "4.0" if "4.0" in s else ("2.5" if "2.5" in s else "3.0")
         return (2, f"CC-BY-NC-{ver}", "verified_api")
-    if "by-nd" in s or "noderivatives" in s:
-        return (2, "CC-BY-ND-4.0", "verified_api")
-    if "by-sa" in s or "sharealike" in s or "share-alike" in s:
+    if "by-sa" in s or "sharealike" in s or "share-alike" in s or "share alike" in s:
         ver = "4.0" if "4.0" in s else ("2.5" if "2.5" in s else ("2.0" if "2.0" in s else "3.0"))
         return (1, f"CC-BY-SA-{ver}", "verified_api")
     if "creative commons attribution" in s or "cc-by" in s or "cc by" in s or "/licenses/by/" in s:
@@ -699,9 +705,9 @@ def compute_endangered(entry: dict, sources: list[tuple]) -> tuple[int, str, lis
             reasons.append(f"aging_mediawiki_{maj}.{minor}")
 
     # 3. Farm stability / dormancy / enclosure risk
-    if farm in ("editthis", "sourceforge", "referata"):
+    if farm in ("editthis", "sourceforge", "referata", "wikkii", "wiki-site", "skywiki"):
         score += 25
-        reasons.append(f"unstable_farm_{farm}")
+        reasons.append(f"unstable_or_dead_farm_{farm}")
     elif farm == "shoutwiki":
         score += 15
         reasons.append("legacy_farm_shoutwiki")
@@ -1041,6 +1047,121 @@ def build_all():
                 add_source(wid, "ia_wikiteam", f"https://archive.org/search?query=collection%3Awikiteam+AND+originalurl%3A*{urllib.parse.quote(host.split('/')[0])}*", "Internet Archive WikiTeam lookup", "mediawiki_xml_zst")
         meta_counts[f"wikistats_{tbl}"] = t_count
     print(f"  Loaded {ws_total_rows:,} WikiStats rows -> {len(wikis):,} unique wikis", flush=True)
+
+    # ------------------------------------------------------------------
+    # 1B. Crosscheck & Merge WikiTeam Farm Lists + IA Telepedia/SkyWiki
+    # ------------------------------------------------------------------
+    print("[1B/7] Merging WikiTeam farm lists (ShoutWiki, Wikkii, Wiki-Site, EditThis, Wikidot, DokuWiki) + IA Telepedia/SkyWiki...", flush=True)
+    wt_lists = [
+        ("shoutwiki", "listsofwikis/mediawiki/shoutwiki.com", "mediawiki", 1, "CC-BY-SA-3.0", "farm_default", 200, "full_dump"),
+        ("editthis",  "listsofwikis/mediawiki/editthis.info", "mediawiki", 1, "GFDL-1.2-or-later", "farm_default", 892, "full_dump"),
+        ("wikkii",    "listsofwikis/mediawiki/wikkii.com",    "mediawiki", 1, "CC-BY-SA-3.0", "farm_default", 410, "partial_warc"),
+        ("wiki-site", "listsofwikis/mediawiki/wiki-site.com", "mediawiki", 1, "CC-BY-SA-3.0", "inferred", 525, "partial_warc"),
+        ("neoseeker", "listsofwikis/mediawiki/neoseeker.com", "mediawiki", 2, "CC-BY-NC-SA-3.0", "farm_default", 200, "full_dump"),
+        ("wikidot",   "listsofwikis/wikidot/wikidot-spider.txt", "wikidot", 3, "Unknown", "unknown", 200, "wayback_only"),
+        ("dokuwiki",  "listsofwikis/dokuwiki/dokuinstall.txt",   "dokuwiki", 3, "Unknown", "unknown", 0, "partial_warc"),
+    ]
+    for farm_name, rel_path, engine_name, def_tier, def_spdx, def_conf, def_http, snap_st in wt_lists:
+        try:
+            txt = fetch_cached(
+                f"https://raw.githubusercontent.com/WikiTeam/wikiteam/master/{rel_path}",
+                f"wikiteam_{farm_name}.txt",
+            )
+            added_cnt = 0
+            for raw_line in txt.splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if " " in line:
+                    line = line.split()[0]
+                # Preserve editthis subpath
+                if farm_name == "editthis" and "editthis.info/" in line:
+                    sub = line.split("editthis.info/", 1)[1].strip("/").split("/")[0]
+                    if not sub:
+                        continue
+                    wid = f"editthis.info/{sub}"
+                    host = "editthis.info"
+                    canon_url = f"http://www.editthis.info/{sub}"
+                else:
+                    host = normalize_host(line)
+                    if not host or "." not in host:
+                        continue
+                    wid = host
+                    canon_url = f"https://{host}/" if not line.startswith("http") else line.split("/api.php")[0].split("/w/api.php")[0]
+
+                if host in HOST_LICENSE_OVERRIDES:
+                    t_tier, t_spdx, t_conf = HOST_LICENSE_OVERRIDES[host]
+                else:
+                    t_tier, t_spdx, t_conf = def_tier, def_spdx, def_conf
+
+                existed = wid in wikis
+                w = ensure_wiki(wid, {
+                    "canonical_name": wid.split(".")[0] if farm_name in ("shoutwiki", "wikkii", "wiki-site", "wikidot") else wid,
+                    "canonical_url": canon_url,
+                    "host": host,
+                    "engine": engine_name,
+                    "farm": farm_name if farm_name != "dokuwiki" else "independent",
+                    "tier": t_tier,
+                    "license_spdx": t_spdx,
+                    "license_confidence": t_conf,
+                    "http_status": def_http,
+                    "cultural_snapshot_status": snap_st,
+                    "integration_readiness": "drop_in_mediawiki_xml" if engine_name == "mediawiki" else "custom_parser_needed",
+                })
+                if not existed:
+                    added_cnt += 1
+                add_source(wid, "registry_ref", f"https://github.com/WikiTeam/wikiteam/blob/master/{rel_path}", f"WikiTeam list: {farm_name}", "txt")
+                if engine_name == "mediawiki" and "api.php" in line:
+                    add_source(wid, "api_mediawiki", line, "MediaWiki Action API (WikiTeam)", "api_json")
+                if farm_name in ("shoutwiki", "wikkii", "editthis", "neoseeker"):
+                    add_source(wid, "ia_wikiteam", f"https://archive.org/search?query=collection%3Awikiteam+AND+originalurl%3A*{urllib.parse.quote(wid)}*", f"IA WikiTeam ({farm_name})", "mediawiki_xml_zst")
+            meta_counts[f"wikiteam_list_{farm_name}"] = added_cnt
+        except Exception as e:
+            print(f"  WARN WikiTeam list {farm_name} failed: {e}", file=sys.stderr)
+
+    # Pull Telepedia & SkyWiki archived wiki rosters directly from Internet Archive collection:wikiteam
+    for farm_name, dom, def_http in [
+        ("telepedia", "telepedia.net", 200),
+        ("skywiki",   "skywiki.org",   410),
+    ]:
+        try:
+            ia_url = (
+                f"https://archive.org/advancedsearch.php?q=collection%3Awikiteam+AND+originalurl%3A*{dom}*"
+                f"&fl[]=identifier,originalurl,addeddate&sort[]=addeddate+desc&rows=500&output=json"
+            )
+            docs = json.loads(fetch_cached(ia_url, f"ia_{farm_name}.json")).get("response", {}).get("docs", [])
+            seen_f = 0
+            for d in docs:
+                orig = d.get("originalurl") or ""
+                if isinstance(orig, list):
+                    orig = orig[0] if orig else ""
+                host = normalize_host(orig)
+                if not host or not host.endswith(dom):
+                    continue
+                if host not in wikis:
+                    seen_f += 1
+                w = ensure_wiki(host, {
+                    "canonical_name": host.replace(f".{dom}", "").replace("-", " ").title() + f" ({farm_name.title()})",
+                    "canonical_url": f"https://{host}/",
+                    "host": host,
+                    "engine": "mediawiki",
+                    "farm": farm_name,
+                    "tier": 1,
+                    "license_spdx": "CC-BY-SA-4.0",
+                    "license_confidence": "farm_default",
+                    "http_status": def_http,
+                    "cultural_snapshot_status": "full_dump",
+                    "integration_readiness": "drop_in_mediawiki_xml",
+                })
+                ident = d.get("identifier", "")
+                if ident:
+                    add_source(host, "ia_wikiteam", f"https://archive.org/details/{ident}", f"IA WikiTeam dump ({ident})", "mediawiki_xml_zst", (d.get("addeddate") or "")[:10])
+                if orig and "api.php" in orig:
+                    add_source(host, "api_mediawiki", orig, "MediaWiki Action API", "api_json")
+            meta_counts[f"ia_{farm_name}_added"] = seen_f
+        except Exception as e:
+            print(f"  WARN IA {farm_name} failed: {e}", file=sys.stderr)
+    print(f"  After WikiTeam/IA farm merge: {len(wikis):,} unique wikis", flush=True)
 
     # ------------------------------------------------------------------
     # 2. Indie Wiki Buddy (canonical independent forks + Fandom links)

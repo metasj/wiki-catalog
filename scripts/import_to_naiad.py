@@ -1,0 +1,1133 @@
+#!/usr/bin/env python3
+"""
+Multi-format Living Wiki Importer & Stress-Test Harness for Naiad.
+
+Imports ALREADY-ARCHIVED wiki dumps (never hitting live wiki sites) into a fresh
+real `naiad` SQLite instance, converting heterogeneous wiki formats into Naiad
+FORMAT.md-compliant Markdown with per-stage timing, cleanliness diagnostics, and
+live Naiad HTTP/SQLite benchmarking.
+
+Supported archive formats:
+  - mediawiki_xml : .xml / .xml.bz2 / .xml.gz / .xml.zst / .xml.7z / wikidump.7z
+  - dokuwiki_ia   : Save The Web dokuwiki-dumper .7z / .tar.gz / .zip
+  - kiwix_zim     : OpenZIM .zim (pre-rendered HTML via libzim)
+  - hf_parquet    : Hugging Face Parquet datasets (e.g. Wikidot SCP, Fandom)
+  - git_markdown  : Cloned Git Markdown/wiki repos (*.wiki.git, nlab, etc.)
+"""
+
+import argparse
+import bz2
+import gzip
+import html as html_mod
+import io
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tarfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+from collections import Counter
+from pathlib import Path
+
+import mwparserfromhell
+import pyarrow.parquet as pq
+import zstandard as zstd
+from bs4 import BeautifulSoup
+
+UA = "LivingWikiLibraryImporter/0.1 (https://github.com/metasj/wiki-mcp; archive-only)"
+
+MAINT_CAT_RE = re.compile(
+    r"(stub|cleanup|articles?\s+(with|needing|lacking|that)|pages?\s+(with|using)|"
+    r"cs1|all\s+disambiguation|hidden\s+categor|wikipedia|short\s+description|"
+    r"use\s+(dmy|mdy|american|british)|unsourced|citation|orphaned|unreferenced|"
+    r"candidates?\s+for\s+deletion|redirects?\s+from)",
+    re.I,
+)
+
+INVALID_TITLE_CHARS = re.compile(r"[\[\]|#<>\x00-\x1f]")
+
+
+def safe_naiad_title(subwiki: str, raw_title: str) -> str | None:
+    """Map an upstream page title to a valid Naiad FORMAT.md path `<subwiki>/<Title>`."""
+    t = raw_title.strip().replace("_", " ")
+    t = re.sub(r"\s+", " ", t)
+    t = INVALID_TITLE_CHARS.sub("-", t)
+    # Prevent path traversal or empty segments
+    t = t.replace("\\", "-").strip("/")
+    parts = [p.strip() for p in t.split("/") if p.strip() and p.strip() not in (".", "..")]
+    if not parts:
+        return None
+    full = f"{subwiki}/" + "/".join(parts)
+    if len(full.encode("utf-8")) > 240:
+        # Truncate cleanly on UTF-8 boundary
+        b = full.encode("utf-8")[:235]
+        full = b.decode("utf-8", errors="ignore").rstrip("/ ")
+    return full
+
+
+def download_file(url: str, dest: Path) -> tuple[float, int]:
+    t0 = time.perf_counter()
+    if dest.exists() and dest.stat().st_size > 0:
+        return 0.0, dest.stat().st_size
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    headers = {"User-Agent": UA}
+    hf_tok = os.environ.get("HF_TOKEN")
+    if hf_tok and "huggingface.co" in url:
+        headers["Authorization"] = f"Bearer {hf_tok}"
+    last_err = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=180) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f, length=1 << 18)
+            tmp.rename(dest)
+            return time.perf_counter() - t0, dest.stat().st_size
+        except Exception as e:
+            last_err = e
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+    raise last_err
+
+
+def convert_mw_table(block: str) -> str:
+    """Best-effort MediaWiki `{| ... |}` table to GFM Markdown table."""
+    rows = []
+    cur_row = []
+    for line in block.splitlines():
+        s = line.strip()
+        if s.startswith("{|") or s.startswith("|+"):
+            continue
+        if s.startswith("|}"):
+            if cur_row:
+                rows.append(cur_row)
+            break
+        if s.startswith("|-"):
+            if cur_row:
+                rows.append(cur_row)
+                cur_row = []
+            continue
+        if s.startswith("!") or s.startswith("|"):
+            sep = "!!" if s.startswith("!") else "||"
+            body = s[1:]
+            for cell in body.split(sep):
+                # Strip cell attributes like `style="..." | value`
+                if "|" in cell and not ("[[" in cell.split("|", 1)[0]):
+                    cell = cell.split("|", 1)[1]
+                cur_row.append(cell.strip().replace("|", "/").replace("\n", " "))
+    if not rows:
+        return ""
+    ncols = max(len(r) for r in rows)
+    if ncols == 0 or ncols > 25:
+        return ""
+    out = []
+    header = (rows[0] + [""] * ncols)[:ncols]
+    out.append("| " + " | ".join(header) + " |")
+    out.append("| " + " | ".join(["---"] * ncols) + " |")
+    for r in rows[1:]:
+        padded = (r + [""] * ncols)[:ncols]
+        out.append("| " + " | ".join(padded) + " |")
+    return "\n".join(out)
+
+
+def convert_wikitext_to_naiad(
+    subwiki: str,
+    title: str,
+    wikitext: str,
+    meta: dict,
+    stats: dict,
+    tpl_counter: Counter,
+) -> tuple[str, bool]:
+    """Convert MediaWiki wikitext into Naiad FORMAT.md Markdown. Returns (md_text, is_redirect)."""
+    raw = wikitext or ""
+    # Detect redirect
+    m_redir = re.match(r"^\s*#(?:REDIRECT|WEITERLEITUNG|REDIRECCI[ÓO]N|REDIRECTION)\s*\[\[([^\]|#]+)", raw, re.I)
+    if m_redir:
+        target = safe_naiad_title(subwiki, m_redir.group(1))
+        fm = [
+            "---",
+            f"source: {meta.get('source_url', '')}",
+            f"license: {meta.get('license', 'CC-BY-SA-4.0')}",
+            f"source_rev: {meta.get('rev_id', '')}",
+            "tags: [redirect]",
+            "---",
+            f"Redirect to [[{target or m_redir.group(1)}]].\n",
+        ]
+        return "\n".join(fm), True
+
+    # Track raw HTML presence before cleaning
+    if re.search(r"<(?:div|span|table|font|center|style|script)\b", raw, re.I):
+        stats["pages_with_raw_html"] += 1
+
+    # Zip-bomb / repetitive vandalism guard: detect massive repetitive blobs (>100KB compressing >20:1)
+    raw_bytes_enc = raw.encode("utf-8", errors="ignore")
+    if len(raw_bytes_enc) > 100_000:
+        import zlib
+        z_len = len(zlib.compress(raw_bytes_enc[:200_000], level=1))
+        if z_len / min(len(raw_bytes_enc), 200_000) < 0.05:
+            stats["vandalism_bombs_skipped"] = stats.get("vandalism_bombs_skipped", 0) + 1
+            return "", False
+
+    # Extract Fandom Portable Infoboxes `<infobox>...</infobox>` if present
+    infobox_blocks = []
+    def _extract_portable_ib(m):
+        ib_xml = m.group(0)
+        lines = [":::infobox"]
+        for dm in re.finditer(r"<data[^>]*source=[\"']([^\"']+)[\"'][^>]*>(.*?)</data>", ib_xml, re.S | re.I):
+            k = dm.group(1).strip()
+            lbl = re.search(r"<label>(.*?)</label>", dm.group(2), re.S | re.I)
+            val = re.search(r"<default>(.*?)</default>", dm.group(2), re.S | re.I)
+            key = (lbl.group(1) if lbl else k).strip()
+            vtxt = re.sub(r"<[^>]+>", "", val.group(1) if val else dm.group(2)).strip()
+            if vtxt:
+                lines.append(f"{key}: {vtxt[:200]}")
+        lines.append(":::")
+        if len(lines) > 2:
+            infobox_blocks.append("\n".join(lines))
+        return ""
+
+    raw = re.sub(r"<infobox\b[^>]*>.*?</infobox>", _extract_portable_ib, raw, flags=re.S | re.I)
+
+    # Extract <ref>...</ref> footnotes
+    refs: list[str] = []
+    def _extract_ref(m):
+        body = m.group(1).strip()
+        if not body:
+            return ""
+        refs.append(body)
+        return f"[^{len(refs)}]"
+
+    raw = re.sub(r"<ref\b[^>]*/>", "", raw, flags=re.I)
+    raw = re.sub(r"<ref\b[^>]*>(.*?)</ref>", _extract_ref, raw, flags=re.S | re.I)
+
+    # Parse with mwparserfromhell (skip AST on ultra-large pages >200KB to keep O(n))
+    if len(raw) > 200_000:
+        stats["large_pages_fast_path"] = stats.get("large_pages_fast_path", 0) + 1
+        code = None
+    else:
+        try:
+            code = mwparserfromhell.parse(raw)
+        except Exception:
+            stats["parse_errors"] += 1
+            code = None
+
+    tags: list[str] = []
+    quality_flags: list[str] = []
+    nav_embeds: list[str] = []
+
+    if code is not None:
+        # 1. Process templates
+        for tpl in list(code.filter_templates(recursive=False)):
+            tname = str(tpl.name).strip()
+            tlow = tname.lower().replace("_", " ")
+            tpl_counter[tlow] += 1
+
+            if tlow.startswith("infobox") or tlow in ("character", "weapon", "item", "location", "episode", "taxobox", "speciesbox"):
+                lines = [":::infobox", f"type: {tname}"]
+                for p in tpl.params:
+                    pk = str(p.name).strip()
+                    pv = p.value.strip_code().strip()
+                    if pv and not pk.isdigit():
+                        lines.append(f"{pk}: {re.sub(r'\\s+', ' ', pv)[:240]}")
+                lines.append(":::")
+                if len(lines) > 3:
+                    infobox_blocks.append("\n".join(lines))
+                try:
+                    code.remove(tpl)
+                except ValueError:
+                    pass
+                stats["templates_harmonized"] += 1
+            elif tlow.startswith("navbox") or tlow.startswith("sidebar"):
+                n_title = tname.replace("Navbox", "").strip() or "navigation"
+                nav_embeds.append(f"![[{subwiki}/nav:{n_title}]]")
+                try:
+                    code.remove(tpl)
+                except ValueError:
+                    pass
+                stats["templates_harmonized"] += 1
+            elif tlow in ("stub", "citation needed", "cn", "unreferenced", "cleanup", "refimprove", "disambig", "disambiguation"):
+                quality_flags.append(tlow.replace(" ", "-"))
+                try:
+                    code.remove(tpl)
+                except ValueError:
+                    pass
+                stats["templates_harmonized"] += 1
+            elif tlow in ("main", "see also", "further"):
+                targets = [str(p.value).strip() for p in tpl.params if str(p.value).strip()]
+                repl = f"> *{tname.capitalize()}:* " + ", ".join(f"[[{safe_naiad_title(subwiki, x) or x}|{x}]]" for x in targets[:5]) + "\n"
+                try:
+                    code.replace(tpl, repl)
+                except ValueError:
+                    pass
+                stats["templates_harmonized"] += 1
+            elif tlow.startswith("cite ") or tlow in ("citation", "sfn"):
+                parts = []
+                for k in ("author", "last", "title", "work", "website", "publisher", "date", "year", "url"):
+                    if tpl.has(k):
+                        v = tpl.get(k).value.strip_code().strip()
+                        if v:
+                            parts.append(v)
+                try:
+                    code.replace(tpl, " — ".join(parts) if parts else "")
+                except ValueError:
+                    pass
+                stats["templates_harmonized"] += 1
+            elif tlow in ("reflist", "references", "clear", "toc", "notoc", "forcetoc", "short description", "defaultsort"):
+                try:
+                    code.remove(tpl)
+                except ValueError:
+                    pass
+                stats["templates_harmonized"] += 1
+            else:
+                stats["templates_unmapped"] += 1
+                # Keep readable inner value for simple wrapper templates, or drop noisy boilerplate
+                try:
+                    code.remove(tpl)
+                except ValueError:
+                    pass
+
+        # 2. Process wikilinks (Categories, Files, internal links)
+        for wl in list(code.filter_wikilinks(recursive=False)):
+            target_raw = str(wl.title).strip()
+            tlow = target_raw.lower()
+            if tlow.startswith(("category:", "kategorie:", "catégorie:", "categoría:", "flocc:")):
+                cat_name = target_raw.split(":", 1)[1].split("|")[0].strip()
+                if cat_name:
+                    if MAINT_CAT_RE.search(cat_name):
+                        quality_flags.append("maint:" + re.sub(r"\s+", "-", cat_name.lower())[:40])
+                    else:
+                        tags.append(f"{subwiki}/tag:{cat_name.replace(' ', '_')}")
+                try:
+                    code.remove(wl)
+                except ValueError:
+                    pass
+            elif tlow.startswith(("file:", "image:", "biliþ:", "datei:", "fichier:", "archivo:")):
+                fname = target_raw.split(":", 1)[1].strip().replace(" ", "_")
+                opts = str(wl.text or "").split("|") if wl.text else []
+                width = ""
+                align = ""
+                caption = ""
+                for o in opts:
+                    os_ = o.strip()
+                    if re.match(r"^\d+px$", os_, re.I):
+                        width = os_[:-2]
+                    elif os_.lower() in ("left", "right"):
+                        align = os_.lower()
+                    elif os_.lower() not in ("thumb", "thumbnail", "frame", "frameless", "center", "none", "border"):
+                        caption = os_
+                emb = f"![[{fname}" + (f"|{width}" if width else "") + (f"|{align}" if align else "") + "]]"
+                if caption:
+                    emb += f"\n*{caption}*"
+                try:
+                    code.replace(wl, "\n" + emb + "\n")
+                except ValueError:
+                    pass
+                stats["media_embeds"] += 1
+            elif ":" in target_raw and target_raw.split(":", 1)[0].lower() in ("en", "fr", "de", "es", "ja", "zh", "ru", "w", "commons", "wikipedia"):
+                # Strip interlanguage links at bottom or keep inline
+                prefix, rest = target_raw.split(":", 1)
+                if len(prefix) == 2 and not wl.text:
+                    try:
+                        code.remove(wl)
+                    except ValueError:
+                        pass
+                else:
+                    lbl = str(wl.text).strip() if wl.text else rest
+                    try:
+                        code.replace(wl, f"[[{prefix.lower()}wiki/{rest}|{lbl}]]")
+                    except ValueError:
+                        pass
+            else:
+                # Internal link -> subwiki-scoped Naiad link
+                base_target = target_raw.split("#", 1)[0]
+                nt = safe_naiad_title(subwiki, base_target)
+                lbl = str(wl.text).strip() if wl.text else target_raw
+                if nt:
+                    try:
+                        code.replace(wl, f"[[{nt}|{lbl}]]" if lbl != nt else f"[[{nt}]]")
+                    except ValueError:
+                        pass
+
+        # 3. Convert headings
+        for hd in list(code.filter_headings()):
+            lvl = max(1, min(6, hd.level))
+            htxt = hd.title.strip_code().strip()
+            try:
+                code.replace(hd, f"\n{'#' * lvl} {htxt}\n")
+            except ValueError:
+                pass
+
+        body = str(code)
+    else:
+        body = raw
+
+    # Convert MediaWiki tables
+    body = re.sub(r"\{\|.*?\|\}", lambda m: "\n" + convert_mw_table(m.group(0)) + "\n", body, flags=re.S)
+    # Convert bold/italic
+    body = re.sub(r"'''(.*?)'''", r"**\1**", body)
+    body = re.sub(r"''(.*?)''", r"*\1*", body)
+    # Convert wiki lists (avoid clobbering Markdown headings `^#{1,6} `)
+    body = re.sub(r"(?m)^\*\*\*+\s*", "    - ", body)
+    body = re.sub(r"(?m)^\*\*\s*", "  - ", body)
+    body = re.sub(r"(?m)^\*\s*", "- ", body)
+    # Only treat `#` as a MediaWiki ordered list when followed by non-space/non-# (headings were already emitted as `# Title`)
+    body = re.sub(r"(?m)^#(?![#\s])", "1. ", body)
+    body = re.sub(r"(?m)^##(?![#\s])", "  1. ", body)
+    # Convert external links `[https://... Label]`
+    body = re.sub(r"\[(https?://[^\s\]]+)\s+([^\]]+)\]", r"[\2](\1)", body)
+    # Strip remaining HTML tags & magic words
+    body = re.sub(r"__[A-Z]+__", "", body)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"<[^>]+>", "", body)
+    body = html_mod.unescape(body)
+    body = re.sub(r"\n{3,}", "\n\n", body).strip()
+
+    # Cap tags to Naiad's 500-tag limit (store cleanly deduplicated)
+    tags = list(dict.fromkeys(tags))[:100]
+    quality_flags = list(dict.fromkeys(quality_flags))[:20]
+
+    # Assemble Naiad FORMAT.md document
+    out = ["---"]
+    if meta.get("source_url"):
+        out.append(f"source: {meta['source_url']}")
+    out.append(f"license: {meta.get('license', 'CC-BY-SA-4.0')}")
+    if meta.get("author"):
+        out.append(f"author: {meta['author']}")
+    if meta.get("rev_id"):
+        out.append(f"source_rev: {meta['rev_id']}")
+    if meta.get("rev_date"):
+        out.append(f"source_date: {meta['rev_date']}")
+    if tags:
+        out.append("tags:")
+        for tg in tags:
+            out.append(f"  - {tg}")
+    if quality_flags:
+        out.append("quality:")
+        for qf in quality_flags:
+            out.append(f"  - {qf}")
+    out.append("---")
+    if infobox_blocks:
+        out.append("\n\n".join(infobox_blocks))
+        out.append("")
+    out.append(body)
+    if refs:
+        out.append("\n## References")
+        for i, rf in enumerate(refs[:100], 1):
+            clean_rf = re.sub(r"\s+", " ", mwparserfromhell.parse(rf).strip_code()).strip()
+            if clean_rf:
+                out.append(f"[^{i}]: {clean_rf[:400]}")
+    if nav_embeds:
+        out.append("\n" + "\n".join(dict.fromkeys(nav_embeds[:10])))
+    out.append("")
+    return "\n".join(out), False
+
+
+def open_xml_stream(path: Path):
+    """Return a binary stream for .xml, .bz2, .gz, .zst, or extracted .7z XML dump."""
+    name = path.name.lower()
+    if name.endswith(".bz2"):
+        return bz2.open(path, "rb"), None
+    if name.endswith(".gz"):
+        return gzip.open(path, "rb"), None
+    if name.endswith(".zst"):
+        dctx = zstd.ZstdDecompressor()
+        raw_f = open(path, "rb")
+        return dctx.stream_reader(raw_f), raw_f
+    if name.endswith(".7z"):
+        # Extract largest .xml inside a temp subdir next to archive
+        ex_dir = path.parent / (path.stem + "_extracted")
+        ex_dir.mkdir(exist_ok=True)
+        subprocess.run(["7z", "e", "-y", f"-o{ex_dir}", str(path), "*.xml", "*.xml.zst"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        xmls = sorted(list(ex_dir.glob("*.xml")) + list(ex_dir.glob("*.xml.zst")), key=lambda p: -p.stat().st_size)
+        if not xmls:
+            # Try full extraction
+            subprocess.run(["7z", "x", "-y", f"-o{ex_dir}", str(path)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            xmls = sorted(list(ex_dir.rglob("*.xml")) + list(ex_dir.rglob("*.xml.zst")), key=lambda p: -p.stat().st_size)
+        if not xmls:
+            raise RuntimeError(f"No XML file found inside {path}")
+        return open_xml_stream(xmls[0])
+    return open(path, "rb"), None
+
+
+def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
+    subwiki = spec["slug"]
+    dl_path = work_dir / "downloads" / spec["filename"]
+    t_dl, dl_bytes = download_file(spec["url"], dl_path)
+
+    t0 = time.perf_counter()
+    stream, extra_fh = open_xml_stream(dl_path)
+    t_extract = time.perf_counter() - t0
+
+    t_conv0 = time.perf_counter()
+    stats = {
+        "total_xml_pages": 0, "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 0, "redirects_written": 0,
+        "categories_written": 0, "templates_seen": 0, "files_seen": 0,
+        "other_ns_skipped": 0, "empty_or_invalid_title": 0, "parse_errors": 0,
+        "pages_with_raw_html": 0, "templates_harmonized": 0, "templates_unmapped": 0,
+        "media_embeds": 0, "max_page_bytes": 0,
+    }
+    tpl_counter: Counter = Counter()
+    max_pages = spec.get("max_pages", 3000)
+    # WikiTeam history XML dumps often emit one <page> block per revision; track newest revision per title.
+    latest_mainspace: dict[str, tuple[str, int, str, str, str, str]] = {}  # nt -> (ts, rid_int, rid, author, title, text)
+    latest_categories: dict[str, tuple[str, str, str]] = {}
+
+    try:
+        context = ET.iterparse(stream, events=("end",))
+        for _, elem in context:
+            tag = elem.tag.rsplit("}", 1)[-1]
+            if tag != "page":
+                continue
+            stats["total_xml_pages"] += 1
+            title = ""
+            ns = 0
+            latest_rev = ("", "", "", "")  # (rev_id, timestamp, author, text)
+            best_key = ("", -1)
+            for child in elem:
+                ctag = child.tag.rsplit("}", 1)[-1]
+                if ctag == "title":
+                    title = child.text or ""
+                elif ctag == "ns":
+                    try:
+                        ns = int(child.text or 0)
+                    except ValueError:
+                        ns = 0
+                elif ctag == "revision":
+                    rid, rts, rauth, rtxt = "", "", "", ""
+                    for rc in child:
+                        rctag = rc.tag.rsplit("}", 1)[-1]
+                        if rctag == "id":
+                            rid = rc.text or ""
+                        elif rctag == "timestamp":
+                            rts = rc.text or ""
+                        elif rctag == "contributor":
+                            for cc in rc:
+                                if cc.tag.rsplit("}", 1)[-1] in ("username", "ip"):
+                                    rauth = cc.text or ""
+                        elif rctag == "text":
+                            rtxt = rc.text or ""
+                    try:
+                        rid_int = int(rid)
+                    except ValueError:
+                        rid_int = 0
+                    if (rts, rid_int) >= best_key:
+                        best_key = (rts, rid_int)
+                        latest_rev = (rid, rts, rauth, rtxt)
+            elem.clear()
+
+            if ns == 10:
+                stats["templates_seen"] += 1
+                continue
+            if ns == 6:
+                stats["files_seen"] += 1
+                continue
+            if ns == 14:
+                cname = title.split(":", 1)[1] if ":" in title else title
+                nt = safe_naiad_title(subwiki, f"tag:{cname.replace(' ', '_')}")
+                if nt and (nt in latest_categories or len(latest_categories) < 500):
+                    if nt in latest_categories:
+                        stats["duplicate_page_blocks_deduped"] += 1
+                    if nt not in latest_categories or latest_rev[1] >= latest_categories[nt][0]:
+                        latest_categories[nt] = (latest_rev[1], cname, latest_rev[3])
+                continue
+            if ns != 0:
+                stats["other_ns_skipped"] += 1
+                continue
+
+            nt = safe_naiad_title(subwiki, title)
+            if not nt:
+                stats["empty_or_invalid_title"] += 1
+                continue
+
+            try:
+                rid_int = int(latest_rev[0])
+            except ValueError:
+                rid_int = 0
+            if nt in latest_mainspace:
+                stats["duplicate_page_blocks_deduped"] += 1
+                prev = latest_mainspace[nt]
+                if (latest_rev[1], rid_int) >= (prev[0], prev[1]):
+                    latest_mainspace[nt] = (latest_rev[1], rid_int, latest_rev[0], latest_rev[2], title, latest_rev[3])
+            elif len(latest_mainspace) < max_pages:
+                latest_mainspace[nt] = (latest_rev[1], rid_int, latest_rev[0], latest_rev[2], title, latest_rev[3])
+
+        # Write deduplicated categories
+        for nt, (_ts, cname, ctxt) in latest_categories.items():
+            out_p = md_root / (nt + ".md")
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(f"---\nlicense: {spec['license']}\n---\n# Category: {cname}\n\n{ctxt[:1000]}\n", encoding="utf-8")
+            stats["categories_written"] += 1
+
+        # Convert & write deduplicated latest mainspace pages
+        for nt, (rts, _rid_int, rid, rauth, title, rtxt) in latest_mainspace.items():
+            meta = {
+                "source_url": spec["base_url"].rstrip("/") + "/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+                "license": spec["license"],
+                "rev_id": rid,
+                "rev_date": rts,
+                "author": rauth,
+            }
+            md, is_redir = convert_wikitext_to_naiad(subwiki, title, rtxt, meta, stats, tpl_counter)
+            if not md:
+                continue
+            md_bytes = len(md.encode("utf-8"))
+            if md_bytes > stats["max_page_bytes"]:
+                stats["max_page_bytes"] = md_bytes
+            out_p = md_root / (nt + ".md")
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(md, encoding="utf-8")
+            if is_redir:
+                stats["redirects_written"] += 1
+            else:
+                stats["mainspace_written"] += 1
+    finally:
+        try:
+            stream.close()
+        except Exception:
+            pass
+        if extra_fh is not None:
+            try:
+                extra_fh.close()
+            except Exception:
+                pass
+
+    t_conv = time.perf_counter() - t_conv0
+    stats["top_unmapped_templates"] = tpl_counter.most_common(8)
+    return {
+        "slug": subwiki, "name": spec["name"], "archetype": spec["archetype"],
+        "format": spec["format"], "license": spec["license"], "archive_url": spec["url"],
+        "download_bytes": dl_bytes, "download_s": round(t_dl, 3),
+        "extract_s": round(t_extract, 3), "convert_s": round(t_conv, 3),
+        "stats": stats,
+    }
+
+
+def convert_dokuwiki_to_naiad(subwiki: str, rel_page: str, txt: str, spec: dict) -> str:
+    body = txt
+    # Headings: ====== H1 ====== down to == H5 ==
+    for eqs, hashes in [(6, "#"), (5, "##"), (4, "###"), (3, "####"), (2, "#####")]:
+        pat = r"(?m)^" + ("=" * eqs) + r"\s*(.+?)\s*" + ("=" * eqs) + r"\s*$"
+        body = re.sub(pat, rf"{hashes} \1", body)
+    # Italic //text// (avoid http://)
+    body = re.sub(r"(?<!:)//(.+?)//", r"*\1*", body)
+    # Internal links [[ns:page|label]] or [[page]]
+    def _dw_link(m):
+        inner = m.group(1)
+        if inner.startswith(("http://", "https://")):
+            if "|" in inner:
+                u, l = inner.split("|", 1)
+                return f"[{l.strip()}]({u.strip()})"
+            return inner
+        if "|" in inner:
+            t, l = inner.split("|", 1)
+        else:
+            t, l = inner, inner
+        nt = safe_naiad_title(subwiki, t.replace(":", "/"))
+        return f"[[{nt}|{l.strip()}]]" if nt else l.strip()
+    body = re.sub(r"\[\[([^\]]+)\]\]", _dw_link, body)
+    # Images {{img.png|caption}}
+    body = re.sub(r"\{\{\s*:?([^}|?]+?)(?:\?[^}|]*)?(?:\|([^}]*))?\s*\}\}", lambda m: f"![[{m.group(1).strip().replace(':','_')}]]", body)
+    # DokuWiki tables (^ header ^ / | cell |)
+    lines_out = []
+    in_tbl = False
+    for line in body.splitlines():
+        s = line.strip()
+        if (s.startswith("^") and s.endswith("^")) or (s.startswith("|") and s.endswith("|")):
+            is_hdr = s.startswith("^")
+            cells = [c.strip() for c in re.split(r"[\^|]", s)[1:-1]]
+            lines_out.append("| " + " | ".join(cells) + " |")
+            if not in_tbl:
+                lines_out.append("| " + " | ".join(["---"] * len(cells)) + " |")
+                in_tbl = True
+        else:
+            in_tbl = False
+            lines_out.append(line)
+    body = "\n".join(lines_out)
+    return f"---\nsource: {spec['base_url']}/{rel_page}\nlicense: {spec['license']}\ntags: [{subwiki}/tag:dokuwiki]\n---\n{body.strip()}\n"
+
+
+def import_dokuwiki_ia(spec: dict, work_dir: Path, md_root: Path) -> dict:
+    subwiki = spec["slug"]
+    dl_path = work_dir / "downloads" / spec["filename"]
+    t_dl, dl_bytes = download_file(spec["url"], dl_path)
+
+    t0 = time.perf_counter()
+    ex_dir = work_dir / "extracted" / subwiki
+    if ex_dir.exists():
+        shutil.rmtree(ex_dir)
+    ex_dir.mkdir(parents=True, exist_ok=True)
+    if dl_path.name.endswith(".7z"):
+        subprocess.run(["7z", "x", "-y", f"-o{ex_dir}", str(dl_path)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif dl_path.name.endswith((".tar.gz", ".tgz", ".tar.zst")):
+        if dl_path.name.endswith(".zst"):
+            subprocess.run(["tar", "--zstd", "-xf", str(dl_path), "-C", str(ex_dir)], check=True)
+        else:
+            with tarfile.open(dl_path) as tf:
+                tf.extractall(ex_dir)
+    elif dl_path.name.endswith(".zip"):
+        with zipfile.ZipFile(dl_path) as zf:
+            zf.extractall(ex_dir)
+    t_extract = time.perf_counter() - t0
+
+    t_conv0 = time.perf_counter()
+    stats = {"total_txt_files": 0, "mainspace_written": 0, "empty_or_invalid_title": 0, "max_page_bytes": 0}
+    max_pages = spec.get("max_pages", 3000)
+
+    # dokuwiki-dumper packs pages under pages/*.txt (or data/pages/*.txt)
+    txt_files = [p for p in ex_dir.rglob("*.txt") if p.is_file() and "meta" not in p.parts and "attic" not in p.parts]
+    for fp in sorted(txt_files):
+        stats["total_txt_files"] += 1
+        if stats["mainspace_written"] >= max_pages:
+            continue
+        rel = fp.relative_to(ex_dir)
+        # Strip leading wrapper dirs like pages/
+        parts = list(rel.parts)
+        for drop in ("pages", "data"):
+            if drop in parts:
+                parts = parts[parts.index(drop) + 1 :]
+        page_rel = "/".join(parts)[:-4]
+        nt = safe_naiad_title(subwiki, page_rel)
+        if not nt:
+            stats["empty_or_invalid_title"] += 1
+            continue
+        txt = fp.read_text(encoding="utf-8", errors="replace")
+        if not txt.strip():
+            continue
+        md = convert_dokuwiki_to_naiad(subwiki, page_rel, txt, spec)
+        stats["max_page_bytes"] = max(stats["max_page_bytes"], len(md.encode("utf-8")))
+        out_p = md_root / (nt + ".md")
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(md, encoding="utf-8")
+        stats["mainspace_written"] += 1
+
+    t_conv = time.perf_counter() - t_conv0
+    return {
+        "slug": subwiki, "name": spec["name"], "archetype": spec["archetype"],
+        "format": spec["format"], "license": spec["license"], "archive_url": spec["url"],
+        "download_bytes": dl_bytes, "download_s": round(t_dl, 3),
+        "extract_s": round(t_extract, 3), "convert_s": round(t_conv, 3),
+        "stats": stats,
+    }
+
+
+def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict) -> str:
+    soup = BeautifulSoup(html_str, "html.parser")
+    for bad in soup.select("script, style, nav, footer, .mw-editsection, .navbox, .metadata"):
+        bad.decompose()
+    lines = ["---", f"source: {spec['base_url']}/{urllib.parse.quote(title)}", f"license: {spec['license']}", f"tags: [{subwiki}/tag:kiwix-zim]", "---", f"# {title}", ""]
+    body = soup.find("body") or soup
+    for el in body.find_all(["h1", "h2", "h3", "h4", "p", "ul", "ol", "table"], recursive=True):
+        if el.find_parent(["table", "ul", "ol"]):
+            continue
+        if el.name in ("h1", "h2", "h3", "h4"):
+            lvl = int(el.name[1])
+            t = el.get_text(" ", strip=True)
+            if t and t != title:
+                lines.append(f"\n{'#' * lvl} {t}\n")
+        elif el.name == "p":
+            # Rewrite internal <a> to Naiad wikilinks
+            for a in el.find_all("a", href=True):
+                href = a["href"]
+                txt = a.get_text(strip=True)
+                if not href.startswith(("http://", "https://", "#", "mailto:")):
+                    target = urllib.parse.unquote(href.split("#")[0].lstrip("./"))
+                    nt = safe_naiad_title(subwiki, target)
+                    if nt and txt:
+                        a.replace_with(f"[[{nt}|{txt}]]")
+            pt = el.get_text(" ", strip=True)
+            if pt:
+                lines.append(pt + "\n")
+        elif el.name in ("ul", "ol"):
+            for li in el.find_all("li", recursive=False):
+                lt = li.get_text(" ", strip=True)
+                if lt:
+                    lines.append(f"- {lt}")
+            lines.append("")
+        elif el.name == "table":
+            cls = " ".join(el.get("class") or [])
+            if "infobox" in cls.lower():
+                lines.append(":::infobox")
+                for tr in el.find_all("tr"):
+                    th = tr.find("th")
+                    td = tr.find("td")
+                    if th and td:
+                        lines.append(f"{th.get_text(' ', strip=True)}: {td.get_text(' ', strip=True)[:200]}")
+                lines.append(":::\n")
+            else:
+                trs = el.find_all("tr")
+                if 1 < len(trs) <= 60:
+                    rows = [[c.get_text(" ", strip=True).replace("|", "/")[:120] for c in tr.find_all(["th", "td"])] for tr in trs]
+                    rows = [r for r in rows if r]
+                    if rows:
+                        nc = min(15, max(len(r) for r in rows))
+                        if nc > 0:
+                            hdr = (rows[0] + [""] * nc)[:nc]
+                            lines.append("| " + " | ".join(hdr) + " |")
+                            lines.append("| " + " | ".join(["---"] * nc) + " |")
+                            for r in rows[1:]:
+                                lines.append("| " + " | ".join((r + [""] * nc)[:nc]) + " |")
+                            lines.append("")
+    return "\n".join(lines).strip() + "\n"
+
+
+def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
+    from libzim.reader import Archive  # type: ignore
+
+    subwiki = spec["slug"]
+    dl_path = work_dir / "downloads" / spec["filename"]
+    t_dl, dl_bytes = download_file(spec["url"], dl_path)
+
+    t0 = time.perf_counter()
+    zim = Archive(str(dl_path))
+    t_extract = time.perf_counter() - t0
+
+    t_conv0 = time.perf_counter()
+    stats = {"total_zim_entries": zim.all_entry_count, "mainspace_written": 0, "redirects_written": 0, "non_html_skipped": 0, "max_page_bytes": 0}
+    max_pages = spec.get("max_pages", 2000)
+
+    for idx in range(zim.all_entry_count):
+        if (stats["mainspace_written"] + stats["redirects_written"]) >= max_pages:
+            break
+        entry = zim.get_entry_by_id(idx)
+        path = entry.path
+        if path.startswith(("_", "-", "I/", "M/", "X/")):
+            stats["non_html_skipped"] += 1
+            continue
+        if entry.is_redirect:
+            tgt = entry.get_redirect_entry().title or entry.get_redirect_entry().path
+            nt = safe_naiad_title(subwiki, entry.title or path)
+            nt_t = safe_naiad_title(subwiki, tgt)
+            if nt and nt_t:
+                out_p = md_root / (nt + ".md")
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                out_p.write_text(f"---\nlicense: {spec['license']}\ntags: [redirect]\n---\nRedirect to [[{nt_t}]].\n", encoding="utf-8")
+                stats["redirects_written"] += 1
+            continue
+        item = entry.get_item()
+        if not item.mimetype.startswith("text/html"):
+            stats["non_html_skipped"] += 1
+            continue
+        title = entry.title or path
+        nt = safe_naiad_title(subwiki, title)
+        if not nt:
+            continue
+        html_str = bytes(item.content).decode("utf-8", errors="replace")
+        md = html_to_naiad_md(subwiki, title, html_str, spec)
+        stats["max_page_bytes"] = max(stats["max_page_bytes"], len(md.encode("utf-8")))
+        out_p = md_root / (nt + ".md")
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(md, encoding="utf-8")
+        stats["mainspace_written"] += 1
+
+    t_conv = time.perf_counter() - t_conv0
+    return {
+        "slug": subwiki, "name": spec["name"], "archetype": spec["archetype"],
+        "format": spec["format"], "license": spec["license"], "archive_url": spec["url"],
+        "download_bytes": dl_bytes, "download_s": round(t_dl, 3),
+        "extract_s": round(t_extract, 3), "convert_s": round(t_conv, 3),
+        "stats": stats,
+    }
+
+
+def import_hf_parquet(spec: dict, work_dir: Path, md_root: Path) -> dict:
+    subwiki = spec["slug"]
+    dl_path = work_dir / "downloads" / spec["filename"]
+    t_dl, dl_bytes = download_file(spec["url"], dl_path)
+
+    t0 = time.perf_counter()
+    tbl = pq.read_table(str(dl_path))
+    t_extract = time.perf_counter() - t0
+
+    t_conv0 = time.perf_counter()
+    stats = {"total_rows": tbl.num_rows, "mainspace_written": 0, "max_page_bytes": 0}
+    max_pages = spec.get("max_pages", 1500)
+    cols = set(tbl.column_names)
+    rows = tbl.slice(0, min(max_pages, tbl.num_rows)).to_pylist()
+
+    for i, r in enumerate(rows):
+        text = str(r.get("text") or r.get("content") or r.get("raw_content") or "").strip()
+        if not text:
+            continue
+        title = str(r.get("title") or r.get("name") or r.get("page") or r.get("url", "").rsplit("/", 1)[-1] or "").strip()
+        if not title:
+            m_scp = re.search(r"(?m)^\s*Item\s*#:\s*([^\n\r]+)", text)
+            if m_scp:
+                title = m_scp.group(1).strip()[:80]
+            else:
+                title = f"Page_{i}"
+        # Convert basic Wikidot syntax if archetype is wikidot
+        if spec.get("dialect") == "wikidot":
+            text = re.sub(r"(?m)^\+{4}\s*", "#### ", text)
+            text = re.sub(r"(?m)^\+{3}\s*", "### ", text)
+            text = re.sub(r"(?m)^\+{2}\s*", "## ", text)
+            text = re.sub(r"(?m)^\+\s*", "# ", text)
+            text = re.sub(r"\[\[\[([^\]|]+)\|([^\]]+)\]\]\]", lambda m: f"[[{safe_naiad_title(subwiki, m.group(1)) or m.group(1)}|{m.group(2)}]]", text)
+            text = re.sub(r"\[\[\[([^\]]+)\]\]\]", lambda m: f"[[{safe_naiad_title(subwiki, m.group(1)) or m.group(1)}]]", text)
+        nt = safe_naiad_title(subwiki, title)
+        if not nt:
+            continue
+        src_u = r.get("url") or f"{spec['base_url']}/{urllib.parse.quote(title)}"
+        tags_list = [f"{subwiki}/tag:{spec.get('dialect', 'dataset')}"]
+        if isinstance(r.get("tags"), list):
+            tags_list.extend(f"{subwiki}/tag:{str(t).replace(' ','_')}" for t in r["tags"][:20])
+        md = f"---\nsource: {src_u}\nlicense: {spec['license']}\ntags: [{', '.join(tags_list)}]\n---\n# {title}\n\n{text}\n"
+        stats["max_page_bytes"] = max(stats["max_page_bytes"], len(md.encode("utf-8")))
+        out_p = md_root / (nt + ".md")
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(md, encoding="utf-8")
+        stats["mainspace_written"] += 1
+
+    t_conv = time.perf_counter() - t_conv0
+    return {
+        "slug": subwiki, "name": spec["name"], "archetype": spec["archetype"],
+        "format": spec["format"], "license": spec["license"], "archive_url": spec["url"],
+        "download_bytes": dl_bytes, "download_s": round(t_dl, 3),
+        "extract_s": round(t_extract, 3), "convert_s": round(t_conv, 3),
+        "stats": stats,
+    }
+
+
+def import_git_markdown(spec: dict, work_dir: Path, md_root: Path) -> dict:
+    subwiki = spec["slug"]
+    repo_dir = work_dir / "git" / subwiki
+    t0 = time.perf_counter()
+    if not repo_dir.exists():
+        repo_dir.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "clone", "--depth=1", spec["url"], str(repo_dir)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    t_dl = time.perf_counter() - t0
+    dl_bytes = sum(p.stat().st_size for p in repo_dir.rglob("*") if p.is_file() and ".git" not in p.parts)
+
+    t_conv0 = time.perf_counter()
+    stats = {"total_md_files": 0, "mainspace_written": 0, "max_page_bytes": 0}
+    max_pages = spec.get("max_pages", 2000)
+    md_files = [p for p in repo_dir.rglob("*.md") if ".git" not in p.parts]
+    for fp in sorted(md_files):
+        stats["total_md_files"] += 1
+        if stats["mainspace_written"] >= max_pages:
+            continue
+        rel = fp.relative_to(repo_dir).as_posix()[:-3]
+        nt = safe_naiad_title(subwiki, rel)
+        if not nt:
+            continue
+        raw = fp.read_text(encoding="utf-8", errors="replace")
+        # Strip existing frontmatter if present and prepend uniform Naiad provenance
+        if raw.startswith("---\n") and "\n---\n" in raw[4:]:
+            raw = raw.split("\n---\n", 1)[1]
+        md = f"---\nsource: {spec['base_url']}/{rel}\nlicense: {spec['license']}\ntags: [{subwiki}/tag:git-wiki]\n---\n{raw.strip()}\n"
+        stats["max_page_bytes"] = max(stats["max_page_bytes"], len(md.encode("utf-8")))
+        out_p = md_root / (nt + ".md")
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(md, encoding="utf-8")
+        stats["mainspace_written"] += 1
+
+    t_conv = time.perf_counter() - t_conv0
+    return {
+        "slug": subwiki, "name": spec["name"], "archetype": spec["archetype"],
+        "format": spec["format"], "license": spec["license"], "archive_url": spec["url"],
+        "download_bytes": dl_bytes, "download_s": round(t_dl, 3),
+        "extract_s": 0.0, "convert_s": round(t_conv, 3),
+        "stats": stats,
+    }
+
+
+def benchmark_naiad_site(naiad_bin: Path, db_path: Path, sample_titles: list[str], search_terms: list[str]) -> dict:
+    """Measure SQLite dbstat breakdown and live HTTP latencies against a real running `naiad serve`."""
+    conn = sqlite3.connect(str(db_path))
+    pages_total = conn.execute("SELECT COUNT(*) FROM pages WHERE deleted=0").fetchone()[0]
+    names_total = conn.execute("SELECT COUNT(*) FROM names").fetchone()[0]
+    links_total = conn.execute("SELECT COUNT(*) FROM links").fetchone()[0]
+    tags_total = conn.execute("SELECT COUNT(*) FROM tags").fetchone()[0]
+    redlinks_total = conn.execute(
+        "SELECT COUNT(*) FROM names n WHERE NOT EXISTS(SELECT 1 FROM pages p WHERE p.name=n.id AND p.deleted=0)"
+    ).fetchone()[0]
+    dbstat = {}
+    for tbl, sz in conn.execute("SELECT name, sum(pgsize) FROM dbstat GROUP BY name ORDER BY sum(pgsize) DESC").fetchall():
+        dbstat[tbl] = sz
+    conn.close()
+
+    # Launch real `naiad serve` on an ephemeral localhost port for HTTP latency benchmarks
+    port = 18743
+    proc = subprocess.Popen(
+        [str(naiad_bin), "-db", str(db_path), "-addr", f"127.0.0.1:{port}", "-name", "Living Wiki Pilot", "serve"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    lat_page, lat_raw, lat_brief, lat_search = [], [], [], []
+    http_404 = 0
+    http_errors = 0
+    http_error_samples: list[str] = []
+    try:
+        # Wait until server binds
+        for _ in range(40):
+            try:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=1).read()
+                break
+            except Exception:
+                time.sleep(0.1)
+
+        def measure_get(path: str, bucket: list):
+            nonlocal http_404, http_errors
+            t0 = time.perf_counter()
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=5) as r:
+                    _ = r.read()
+                bucket.append((time.perf_counter() - t0) * 1000.0)
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    http_404 += 1
+                else:
+                    http_errors += 1
+                if len(http_error_samples) < 10:
+                    http_error_samples.append(f"{e.code} {path}")
+            except Exception as e:
+                http_errors += 1
+                if len(http_error_samples) < 10:
+                    http_error_samples.append(f"ERR {path}: {e}")
+
+        for t in sample_titles[:40]:
+            qt = urllib.parse.quote(t, safe="/")
+            measure_get(f"/w/{qt}", lat_page)
+            measure_get(f"/w/{qt}?raw", lat_raw)
+            measure_get(f"/w/{qt}?brief", lat_brief)
+        for q in search_terms:
+            measure_get(f"/search?q={urllib.parse.quote(q)}", lat_search)
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=3)
+        except Exception:
+            proc.kill()
+
+    def pct(arr, p):
+        if not arr:
+            return None
+        s = sorted(arr)
+        return round(s[min(len(s) - 1, int(len(s) * p))], 2)
+
+    return {
+        "db_bytes": db_path.stat().st_size,
+        "pages": pages_total,
+        "names": names_total,
+        "links": links_total,
+        "tags": tags_total,
+        "redlink_names": redlinks_total,
+        "bytes_per_page": round(db_path.stat().st_size / max(pages_total, 1), 1),
+        "dbstat_bytes": dbstat,
+        "http_404_count": http_404,
+        "http_errors": http_errors,
+        "http_error_samples": http_error_samples,
+        "http_latency_ms": {
+            "page_html_p50": pct(lat_page, 0.5), "page_html_p95": pct(lat_page, 0.95),
+            "page_raw_p50": pct(lat_raw, 0.5),   "page_raw_p95": pct(lat_raw, 0.95),
+            "page_brief_p50": pct(lat_brief, 0.5), "page_brief_p95": pct(lat_brief, 0.95),
+            "search_p50": pct(lat_search, 0.5),  "search_p95": pct(lat_search, 0.95),
+        },
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True, help="JSON manifest of archived wikis to import")
+    ap.add_argument("--naiad-bin", required=True, help="Path to compiled naiad binary")
+    ap.add_argument("--work-dir", required=True, help="Working directory for downloads, MD staging, and SQLite DB")
+    ap.add_argument("--report-out", required=True, help="Path to write JSON benchmark report")
+    args = ap.parse_args()
+
+    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    work_dir = Path(args.work_dir)
+    md_root = work_dir / "md_stage"
+    db_path = work_dir / "pilot_naiad.db"
+    naiad_bin = Path(args.naiad_bin)
+
+    if md_root.exists():
+        shutil.rmtree(md_root)
+    if db_path.exists():
+        db_path.unlink()
+    md_root.mkdir(parents=True, exist_ok=True)
+
+    importers = {
+        "mediawiki_xml": import_mediawiki_xml,
+        "dokuwiki_ia": import_dokuwiki_ia,
+        "kiwix_zim": import_kiwix_zim,
+        "hf_parquet": import_hf_parquet,
+        "git_markdown": import_git_markdown,
+    }
+
+    per_wiki_results = []
+    for spec in manifest:
+        print(f"\n==> [{spec['slug']}] ({spec['archetype']}, {spec['format']})", flush=True)
+        wiki_md = md_root / "_per_wiki" / spec["slug"]
+        wiki_md.mkdir(parents=True, exist_ok=True)
+        try:
+            res = importers[spec["format"]](spec, work_dir, wiki_md)
+            # Time individual `naiad import` into the shared fresh DB so we get per-wiki import speed & rejection diagnostics!
+            t_imp0 = time.perf_counter()
+            proc = subprocess.run(
+                [str(naiad_bin), "-db", str(db_path), "import", str(wiki_md)],
+                capture_output=True, text=True,
+            )
+            t_imp = time.perf_counter() - t_imp0
+            res["naiad_import_s"] = round(t_imp, 3)
+            res["total_s"] = round(res["download_s"] + res["extract_s"] + res["convert_s"] + t_imp, 3)
+            res["naiad_exit_code"] = proc.returncode
+            res["naiad_stdout"] = proc.stdout.strip()
+            left_out = [l for l in proc.stderr.splitlines() if l.startswith("left out ")]
+            res["naiad_left_out_count"] = len(left_out)
+            res["naiad_left_out_samples"] = left_out[:5]
+            # Write source:<slug>.md manifest page into Naiad too
+            src_dir = md_root / "_sources"
+            src_dir.mkdir(exist_ok=True)
+            (src_dir / f"source:{spec['slug']}.md").write_text(
+                f"---\nsource: {spec['base_url']}\nlicense: {spec['license']}\ntags: [pilot, archetype:{spec['archetype']}]\n---\n"
+                f"# {spec['name']}\n\nImported from archived dump: {spec['url']}\n",
+                encoding="utf-8",
+            )
+            subprocess.run([str(naiad_bin), "-db", str(db_path), "import", str(src_dir)], capture_output=True)
+            print(
+                f"    dl={res['download_s']:.2f}s ({res['download_bytes']/1e6:.2f}MB) "
+                f"ext={res['extract_s']:.2f}s conv={res['convert_s']:.2f}s "
+                f"naiad_import={res['naiad_import_s']:.2f}s -> {res['naiad_stdout']} (left_out={len(left_out)})",
+                flush=True,
+            )
+            per_wiki_results.append(res)
+        except Exception as e:
+            print(f"    ERROR importing {spec['slug']}: {e}", flush=True)
+            per_wiki_results.append({"slug": spec["slug"], "name": spec["name"], "error": str(e)})
+
+    # Sample titles from each imported subwiki for live HTTP benchmark
+    conn = sqlite3.connect(str(db_path))
+    sample_titles = []
+    for spec in manifest:
+        rows = conn.execute(
+            "SELECT title FROM pages WHERE title LIKE ? AND deleted=0 ORDER BY id LIMIT 4",
+            (f"{spec['slug']}/%",),
+        ).fetchall()
+        sample_titles.extend(r[0] for r in rows)
+    conn.close()
+
+    print(f"\n==> Benchmarking live Naiad server ({len(sample_titles)} sampled pages + 10 FTS5 queries)...", flush=True)
+    bench = benchmark_naiad_site(
+        naiad_bin, db_path, sample_titles,
+        ["history", "wiki", "world", "game", "language", "system", "water", "city", "music", "science"],
+    )
+    print(json.dumps(bench, indent=2), flush=True)
+
+    report = {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "pilot_wikis": per_wiki_results,
+        "naiad_benchmark": bench,
+    }
+    Path(args.report_out).write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"\nFull pilot benchmark saved to {args.report_out}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

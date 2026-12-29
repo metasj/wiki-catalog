@@ -1,6 +1,6 @@
 ---
 source: http://tviv.org/Main_Page
-license: CC-BY-NC-SA-3.0
+license: CC-BY-NC-SA-2.5
 tags: [tier:2, farm:independent, engine:mediawiki, endangered:critical, lang:en]
 ---
 # The TV IV
@@ -11,7 +11,7 @@ tier: 2
 kind: wiki
 engine: MediaWiki 1.21.1
 farm: independent
-license: CC-BY-NC-SA-3.0 (verified_api)
+license: CC-BY-NC-SA-2.5 (verified_api)
 good_pages: 349,304
 total_pages: 423,172
 files: 23,598

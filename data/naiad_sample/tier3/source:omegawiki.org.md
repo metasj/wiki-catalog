@@ -1,32 +1,32 @@
 ---
-source: https://lietuvai.lt/wiki/Pagrindinis_puslapis
+source: http://www.omegawiki.org/Meta:Main_Page
 license: Unknown
-tags: [tier:3, farm:independent, engine:mediawiki, endangered:high, lang:lt]
+tags: [tier:3, farm:independent, engine:mediawiki, endangered:critical, lang:en]
 ---
-# Enciklopedija Lietuvai ir Pasauliui (ELIP)
+# OmegaWiki
 
 :::infobox
-wiki_id: lietuvai.lt
+wiki_id: omegawiki.org
 tier: 3
 kind: wiki
-engine: mediawiki
+engine: MediaWiki 1.31.7
 farm: independent
 license: Unknown (unknown)
-good_pages: 21,355,826
-total_pages: 23,919,647
-files: 94,084
-endangered: high (50/100, rescue_priority=366.48)
+good_pages: 424,377
+total_pages: 605,238
+files: 151
+endangered: critical (75/100, rescue_priority=422.08)
 engagement_mode: mediawiki_api_polite
 :::
 
 ## Known Sources & Mirrors
-- **api_mediawiki**: [MediaWiki Action API](https://lietuvai.lt/w/api.php) (`api_json`)
-- **live_web**: [Live website](https://lietuvai.lt/wiki/Pagrindinis_puslapis) (`html`)
+- **api_mediawiki**: [MediaWiki Action API](http://www.omegawiki.org/api.php) (`api_json`)
+- **live_web**: [Live website](http://www.omegawiki.org/Meta:Main_Page) (`html`)
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
 
 ## Endangered Status & Archival Priority
-- Score: **50/100** (`high`), Rescue priority: **366.48**
-- Risk factors: `http_892_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Score: **75/100** (`critical`), Rescue priority: **422.08**
+- Risk factors: `http_892_unstable_or_blocked`, `eol_mediawiki_1.31`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

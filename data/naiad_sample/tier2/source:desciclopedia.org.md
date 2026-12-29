@@ -1,6 +1,6 @@
 ---
 source: https://desciclopedia.org/wiki/P%C3%A1gina_principal
-license: CC-BY-NC-3.0
+license: CC-BY-NC-SA-2.5
 tags: [tier:2, farm:uncyclomedia, engine:mediawiki, endangered:elevated, lang:pt-br]
 ---
 # Desciclopédia
@@ -11,7 +11,7 @@ tier: 2
 kind: wiki
 engine: MediaWiki 1.39.3
 farm: uncyclomedia
-license: CC-BY-NC-3.0 (verified_api)
+license: CC-BY-NC-SA-2.5 (verified_api)
 good_pages: 70,193
 total_pages: 571,786
 files: 225,094

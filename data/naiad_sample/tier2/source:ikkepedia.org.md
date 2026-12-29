@@ -1,6 +1,6 @@
 ---
 source: http://ikkepedia.org/wiki/Forside
-license: CC-BY-NC-3.0
+license: CC-BY-NC-SA-2.5
 tags: [tier:2, farm:uncyclomedia, engine:mediawiki, endangered:elevated, lang:no]
 ---
 # Ikkepedia
@@ -11,7 +11,7 @@ tier: 2
 kind: wiki
 engine: MediaWiki 1.39.3
 farm: uncyclomedia
-license: CC-BY-NC-3.0 (verified_api)
+license: CC-BY-NC-SA-2.5 (verified_api)
 good_pages: 4,778
 total_pages: 39,930
 files: 7,012

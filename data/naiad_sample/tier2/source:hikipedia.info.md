@@ -1,6 +1,6 @@
 ---
 source: http://hikipedia.info/wiki/Etusivu
-license: CC-BY-NC-3.0
+license: CC-BY-NC-SA-2.5
 tags: [tier:2, farm:uncyclomedia, engine:mediawiki, endangered:elevated, lang:fi]
 ---
 # Hikipedia
@@ -11,7 +11,7 @@ tier: 2
 kind: wiki
 engine: MediaWiki 1.39.3
 farm: uncyclomedia
-license: CC-BY-NC-3.0 (verified_api)
+license: CC-BY-NC-SA-2.5 (verified_api)
 good_pages: 7,159
 total_pages: 45,777
 files: 4,694

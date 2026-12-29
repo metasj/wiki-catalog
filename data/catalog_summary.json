@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:53:10Z",
+  "generated_at": "2026-12-29T14:43:36Z",
   "upstream_registries": {
     "wikistats_wikipedias": 364,
     "wikistats_wiktionaries": 198,
@@ -26,6 +26,15 @@
     "wikistats_scoutwiki": 18,
     "wikistats_sourceforge": 10,
     "wikistats_gyaanipedias": 1,
+    "wikiteam_list_shoutwiki": 4408,
+    "wikiteam_list_editthis": 22,
+    "wikiteam_list_wikkii": 3267,
+    "wikiteam_list_wiki-site": 2659,
+    "wikiteam_list_neoseeker": 3,
+    "wikiteam_list_wikidot": 3149,
+    "wikiteam_list_dokuwiki": 4345,
+    "ia_telepedia_added": 167,
+    "ia_skywiki_added": 71,
     "indie_wiki_buddy": 880,
     "mediawiki_projects_list": 279,
     "wikibase_cloud": 1591,
@@ -35,24 +44,24 @@
   },
   "shards": {
     "tier1": {
-      "wikis": 86742,
-      "sources": 420061,
-      "db_bytes": 213299200
+      "wikis": 97339,
+      "sources": 458949,
+      "db_bytes": 234622976
     },
     "tier2": {
-      "wikis": 247,
-      "sources": 844,
-      "db_bytes": 577536
+      "wikis": 248,
+      "sources": 1205,
+      "db_bytes": 704512
     },
     "tier3": {
-      "wikis": 10942,
-      "sources": 33837,
-      "db_bytes": 22810624
+      "wikis": 18430,
+      "sources": 48850,
+      "db_bytes": 34963456
     },
     "catalog_all": {
-      "wikis": 97931,
-      "sources": 454742,
-      "db_bytes": 235888640
+      "wikis": 116017,
+      "sources": 509004,
+      "db_bytes": 269905920
     }
   },
   "tier1_breakdown_by_farm": {
@@ -75,13 +84,13 @@
       "files_count": 63487840
     },
     "independent": {
-      "wikis": 371,
-      "good_pages": 219883522,
-      "total_pages": 239823120,
-      "files_count": 4228995
+      "wikis": 377,
+      "good_pages": 242320499,
+      "total_pages": 264951222,
+      "files_count": 4385628
     },
     "editthis": {
-      "wikis": 1328,
+      "wikis": 1350,
       "good_pages": 126897,
       "total_pages": 1788141,
       "files_count": 18730
@@ -128,6 +137,42 @@
       "total_pages": 5167,
       "files_count": 1296
     },
+    "shoutwiki": {
+      "wikis": 4409,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "wikkii": {
+      "wikis": 3267,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "wiki-site": {
+      "wikis": 2659,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "wikidot": {
+      "wikis": 1,
+      "good_pages": 17000,
+      "total_pages": 40000,
+      "files_count": 0
+    },
+    "telepedia": {
+      "wikis": 167,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "skywiki": {
+      "wikis": 71,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
     "hooded horse": {
       "wikis": 1,
       "good_pages": 0,
@@ -140,28 +185,10 @@
       "total_pages": 0,
       "files_count": 0
     },
-    "shoutwiki": {
-      "wikis": 3,
-      "good_pages": 0,
-      "total_pages": 0,
-      "files_count": 0
-    },
-    "telepedia": {
-      "wikis": 1,
-      "good_pages": 0,
-      "total_pages": 0,
-      "files_count": 0
-    },
     "wikibase_cloud": {
       "wikis": 1591,
       "good_pages": 10748759,
       "total_pages": 10748759,
-      "files_count": 0
-    },
-    "wikidot": {
-      "wikis": 1,
-      "good_pages": 17000,
-      "total_pages": 40000,
       "files_count": 0
     },
     "stackexchange": {
@@ -196,29 +223,14 @@
     }
   },
   "tier1_totals": {
-    "wikis": 86742,
-    "good_pages": 879927935,
-    "total_pages": 1489367362,
-    "files_count": 233412375,
-    "edits": 9541841179,
-    "excluding_superseded_fandom_good_pages": 878490335
+    "wikis": 97339,
+    "good_pages": 902364912,
+    "total_pages": 1514495464,
+    "files_count": 233569008,
+    "edits": 9583645427,
+    "excluding_superseded_fandom_good_pages": 900927312
   },
   "top_endangered_tier1": [
-    {
-      "wiki_id": "editthis.info/Choose_Your_Own_Adventure",
-      "name": "Choose_Your_Own_Adventure",
-      "farm": "editthis",
-      "good_pages": 57165,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 437.66,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
-        "no_known_public_dump_linked"
-      ]
-    },
     {
       "wiki_id": "prgdb.crg.eu",
       "name": "PRG Wiki",
@@ -230,6 +242,20 @@
       "reasons": [
         "http_894_unstable_or_blocked",
         "eol_mediawiki_1.19",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "lietuvai.lt",
+      "name": "Enciklopedija Lietuvai ir Pasauliui (ELIP)",
+      "farm": "independent",
+      "good_pages": 21355826,
+      "endangered_score": 50,
+      "endangered_level": "high",
+      "rescue_priority": 366.48,
+      "reasons": [
+        "http_892_unstable_or_blocked",
         "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
@@ -296,6 +322,20 @@
       ]
     },
     {
+      "wiki_id": "editthis.info/Choose_Your_Own_Adventure",
+      "name": "Choose_Your_Own_Adventure",
+      "farm": "editthis",
+      "good_pages": 57165,
+      "endangered_score": 70,
+      "endangered_level": "critical",
+      "rescue_priority": 333.0,
+      "reasons": [
+        "http_892_unstable_or_blocked",
+        "eol_mediawiki_1.15",
+        "unstable_or_dead_farm_editthis"
+      ]
+    },
+    {
       "wiki_id": "wiki.cardhuntria.com",
       "name": "Card Hunter Wiki",
       "farm": "independent",
@@ -312,18 +352,32 @@
       ]
     },
     {
-      "wiki_id": "data.1983.jp",
-      "name": "Game Catalog 1983",
+      "wiki_id": "2008.igem.org",
+      "name": "2008.igem.org",
       "farm": "independent",
-      "good_pages": 3101,
+      "good_pages": 3096,
       "endangered_score": 90,
       "endangered_level": "critical",
-      "rescue_priority": 314.25,
+      "rescue_priority": 314.18,
       "reasons": [
         "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.12",
+        "eol_mediawiki_1.16",
         "self_hosted_single_operator_risk",
         "zero_active_users_high_content",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "wikiapiary.com",
+      "name": "WikiApiary",
+      "farm": "independent",
+      "good_pages": 1065462,
+      "endangered_score": 50,
+      "endangered_level": "high",
+      "rescue_priority": 301.38,
+      "reasons": [
+        "http_894_unstable_or_blocked",
+        "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
     },
@@ -358,36 +412,6 @@
       ]
     },
     {
-      "wiki_id": "editthis.info/wiki",
-      "name": "wiki",
-      "farm": "editthis",
-      "good_pages": 1539,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 293.25,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "editthis.info/egs_mayhem",
-      "name": "egs_mayhem",
-      "farm": "editthis",
-      "good_pages": 1371,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 288.64,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
       "wiki_id": "wh40k-fr.lexicanum.com",
       "name": "Warhammer 40k - Lexicanum",
       "farm": "independent",
@@ -399,51 +423,6 @@
         "http_894_unstable_or_blocked",
         "eol_mediawiki_1.30",
         "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "editthis.info/glitches",
-      "name": "Glitches",
-      "farm": "editthis",
-      "good_pages": 1171,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 282.34,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "editthis.info/lane_co_oregon",
-      "name": "lane_co_oregon",
-      "farm": "editthis",
-      "good_pages": 1125,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 280.74,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "editthis.info/brackbillwiki",
-      "name": "brackbillwiki",
-      "farm": "editthis",
-      "good_pages": 1099,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 279.81,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
         "no_known_public_dump_linked"
       ]
     },
@@ -477,21 +456,6 @@
       ]
     },
     {
-      "wiki_id": "editthis.info/uktvschedules",
-      "name": "Uktvschedules",
-      "farm": "editthis",
-      "good_pages": 918,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 272.63,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
       "wiki_id": "wiki.lspace.org",
       "name": "Discworld & Terry Pratchett Wiki",
       "farm": "independent",
@@ -503,21 +467,6 @@
         "http_894_unstable_or_blocked",
         "eol_mediawiki_1.29",
         "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "editthis.info/sotf_wiki",
-      "name": "sotf_wiki",
-      "farm": "editthis",
-      "good_pages": 866,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 270.3,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
         "no_known_public_dump_linked"
       ]
     },
@@ -551,21 +500,6 @@
       ]
     },
     {
-      "wiki_id": "editthis.info/accct_wiki",
-      "name": "accct_wiki",
-      "farm": "editthis",
-      "good_pages": 792,
-      "endangered_score": 92,
-      "endangered_level": "critical",
-      "rescue_priority": 266.73,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "unstable_farm_editthis",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
       "wiki_id": "pikminfanon.com",
       "name": "Pikmin Fanon",
       "farm": "independent",
@@ -576,6 +510,96 @@
       "reasons": [
         "http_894_unstable_or_blocked",
         "eol_mediawiki_1.23",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "wiki.hard-light.net",
+      "name": "FreeSpace Wiki",
+      "farm": "independent",
+      "good_pages": 3356,
+      "endangered_score": 75,
+      "endangered_level": "critical",
+      "rescue_priority": 264.45,
+      "reasons": [
+        "http_894_unstable_or_blocked",
+        "eol_mediawiki_1.31",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "pathfinderwiki.com",
+      "name": "PathfinderWiki",
+      "farm": "independent",
+      "good_pages": 18197,
+      "endangered_score": 62,
+      "endangered_level": "high",
+      "rescue_priority": 264.12,
+      "reasons": [
+        "http_894_unstable_or_blocked",
+        "aging_mediawiki_1.35",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "ardapedia.herr-der-ringe-film.de",
+      "name": "Ardapedia",
+      "farm": "independent",
+      "good_pages": 3300,
+      "endangered_score": 75,
+      "endangered_level": "critical",
+      "rescue_priority": 263.9,
+      "reasons": [
+        "http_894_unstable_or_blocked",
+        "eol_mediawiki_1.16",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "wiki.seaknature.org",
+      "name": "Natural History of Southeast Alaska",
+      "farm": "independent",
+      "good_pages": 3115,
+      "endangered_score": 75,
+      "endangered_level": "critical",
+      "rescue_priority": 262.02,
+      "reasons": [
+        "http_894_unstable_or_blocked",
+        "eol_mediawiki_1.22",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "encyclopediaofmath.org",
+      "name": "Encyclopedia of Mathematics",
+      "farm": "independent",
+      "good_pages": 16234,
+      "endangered_score": 62,
+      "endangered_level": "high",
+      "rescue_priority": 261.05,
+      "reasons": [
+        "http_894_unstable_or_blocked",
+        "aging_mediawiki_1.35",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "2009.igem.org",
+      "name": "2009.igem.org",
+      "farm": "independent",
+      "good_pages": 2964,
+      "endangered_score": 75,
+      "endangered_level": "critical",
+      "rescue_priority": 260.4,
+      "reasons": [
+        "http_894_unstable_or_blocked",
+        "eol_mediawiki_1.16",
         "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
@@ -601,16 +625,6 @@
       "snapshot_status": "common_crawl_only",
       "readiness": "html_warc_extraction",
       "estimated_pd_year": 2121
-    },
-    {
-      "wiki_id": "lietuvai.lt",
-      "name": "Enciklopedija Lietuvai ir Pasauliui (ELIP)",
-      "kind": "wiki",
-      "license": "Unknown",
-      "good_pages": 21355826,
-      "snapshot_status": "unknown",
-      "readiness": "drop_in_mediawiki_xml",
-      "estimated_pd_year": null
     },
     {
       "wiki_id": "baike.com",
@@ -673,16 +687,6 @@
       "estimated_pd_year": null
     },
     {
-      "wiki_id": "thethirdturn.com",
-      "name": "The Third Turn",
-      "kind": "wiki",
-      "license": "Unknown",
-      "good_pages": 4205884,
-      "snapshot_status": "unknown",
-      "readiness": "drop_in_mediawiki_xml",
-      "estimated_pd_year": null
-    },
-    {
       "wiki_id": "cdwiki.de",
       "name": "CDWiki",
       "kind": "wiki",
@@ -718,16 +722,6 @@
       "kind": "wiki",
       "license": "Unknown",
       "good_pages": 1186604,
-      "snapshot_status": "unknown",
-      "readiness": "drop_in_mediawiki_xml",
-      "estimated_pd_year": null
-    },
-    {
-      "wiki_id": "wikiapiary.com",
-      "name": "WikiApiary",
-      "kind": "wiki",
-      "license": "Unknown",
-      "good_pages": 1065462,
       "snapshot_status": "unknown",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": null
@@ -828,6 +822,36 @@
       "kind": "wiki",
       "license": "Unknown",
       "good_pages": 461902,
+      "snapshot_status": "unknown",
+      "readiness": "drop_in_mediawiki_xml",
+      "estimated_pd_year": null
+    },
+    {
+      "wiki_id": "veikkos-archiv.com",
+      "name": "veikkos-archiv",
+      "kind": "wiki",
+      "license": "Unknown",
+      "good_pages": 454273,
+      "snapshot_status": "unknown",
+      "readiness": "drop_in_mediawiki_xml",
+      "estimated_pd_year": null
+    },
+    {
+      "wiki_id": "omegawiki.org",
+      "name": "OmegaWiki",
+      "kind": "wiki",
+      "license": "Unknown",
+      "good_pages": 424377,
+      "snapshot_status": "unknown",
+      "readiness": "drop_in_mediawiki_xml",
+      "estimated_pd_year": null
+    },
+    {
+      "wiki_id": "kwikpedia.org",
+      "name": "Kwikpedia",
+      "kind": "wiki",
+      "license": "Unknown",
+      "good_pages": 365698,
       "snapshot_status": "unknown",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": null

@@ -1,0 +1,65 @@
+{
+  "wikidot": {
+    "total": 3151,
+    "tier1": 3,
+    "tier2": 0,
+    "tier3": 3148,
+    "good_pages": 17018
+  },
+  "wikiapiary": {
+    "total": 1,
+    "tier1": 1,
+    "tier2": 0,
+    "tier3": 0,
+    "good_pages": 1065462
+  },
+  "shoutwiki": {
+    "total": 4409,
+    "tier1": 4409,
+    "tier2": 0,
+    "tier3": 0,
+    "good_pages": 0
+  },
+  "editthis": {
+    "total": 1350,
+    "tier1": 1350,
+    "tier2": 0,
+    "tier3": 0,
+    "good_pages": 126897
+  },
+  "wikkii": {
+    "total": 3268,
+    "tier1": 3267,
+    "tier2": 0,
+    "tier3": 1,
+    "good_pages": 26352
+  },
+  "wiki-site": {
+    "total": 2659,
+    "tier1": 2659,
+    "tier2": 0,
+    "tier3": 0,
+    "good_pages": 0
+  },
+  "neoseeker": {
+    "total": 187,
+    "tier1": 1,
+    "tier2": 185,
+    "tier3": 1,
+    "good_pages": 92354
+  },
+  "telepedia": {
+    "total": 169,
+    "tier1": 169,
+    "tier2": 0,
+    "tier3": 0,
+    "good_pages": 263
+  },
+  "skywiki": {
+    "total": 73,
+    "tier1": 73,
+    "tier2": 0,
+    "tier3": 0,
+    "good_pages": 12
+  }
+}

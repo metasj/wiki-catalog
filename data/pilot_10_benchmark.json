@@ -1,0 +1,518 @@
+{
+  "generated_at": "2026-12-29T14:46:28Z",
+  "pilot_wikis": [
+    {
+      "slug": "angwiki",
+      "name": "Old English Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/angwiki/latest/angwiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 6355848,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 23.977,
+      "stats": {
+        "total_xml_pages": 18900,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 1211,
+        "redirects_written": 1289,
+        "categories_written": 500,
+        "templates_seen": 2580,
+        "files_seen": 272,
+        "other_ns_skipped": 1892,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 44,
+        "templates_harmonized": 277,
+        "templates_unmapped": 2538,
+        "media_embeds": 718,
+        "max_page_bytes": 92594,
+        "top_unmapped_templates": [
+          [
+            "stycce",
+            644
+          ],
+          [
+            "webarchive",
+            141
+          ],
+          [
+            "cy\u00fe\u00feubox folcstede",
+            121
+          ],
+          [
+            "ipa",
+            69
+          ],
+          [
+            "main",
+            66
+          ],
+          [
+            "english",
+            54
+          ],
+          [
+            "taxobox",
+            54
+          ],
+          [
+            "ger\u012bmb\u014dc g\u0113aresdaga",
+            49
+          ]
+        ]
+      },
+      "naiad_import_s": 2.362,
+      "total_s": 26.339,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "3000 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "biometrics",
+      "name": "Biometrics.wiki (Independent MediaWiki)",
+      "archetype": "independent_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-biometrics.wiki-20261227/biometrics.wiki-20261227-history.xml.zst",
+      "download_bytes": 47854,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 0.131,
+      "stats": {
+        "total_xml_pages": 93,
+        "duplicate_page_blocks_deduped": 33,
+        "mainspace_written": 27,
+        "redirects_written": 1,
+        "categories_written": 0,
+        "templates_seen": 0,
+        "files_seen": 28,
+        "other_ns_skipped": 4,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 6,
+        "templates_harmonized": 0,
+        "templates_unmapped": 0,
+        "media_embeds": 24,
+        "max_page_bytes": 9519,
+        "top_unmapped_templates": []
+      },
+      "naiad_import_s": 0.167,
+      "total_s": 0.298,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "28 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "spacemally",
+      "name": "Space Mally Wiki (Fandom)",
+      "archetype": "fandom_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-space-mally.fandom.com-20261222/space-mally.fandom.com-20261222-history.xml.zst",
+      "download_bytes": 51041,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 0.065,
+      "stats": {
+        "total_xml_pages": 219,
+        "duplicate_page_blocks_deduped": 2,
+        "mainspace_written": 15,
+        "redirects_written": 1,
+        "categories_written": 25,
+        "templates_seen": 100,
+        "files_seen": 50,
+        "other_ns_skipped": 26,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 0,
+        "templates_harmonized": 26,
+        "templates_unmapped": 1,
+        "media_embeds": 0,
+        "max_page_bytes": 2867,
+        "top_unmapped_templates": [
+          [
+            "character",
+            12
+          ],
+          [
+            "stub",
+            11
+          ],
+          [
+            "location",
+            2
+          ],
+          [
+            "structuredquote",
+            1
+          ],
+          [
+            "item",
+            1
+          ]
+        ]
+      },
+      "naiad_import_s": 0.156,
+      "total_s": 0.221,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "41 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "fex",
+      "name": "FEX Wiki (Miraheze)",
+      "archetype": "miraheze_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-fex.miraheze.org_w-20260503/fex.miraheze.org_w-20260503-history.xml.zst",
+      "download_bytes": 65971,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 0.34,
+      "stats": {
+        "total_xml_pages": 158,
+        "duplicate_page_blocks_deduped": 86,
+        "mainspace_written": 53,
+        "redirects_written": 5,
+        "categories_written": 5,
+        "templates_seen": 6,
+        "files_seen": 0,
+        "other_ns_skipped": 3,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 0,
+        "templates_harmonized": 62,
+        "templates_unmapped": 0,
+        "media_embeds": 0,
+        "max_page_bytes": 16066,
+        "top_unmapped_templates": [
+          [
+            "infobox song",
+            32
+          ],
+          [
+            "reflist",
+            20
+          ],
+          [
+            "infobox album",
+            6
+          ],
+          [
+            "infobox musical artist",
+            2
+          ],
+          [
+            "infobox ep",
+            2
+          ]
+        ]
+      },
+      "naiad_import_s": 0.184,
+      "total_s": 0.524,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "63 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "zatsugaku",
+      "name": "Zatsugakupedia (ShoutWiki, Japanese CJK)",
+      "archetype": "shoutwiki_cjk_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-zatsugakupedia.shoutwiki.com_w-20250324/zatsugakupedia.shoutwiki.com_w-20250324-history.xml.zst",
+      "download_bytes": 434208,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 1.598,
+      "stats": {
+        "total_xml_pages": 924,
+        "duplicate_page_blocks_deduped": 216,
+        "mainspace_written": 396,
+        "redirects_written": 0,
+        "categories_written": 33,
+        "templates_seen": 81,
+        "files_seen": 18,
+        "other_ns_skipped": 180,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 1,
+        "templates_harmonized": 0,
+        "templates_unmapped": 33,
+        "media_embeds": 0,
+        "max_page_bytes": 30873,
+        "top_unmapped_templates": [
+          [
+            "\u30c7\u30d5\u30a9\u30eb\u30c8\u30bd\u30fc\u30c8:\u306f\u3061\u3084\u308a\u306a",
+            1
+          ],
+          [
+            "\u30c7\u30d5\u30a9\u30eb\u30c8\u30bd\u30fc\u30c8:\u307e\u3064\u306a\u304c\u3057",
+            1
+          ],
+          [
+            "\u30c7\u30d5\u30a9\u30eb\u30c8\u30bd\u30fc\u30c8:\u3042\u307e\u305f\u3050\u3093\u308f\u304f\u3054\u3046\u304b\u3063\u305b\u3093",
+            1
+          ],
+          [
+            "\u30c7\u30d5\u30a9\u30eb\u30c8\u30bd\u30fc\u30c8:\u3078\u3050\u308a\u3050\u3093\u3057\u304e\u3055\u3093\u3058\u3087\u3046\u304b\u3063\u305b\u3093",
+            1
+          ],
+          [
+            "\u30c7\u30d5\u30a9\u30eb\u30c8\u30bd\u30fc\u30c8:\u305f\u304b\u304d\u3050\u3093\u304b\u307e\u3076\u305f\u3058\u3087\u3046\u304b\u3063\u305b\u3093",
+            1
+          ],
+          [
+            "\u8981\u8aac\u660e\u7bc4\u56f2",
+            1
+          ],
+          [
+            "defaultsort:\u3055\u3064\u307e\u308a\u3085\u3046\u304d\u3085\u3046\u305b\u3093\u305d\u3046",
+            1
+          ],
+          [
+            "defaultsort:\u3061\u3083\u3093\u30fb\u304f\u304a\u3063\u304f\u3068\u3042\u3093",
+            1
+          ]
+        ]
+      },
+      "naiad_import_s": 0.296,
+      "total_s": 1.894,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "429 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "supernatural-et",
+      "name": "Supernatural Wiki (Legacy EditThis MW 1.15)",
+      "archetype": "legacy_editthis_7z",
+      "format": "mediawiki_xml",
+      "license": "GFDL-1.2-or-later",
+      "archive_url": "https://archive.org/download/wiki-editthisinfo_supernatural/editthisinfo_supernatural-20140117-history.xml.7z",
+      "download_bytes": 141484,
+      "download_s": 0.0,
+      "extract_s": 0.019,
+      "convert_s": 0.13,
+      "stats": {
+        "total_xml_pages": 73,
+        "duplicate_page_blocks_deduped": 1,
+        "mainspace_written": 72,
+        "redirects_written": 0,
+        "categories_written": 0,
+        "templates_seen": 0,
+        "files_seen": 0,
+        "other_ns_skipped": 0,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 2,
+        "templates_harmonized": 0,
+        "templates_unmapped": 0,
+        "media_embeds": 60,
+        "max_page_bytes": 29444,
+        "top_unmapped_templates": []
+      },
+      "naiad_import_s": 0.237,
+      "total_s": 0.386,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "72 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "omib-tp",
+      "name": "Only Murders in the Building Wiki (Telepedia)",
+      "archetype": "telepedia_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-onlymurdersinthebuilding.telepedia.net-20230911/onlymurdersinthebuilding.telepedia.net-20230911-history.xml.zst",
+      "download_bytes": 100038,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 0.469,
+      "stats": {
+        "total_xml_pages": 166,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 51,
+        "redirects_written": 5,
+        "categories_written": 13,
+        "templates_seen": 19,
+        "files_seen": 61,
+        "other_ns_skipped": 17,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 1,
+        "templates_harmonized": 41,
+        "templates_unmapped": 50,
+        "media_embeds": 10,
+        "max_page_bytes": 17265,
+        "top_unmapped_templates": [
+          [
+            "episode",
+            21
+          ],
+          [
+            "episodes",
+            21
+          ],
+          [
+            "character",
+            19
+          ],
+          [
+            "col-2",
+            12
+          ],
+          [
+            "col-begin",
+            6
+          ],
+          [
+            "col-end",
+            6
+          ],
+          [
+            "season",
+            2
+          ],
+          [
+            "character/draft",
+            1
+          ]
+        ]
+      },
+      "naiad_import_s": 0.235,
+      "total_s": 0.704,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "69 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "chaosjetzt",
+      "name": "chaos.jetzt (DokuWiki, German)",
+      "archetype": "dokuwiki_ia_7z",
+      "format": "dokuwiki_ia",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-wiki.chaos.jetzt-20261219/wiki.chaos.jetzt-20261219-pages.7z",
+      "download_bytes": 278679,
+      "download_s": 0.0,
+      "extract_s": 0.06,
+      "convert_s": 0.163,
+      "stats": {
+        "total_txt_files": 192,
+        "mainspace_written": 192,
+        "empty_or_invalid_title": 0,
+        "max_page_bytes": 69309
+      },
+      "naiad_import_s": 0.351,
+      "total_s": 0.574,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "192 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "srnwiki-zim",
+      "name": "Sranan Tongo Wikipedia (Kiwix ZIM HTML)",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_srn_all_nopic_2026-10.zim",
+      "download_bytes": 1323149,
+      "download_s": 0.0,
+      "extract_s": 0.004,
+      "convert_s": 10.82,
+      "stats": {
+        "total_zim_entries": 1526,
+        "mainspace_written": 1232,
+        "redirects_written": 123,
+        "non_html_skipped": 171,
+        "max_page_bytes": 13955
+      },
+      "naiad_import_s": 0.679,
+      "total_s": 11.503,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1355 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    },
+    {
+      "slug": "scp",
+      "name": "SCP Foundation (Wikidot via HF Parquet)",
+      "archetype": "wikidot_hf_parquet",
+      "format": "hf_parquet",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://huggingface.co/datasets/PhilSad/SCP-Wiki-Dataset/resolve/main/data/train-00000-of-00001.parquet",
+      "download_bytes": 10250902,
+      "download_s": 0.0,
+      "extract_s": 0.358,
+      "convert_s": 0.609,
+      "stats": {
+        "total_rows": 2311,
+        "mainspace_written": 1000,
+        "max_page_bytes": 20798
+      },
+      "naiad_import_s": 1.536,
+      "total_s": 2.503,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1000 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": []
+    }
+  ],
+  "naiad_benchmark": {
+    "db_bytes": 18821120,
+    "pages": 6259,
+    "names": 25279,
+    "links": 32592,
+    "tags": 6041,
+    "redlink_names": 19050,
+    "bytes_per_page": 3007.0,
+    "dbstat_bytes": {
+      "revisions": 7680000,
+      "search_data": 7155712,
+      "sqlite_autoindex_names_1": 851968,
+      "names": 765952,
+      "links_page": 364544,
+      "links": 348160,
+      "pages": 233472,
+      "sqlite_autoindex_pages_1": 208896,
+      "tags_page": 196608,
+      "tags": 192512,
+      "revisions_page": 98304,
+      "search_docsize": 81920,
+      "pages_name": 73728,
+      "search_idx": 36864,
+      "users": 4096,
+      "sqlite_schema": 4096,
+      "sqlite_autoindex_users_1": 4096,
+      "sqlite_autoindex_sessions_1": 4096,
+      "sessions": 4096,
+      "search_config": 4096,
+      "revisions_own": 4096
+    },
+    "http_404_count": 2,
+    "http_errors": 0,
+    "http_error_samples": [
+      "404 /w/spacemally/Main%20Page",
+      "404 /w/spacemally/Main%20Page?brief"
+    ],
+    "http_latency_ms": {
+      "page_html_p50": 1.37,
+      "page_html_p95": 7.47,
+      "page_raw_p50": 0.84,
+      "page_raw_p95": 1.3,
+      "page_brief_p50": 0.94,
+      "page_brief_p95": 1.79,
+      "search_p50": 13.41,
+      "search_p95": 20.46
+    }
+  }
+}

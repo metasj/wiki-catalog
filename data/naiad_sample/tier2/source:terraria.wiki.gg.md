@@ -1,6 +1,6 @@
 ---
 source: https://terraria.wiki.gg
-license: CC-BY-NC-SA-3.0
+license: CC-BY-NC-SA-4.0
 tags: [tier:2, farm:wikigg, engine:mediawiki, endangered:elevated]
 ---
 # terraria
@@ -11,7 +11,7 @@ tier: 2
 kind: wiki
 engine: MediaWiki 1.43.6
 farm: wikigg
-license: CC-BY-NC-SA-3.0 (curated_list)
+license: CC-BY-NC-SA-4.0 (verified_api)
 good_pages: 6,700
 total_pages: 66,687
 files: 32,155

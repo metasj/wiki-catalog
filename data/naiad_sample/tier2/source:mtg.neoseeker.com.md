@@ -1,7 +1,7 @@
 ---
 source: https://mtg.neoseeker.com
 license: CC-BY-NC-SA-3.0
-tags: [tier:2, farm:neoseeker, engine:mediawiki, endangered:high]
+tags: [tier:2, farm:neoseeker, engine:mediawiki, endangered:elevated]
 ---
 # mtg
 
@@ -15,23 +15,25 @@ license: CC-BY-NC-SA-3.0 (farm_default)
 good_pages: 10,747
 total_pages: 22,150
 files: 10,225
-endangered: high (57/100, rescue_priority=229.79)
-engagement_mode: mediawiki_api_polite
+endangered: elevated (35/100, rescue_priority=141.1)
+engagement_mode: ia_wikiteam
 superseded_by: [[source:mtg.wiki]]
 :::
 
 ## Known Sources & Mirrors
 - **api_mediawiki**: [MediaWiki Action API](https://mtg.neoseeker.com/w/api.php) (`api_json`)
 - **fork_destination**: [Active independent successor: MTG Wiki](https://mtg.wiki/page/Main_Page) (`html`)
+- **ia_wikiteam**: [IA WikiTeam (neoseeker)](https://archive.org/search?query=collection%3Awikiteam+AND+originalurl%3A*mtg.neoseeker.com*) (`mediawiki_xml_zst`)
 - **live_web**: [Live website](https://mtg.neoseeker.com) (`html`)
+- **registry_ref**: [WikiTeam list: neoseeker](https://github.com/WikiTeam/wikiteam/blob/master/listsofwikis/mediawiki/neoseeker.com) (`txt`)
 - **registry_ref**: [WikiStats table: neoseeker](https://wikistats.wmcloud.org/display.php?t=neoseeker) (`csv`)
 
 ## Endangered Status & Archival Priority
-- Score: **57/100** (`high`), Rescue priority: **229.79**
-- Risk factors: `http_892_unstable_or_blocked`, `zero_active_users_high_content`, `no_known_public_dump_linked`
+- Score: **35/100** (`elevated`), Rescue priority: **141.1**
+- Risk factors: `http_892_unstable_or_blocked`, `zero_active_users_high_content`
 
 ## Healthiest Engagement Policy
-- Preferred channel: `mediawiki_api_polite`
+- Preferred channel: `ia_wikiteam`
 - Recommended rate limit: `1.0 req/s` with `maxlag=5`
 
 ## Future Public Domain / Cultural Snapshot Readiness
