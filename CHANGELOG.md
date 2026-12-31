@@ -4,6 +4,24 @@ All notable dataset builds, evaluator versions, schema changes, and importer upg
 
 ---
 
+## `2026-12-31` — Pipeline `v0.4.0` (Step A: 30 Wikis / 209k Pages, Multiprocessing, Per-Wiki Parquet & Hugging Face Hub)
+
+### Step A Benchmark & Hugging Face Publication (`metasj/living-wiki-library`)
+- Scaled archive-first ingestion to **30 diverse Tier 1 wikis** (`data/step_a_manifest.json`, `data/step_a_benchmark.json`) across **all 5 archive formats** (`mediawiki_xml`, `dokuwiki_ia`, `kiwix_zim`, `hf_parquet`, `git_markdown`) and **15+ languages/scripts**.
+- **Totals (`naiad` `Light 0.1` `ccad675`):** **`208,930` live pages** (`6.18×` Pilot 2, `33.7×` Pilot 1), **`2,310,735` internal wikilinks**, **`330,543` global tag assignments**, **`0` `left_out`**, **`0` HTTP 404s**, **`0` HTTP errors**.
+- **Storage efficiency:**
+  - **Canonical per-wiki Parquet (`zstd-6`, 30 files):** **`178.32 MB`** (`852 B/page`, `209,405` rows) — **`4.5×` smaller** than SQLite.
+  - **Ready-to-serve Naiad SQLite `.db`:** **`801.49 MB`** (`3,836 B/page`; compressed `.db.zst` incl. 61 navigation pages: **`558.17 MB`**).
+- **Live `naiad serve` latencies at 209k pages:** HTML p50 **`2.23 ms`**, `?raw` p50 **`0.98 ms`**, `?brief` p50 **`1.72 ms`** (verified skipping `> [!infobox]` callouts), `/s/search` FTS5 p50 **`16.86 ms`** (p95 `24.25 ms`).
+- Staged dual artifacts (`178.32 MB` Parquet + `558.17 MB` `.db.zst` + catalog metadata) ready for `scripts/publish_hf.py` upload to `metasj/living-wiki-library` once a `repo.write` HF token is active.
+
+### Pipeline Upgrades
+- **Multiprocessing & resumable waves (`scripts/import_to_naiad.py`):** Added 4-core `ProcessPoolExecutor` conversion for both MediaWiki XML (`~3.5×` speedup on `frwikivoyage`) and Kiwix ZIM HTML, atomic per-wiki `<slug>.parquet` output, `--resume`, `--slice`, `--cleanup-staging`, and `--zst-db-out`.
+- **Naiad `Light 0.1` (`ccad675`) compatibility:** Switched tag and source staging to exported folder paths (`t/<Name>.md`, `d/source/<slug>.md`), updated live benchmark endpoint to `/s/search`, and expanded localized `Category:`/`File:`/`#REDIRECT` prefixes for Icelandic, Swahili, Scottish Gaelic, Faroese, Maltese, Italian, and Polish.
+- **New utilities:** Added [`scripts/parquet_to_naiad.py`](scripts/parquet_to_naiad.py) (materialize a Naiad SQLite `.db` directly from HF Parquet shards with optional `--subwikis` filter) and [`scripts/publish_hf.py`](scripts/publish_hf.py) (Hugging Face Hub publisher + Dataset Card generator).
+
+---
+
 ## `2026-12-29` — Pipeline `v0.3.0` (5×-Scale 10-Wiki Pilot, 30-Page Browser & Stress-Test Fixes)
 
 ### 5×-Scale Pilot Benchmark (`data/pilot_10_5x_manifest.json` & `data/pilot_10_5x_benchmark.json`)

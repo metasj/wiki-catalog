@@ -15,6 +15,7 @@ page, and renders a standalone HTML file with:
 """
 
 import argparse
+import io
 import json
 import re
 import sqlite3
@@ -33,7 +34,8 @@ def _decode_rev_text(val) -> str:
     if isinstance(val, (bytes, bytearray)):
         if val[:4] == b"\x28\xb5\x2f\xfd":
             try:
-                return _ZSTD_DCTX.decompress(val).decode("utf-8", "replace")
+                with _ZSTD_DCTX.stream_reader(io.BytesIO(val)) as r:
+                    return r.read().decode("utf-8", "replace")
             except Exception:
                 return ""
         return val.decode("utf-8", "replace")
@@ -887,6 +889,7 @@ def main():
     ap.add_argument("--title", default="Living Wiki Library — 10-Wiki 5× Pilot Browser")
     ap.add_argument("--storage-key", default="naiad_pilot_review_v3_5x")
     ap.add_argument("--picks-json", default="", help="Optional JSON mapping slug -> [[title, note], ...]")
+    ap.add_argument("--pages-per-wiki", type=int, default=3, help="Number of spotlight pages to pick per subwiki")
     ap.add_argument("--char-limit", type=int, default=2600, help="Max preview chars per embedded page")
     args = ap.parse_args()
 
@@ -925,7 +928,7 @@ def main():
             "notes": summarize_wiki_notes(w),
         })
 
-        picks = custom_picks.get(slug) or pick_three_pages(con, slug)
+        picks = (custom_picks.get(slug) or pick_three_pages(con, slug))[: args.pages_per_wiki]
         for slot_idx, (title, note) in enumerate(picks, 1):
             chosen_pages.append((slug, slot_idx, title, note))
 

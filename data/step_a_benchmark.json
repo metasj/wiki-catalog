@@ -1,0 +1,2180 @@
+{
+  "generated_at": "2026-12-31T22:51:51Z",
+  "workers": 4,
+  "pilot_wikis": [
+    {
+      "slug": "iswiki",
+      "name": "Icelandic Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/iswiki/latest/iswiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 65811154,
+      "download_s": 12.769,
+      "extract_s": 0.0,
+      "convert_s": 164.999,
+      "stats": {
+        "total_xml_pages": 128926,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 14626,
+        "redirects_written": 5374,
+        "categories_written": 500,
+        "templates_seen": 5129,
+        "files_seen": 3350,
+        "other_ns_skipped": 2177,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 481,
+        "templates_harmonized": 3492,
+        "templates_unmapped": 41835,
+        "media_embeds": 10568,
+        "max_page_bytes": 160728,
+        "dangling_redirects_flagged": 520,
+        "top_unmapped_templates": [
+          [
+            "stubbur",
+            4472
+          ],
+          [
+            "vefheimild",
+            4178
+          ],
+          [
+            "\u00edslenskt mannanafn",
+            3428
+          ],
+          [
+            "\u00fej\u00f3\u00f0skr\u00e1rheimild",
+            3392
+          ],
+          [
+            "\u00fej\u00f3\u00f0skr\u00e1rt\u00f6lfr\u00e6\u00f0i",
+            2485
+          ],
+          [
+            "webarchive",
+            2203
+          ],
+          [
+            "reflist",
+            1434
+          ],
+          [
+            "v\u00edsindavefurinn",
+            929
+          ]
+        ]
+      },
+      "language": "is",
+      "naiad_import_s": 20.671,
+      "total_s": 198.439,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "20500 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "iswiki.parquet",
+      "parquet_rows": 20500,
+      "parquet_bytes": 15064886
+    },
+    {
+      "slug": "swwiki",
+      "name": "Swahili Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/swwiki/latest/swwiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 77758053,
+      "download_s": 15.363,
+      "extract_s": 0.0,
+      "convert_s": 103.39,
+      "stats": {
+        "total_xml_pages": 199073,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 15337,
+        "redirects_written": 4663,
+        "categories_written": 500,
+        "templates_seen": 7434,
+        "files_seen": 1239,
+        "other_ns_skipped": 1463,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 269,
+        "templates_harmonized": 9741,
+        "templates_unmapped": 46228,
+        "media_embeds": 17042,
+        "max_page_bytes": 492363,
+        "dangling_redirects_flagged": 223,
+        "large_pages_fast_path": 1,
+        "top_unmapped_templates": [
+          [
+            "wayback",
+            6482
+          ],
+          [
+            "marejeo",
+            3847
+          ],
+          [
+            "infobox settlement",
+            2376
+          ],
+          [
+            "commonscat",
+            2372
+          ],
+          [
+            "mwaka",
+            2010
+          ],
+          [
+            "kalenda za dunia",
+            2010
+          ],
+          [
+            "commons",
+            1543
+          ],
+          [
+            "cite book",
+            1360
+          ]
+        ]
+      },
+      "language": "sw",
+      "naiad_import_s": 16.393,
+      "total_s": 135.146,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "20500 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "swwiki.parquet",
+      "parquet_rows": 20500,
+      "parquet_bytes": 10591152
+    },
+    {
+      "slug": "scowiki",
+      "name": "Scots Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/scowiki/latest/scowiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 52305458,
+      "download_s": 10.54,
+      "extract_s": 0.0,
+      "convert_s": 79.092,
+      "stats": {
+        "total_xml_pages": 116811,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 14190,
+        "redirects_written": 3791,
+        "categories_written": 500,
+        "templates_seen": 22073,
+        "files_seen": 415,
+        "other_ns_skipped": 3446,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 697,
+        "templates_harmonized": 21946,
+        "templates_unmapped": 59384,
+        "media_embeds": 11336,
+        "max_page_bytes": 144823,
+        "spam_pages_skipped": 19,
+        "dangling_redirects_flagged": 44,
+        "top_unmapped_templates": [
+          [
+            "reflist",
+            7814
+          ],
+          [
+            "webarchive",
+            5965
+          ],
+          [
+            "flagicon",
+            4878
+          ],
+          [
+            "commonscat",
+            4378
+          ],
+          [
+            "infobox settlement",
+            2481
+          ],
+          [
+            "convert",
+            1987
+          ],
+          [
+            "coord",
+            1267
+          ],
+          [
+            "infobox settlement\n<!--see the table at infobox settlement for all fields and descriptions of usage-->\n<!-- basic info  ---------------->",
+            1026
+          ]
+        ]
+      },
+      "language": "sco",
+      "naiad_import_s": 19.085,
+      "total_s": 108.717,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "18481 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "scowiki.parquet",
+      "parquet_rows": 18481,
+      "parquet_bytes": 14203861
+    },
+    {
+      "slug": "gdwiki",
+      "name": "Scottish Gaelic Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/gdwiki/latest/gdwiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 9966908,
+      "download_s": 2.348,
+      "extract_s": 0.0,
+      "convert_s": 21.44,
+      "stats": {
+        "total_xml_pages": 29667,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 10575,
+        "redirects_written": 5424,
+        "categories_written": 500,
+        "templates_seen": 1317,
+        "files_seen": 295,
+        "other_ns_skipped": 720,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 90,
+        "templates_harmonized": 1423,
+        "templates_unmapped": 15408,
+        "media_embeds": 10748,
+        "max_page_bytes": 107055,
+        "dangling_redirects_flagged": 47,
+        "spam_pages_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "smachd \u00f9ghdarrais",
+            2187
+          ],
+          [
+            "bliadhna-se\u00f2l",
+            1920
+          ],
+          [
+            "baile",
+            1606
+          ],
+          [
+            "bogsa eachdraidh-bheatha",
+            1473
+          ],
+          [
+            "commons",
+            1204
+          ],
+          [
+            "coord",
+            701
+          ],
+          [
+            "location map",
+            691
+          ],
+          [
+            "commonscat",
+            478
+          ]
+        ]
+      },
+      "language": "gd",
+      "naiad_import_s": 9.374,
+      "total_s": 33.162,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "16499 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "gdwiki.parquet",
+      "parquet_rows": 16499,
+      "parquet_bytes": 4722752
+    },
+    {
+      "slug": "fowiki",
+      "name": "Faroese Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/fowiki/latest/fowiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 15705727,
+      "download_s": 3.117,
+      "extract_s": 0.0,
+      "convert_s": 32.793,
+      "stats": {
+        "total_xml_pages": 34692,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 10690,
+        "redirects_written": 4308,
+        "categories_written": 500,
+        "templates_seen": 8588,
+        "files_seen": 1,
+        "other_ns_skipped": 1788,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 107,
+        "templates_harmonized": 2432,
+        "templates_unmapped": 19734,
+        "media_embeds": 10193,
+        "max_page_bytes": 113724,
+        "dangling_redirects_flagged": 26,
+        "spam_pages_skipped": 2,
+        "top_unmapped_templates": [
+          [
+            "commonscat",
+            7172
+          ],
+          [
+            "stubbi",
+            2446
+          ],
+          [
+            "\u00e1rstal",
+            1978
+          ],
+          [
+            "webarchive",
+            1191
+          ],
+          [
+            "flokkingarboks",
+            457
+          ],
+          [
+            "sv\u00f8r\u00edkistubbi",
+            419
+          ],
+          [
+            "flagicon",
+            408
+          ],
+          [
+            "fs player",
+            382
+          ]
+        ]
+      },
+      "language": "fo",
+      "naiad_import_s": 10.441,
+      "total_s": 46.351,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "15498 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "fowiki.parquet",
+      "parquet_rows": 15498,
+      "parquet_bytes": 6761811
+    },
+    {
+      "slug": "mtwiki",
+      "name": "Maltese Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/mtwiki/latest/mtwiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 27059657,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 66.964,
+      "stats": {
+        "total_xml_pages": 20929,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 9328,
+        "redirects_written": 671,
+        "categories_written": 500,
+        "templates_seen": 2861,
+        "files_seen": 698,
+        "other_ns_skipped": 1416,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 442,
+        "templates_harmonized": 7288,
+        "templates_unmapped": 30141,
+        "media_embeds": 34804,
+        "max_page_bytes": 235769,
+        "dangling_redirects_flagged": 7,
+        "spam_pages_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "flagicon",
+            6371
+          ],
+          [
+            "fb r",
+            2222
+          ],
+          [
+            "referenzi",
+            1853
+          ],
+          [
+            "infobox bijografija",
+            1500
+          ],
+          [
+            "log\u0127ba futbol",
+            1052
+          ],
+          [
+            "template:table1a",
+            922
+          ],
+          [
+            "twolegresult",
+            894
+          ],
+          [
+            "stub",
+            792
+          ]
+        ]
+      },
+      "language": "mt",
+      "naiad_import_s": 25.518,
+      "total_s": 92.482,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "10499 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "mtwiki.parquet",
+      "parquet_rows": 10499,
+      "parquet_bytes": 21793833
+    },
+    {
+      "slug": "kwwiki",
+      "name": "Cornish Wikipedia (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikipedia_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/kwwiki/latest/kwwiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 4506503,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 10.557,
+      "stats": {
+        "total_xml_pages": 13395,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 7102,
+        "redirects_written": 897,
+        "categories_written": 500,
+        "templates_seen": 1163,
+        "files_seen": 7,
+        "other_ns_skipped": 278,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 389,
+        "templates_harmonized": 2036,
+        "templates_unmapped": 10994,
+        "media_embeds": 7786,
+        "max_page_bytes": 254204,
+        "dangling_redirects_flagged": 5,
+        "large_pages_fast_path": 1,
+        "vandalism_bombs_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "reflist",
+            962
+          ],
+          [
+            "den",
+            610
+          ],
+          [
+            "taklow",
+            544
+          ],
+          [
+            "tyller",
+            517
+          ],
+          [
+            "lang-en",
+            504
+          ],
+          [
+            "udn k",
+            472
+          ],
+          [
+            "ill",
+            401
+          ],
+          [
+            "stokk-su",
+            380
+          ]
+        ]
+      },
+      "language": "kw",
+      "naiad_import_s": 4.828,
+      "total_s": 15.385,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "8499 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "kwwiki.parquet",
+      "parquet_rows": 8499,
+      "parquet_bytes": 3018302
+    },
+    {
+      "slug": "plwikibooks",
+      "name": "Polish Wikibooks (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikibooks_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/plwikibooks/latest/plwikibooks-latest-pages-articles.xml.bz2",
+      "download_bytes": 20678734,
+      "download_s": 4.188,
+      "extract_s": 0.0,
+      "convert_s": 74.257,
+      "stats": {
+        "total_xml_pages": 35856,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 8199,
+        "redirects_written": 1776,
+        "categories_written": 500,
+        "templates_seen": 6164,
+        "files_seen": 932,
+        "other_ns_skipped": 8253,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 1137,
+        "templates_harmonized": 433,
+        "templates_unmapped": 56376,
+        "media_embeds": 17656,
+        "max_page_bytes": 706595,
+        "dangling_redirects_flagged": 11,
+        "spam_pages_skipped": 25,
+        "large_pages_fast_path": 2,
+        "top_unmapped_templates": [
+          [
+            "linkwz\u00f3r",
+            13280
+          ],
+          [
+            "centrujwz\u00f3r",
+            8580
+          ],
+          [
+            "formu\u0142a",
+            6094
+          ],
+          [
+            "brclear",
+            4034
+          ],
+          [
+            "commons ilustr kat",
+            3806
+          ],
+          [
+            "sub",
+            3728
+          ],
+          [
+            "sup",
+            1329
+          ],
+          [
+            "kompletno\u015b\u0107 kr\u00f3tka",
+            1188
+          ]
+        ]
+      },
+      "language": "pl",
+      "naiad_import_s": 12.6,
+      "total_s": 91.045,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "10475 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "plwikibooks.parquet",
+      "parquet_rows": 10475,
+      "parquet_bytes": 10856357
+    },
+    {
+      "slug": "yuewiktionary",
+      "name": "Cantonese Wiktionary (Wikimedia Official XML)",
+      "archetype": "wikimedia_wiktionary_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/yuewiktionary/latest/yuewiktionary-latest-pages-articles.xml.bz2",
+      "download_bytes": 3509212,
+      "download_s": 0.77,
+      "extract_s": 0.0,
+      "convert_s": 5.787,
+      "stats": {
+        "total_xml_pages": 11401,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 7888,
+        "redirects_written": 111,
+        "categories_written": 500,
+        "templates_seen": 291,
+        "files_seen": 0,
+        "other_ns_skipped": 502,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 2006,
+        "templates_harmonized": 10,
+        "templates_unmapped": 13754,
+        "media_embeds": 443,
+        "max_page_bytes": 7067,
+        "spam_pages_skipped": 1,
+        "dangling_redirects_flagged": 1,
+        "top_unmapped_templates": [
+          [
+            "big",
+            2287
+          ],
+          [
+            "yue-rom",
+            1438
+          ],
+          [
+            "pos",
+            1297
+          ],
+          [
+            "zh-pron",
+            853
+          ],
+          [
+            "\u7cb5\u62fc",
+            784
+          ],
+          [
+            "ipa",
+            744
+          ],
+          [
+            "small",
+            725
+          ],
+          [
+            "lang-yue",
+            709
+          ]
+        ]
+      },
+      "language": "yue",
+      "naiad_import_s": 2.161,
+      "total_s": 8.718,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "8499 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "yuewiktionary.parquet",
+      "parquet_rows": 8499,
+      "parquet_bytes": 930721
+    },
+    {
+      "slug": "zhwikiversity",
+      "name": "Chinese Wikiversity (Wikimedia Official XML)",
+      "archetype": "wikimedia_wikiversity_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/zhwikiversity/latest/zhwikiversity-latest-pages-articles.xml.bz2",
+      "download_bytes": 19276922,
+      "download_s": 4.483,
+      "extract_s": 0.0,
+      "convert_s": 75.176,
+      "stats": {
+        "total_xml_pages": 14896,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 3720,
+        "redirects_written": 561,
+        "categories_written": 500,
+        "templates_seen": 4083,
+        "files_seen": 0,
+        "other_ns_skipped": 5549,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 1165,
+        "templates_harmonized": 4345,
+        "templates_unmapped": 27673,
+        "media_embeds": 5840,
+        "max_page_bytes": 1522816,
+        "dangling_redirects_flagged": 91,
+        "vandalism_bombs_skipped": 1,
+        "large_pages_fast_path": 7,
+        "top_unmapped_templates": [
+          [
+            "green",
+            7458
+          ],
+          [
+            "rint",
+            3747
+          ],
+          [
+            "red",
+            2513
+          ],
+          [
+            "hidef",
+            1844
+          ],
+          [
+            "hideh",
+            1825
+          ],
+          [
+            "infobox bus route",
+            1314
+          ],
+          [
+            "reflist",
+            1304
+          ],
+          [
+            "facebook",
+            905
+          ]
+        ]
+      },
+      "language": "zh",
+      "naiad_import_s": 8.582,
+      "total_s": 88.241,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "4781 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "zhwikiversity.parquet",
+      "parquet_rows": 4781,
+      "parquet_bytes": 10526911
+    },
+    {
+      "slug": "itwikivoyage",
+      "name": "Italian Wikivoyage (Wikimedia Travel Guide XML)",
+      "archetype": "wikimedia_wikivoyage_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/itwikivoyage/latest/itwikivoyage-latest-pages-articles.xml.bz2",
+      "download_bytes": 52113695,
+      "download_s": 10.489,
+      "extract_s": 0.0,
+      "convert_s": 70.956,
+      "stats": {
+        "total_xml_pages": 27869,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 4940,
+        "redirects_written": 1060,
+        "categories_written": 500,
+        "templates_seen": 1495,
+        "files_seen": 1,
+        "other_ns_skipped": 1695,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 24,
+        "templates_harmonized": 51827,
+        "templates_unmapped": 76125,
+        "media_embeds": 19002,
+        "max_page_bytes": 394094,
+        "large_pages_fast_path": 5,
+        "dangling_redirects_flagged": 63,
+        "top_unmapped_templates": [
+          [
+            "-",
+            41994
+          ],
+          [
+            "see",
+            17724
+          ],
+          [
+            "listing",
+            10885
+          ],
+          [
+            "sleep",
+            8305
+          ],
+          [
+            "eat",
+            6167
+          ],
+          [
+            "quickfooter",
+            3882
+          ],
+          [
+            "drink",
+            3562
+          ],
+          [
+            "marker",
+            3215
+          ]
+        ]
+      },
+      "language": "it",
+      "naiad_import_s": 12.968,
+      "total_s": 94.413,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "6500 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "itwikivoyage.parquet",
+      "parquet_rows": 6500,
+      "parquet_bytes": 11007711
+    },
+    {
+      "slug": "frwikivoyage",
+      "name": "French Wikivoyage (Wikimedia Travel Guide XML)",
+      "archetype": "wikimedia_wikivoyage_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/frwikivoyage/latest/frwikivoyage-latest-pages-articles.xml.bz2",
+      "download_bytes": 27221586,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 53.112,
+      "stats": {
+        "total_xml_pages": 18356,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 4013,
+        "redirects_written": 987,
+        "categories_written": 500,
+        "templates_seen": 1750,
+        "files_seen": 90,
+        "other_ns_skipped": 1491,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 127,
+        "templates_harmonized": 36578,
+        "templates_unmapped": 74563,
+        "media_embeds": 5010,
+        "max_page_bytes": 327069,
+        "large_pages_fast_path": 2,
+        "dangling_redirects_flagged": 14,
+        "top_unmapped_templates": [
+          [
+            "voir",
+            11708
+          ],
+          [
+            "ville",
+            8462
+          ],
+          [
+            "se loger",
+            8245
+          ],
+          [
+            "traduction",
+            7609
+          ],
+          [
+            "unit\u00e9",
+            6755
+          ],
+          [
+            "destination",
+            6583
+          ],
+          [
+            "manger",
+            5731
+          ],
+          [
+            "heure",
+            5429
+          ]
+        ]
+      },
+      "language": "fr",
+      "naiad_import_s": 8.814,
+      "total_s": 61.926,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "5500 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "frwikivoyage.parquet",
+      "parquet_rows": 5500,
+      "parquet_bytes": 10869305
+    },
+    {
+      "slug": "esolangs",
+      "name": "Esolang Wiki (Independent MediaWiki, CC0)",
+      "archetype": "independent_mediawiki_cc0_zst",
+      "format": "mediawiki_xml",
+      "license": "CC0-1.0",
+      "archive_url": "https://archive.org/download/wiki-esolangs.org_w-20250225/esolangs.org_w-20250225-current.xml.zst",
+      "download_bytes": 10286946,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 47.405,
+      "stats": {
+        "total_xml_pages": 14708,
+        "duplicate_page_blocks_deduped": 7,
+        "mainspace_written": 7448,
+        "redirects_written": 967,
+        "categories_written": 151,
+        "templates_seen": 142,
+        "files_seen": 1117,
+        "other_ns_skipped": 4870,
+        "empty_or_invalid_title": 2,
+        "parse_errors": 0,
+        "pages_with_raw_html": 243,
+        "templates_harmonized": 1591,
+        "templates_unmapped": 2491,
+        "media_embeds": 791,
+        "max_page_bytes": 189877,
+        "dangling_redirects_flagged": 34,
+        "spam_pages_skipped": 2,
+        "vandalism_bombs_skipped": 2,
+        "large_pages_fast_path": 1,
+        "top_unmapped_templates": [
+          [
+            "stub",
+            839
+          ],
+          [
+            "infobox proglang",
+            691
+          ],
+          [
+            "lowercase",
+            417
+          ],
+          [
+            "cd",
+            358
+          ],
+          [
+            "wayback",
+            261
+          ],
+          [
+            "wip",
+            231
+          ],
+          [
+            "distinguish/confusion",
+            219
+          ],
+          [
+            "deadlink",
+            203
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 7.16,
+      "total_s": 54.565,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "8565 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "esolangs.parquet",
+      "parquet_rows": 8566,
+      "parquet_bytes": 8678782
+    },
+    {
+      "slug": "postmarketos",
+      "name": "postmarketOS Wiki (Independent Linux MediaWiki)",
+      "archetype": "independent_foss_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-wiki.postmarketos.org-20250225/wiki.postmarketos.org-20250225-current.xml.zst",
+      "download_bytes": 2566310,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 4.46,
+      "stats": {
+        "total_xml_pages": 8369,
+        "duplicate_page_blocks_deduped": 2,
+        "mainspace_written": 1887,
+        "redirects_written": 1149,
+        "categories_written": 416,
+        "templates_seen": 124,
+        "files_seen": 1847,
+        "other_ns_skipped": 2944,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 103,
+        "templates_harmonized": 2824,
+        "templates_unmapped": 4482,
+        "media_embeds": 558,
+        "max_page_bytes": 442624,
+        "dangling_redirects_flagged": 103,
+        "large_pages_fast_path": 1,
+        "top_unmapped_templates": [
+          [
+            "button",
+            1531
+          ],
+          [
+            "infobox device",
+            1238
+          ],
+          [
+            "device owners",
+            1051
+          ],
+          [
+            "note",
+            666
+          ],
+          [
+            "mr",
+            666
+          ],
+          [
+            "issue",
+            287
+          ],
+          [
+            "device package",
+            276
+          ],
+          [
+            "kernel package",
+            230
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 2.147,
+      "total_s": 6.607,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "3452 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "postmarketos.parquet",
+      "parquet_rows": 3452,
+      "parquet_bytes": 2038061
+    },
+    {
+      "slug": "osdev",
+      "name": "OSDev Wiki (Independent Systems MediaWiki, CC0)",
+      "archetype": "independent_mediawiki_cc0_zst",
+      "format": "mediawiki_xml",
+      "license": "CC0-1.0",
+      "archive_url": "https://archive.org/download/wiki-osdev.wiki_w-20240616/osdev.wiki_w-20240616-history.xml.zst",
+      "download_bytes": 5560595,
+      "download_s": 2.563,
+      "extract_s": 0.0,
+      "convert_s": 7.733,
+      "stats": {
+        "total_xml_pages": 14149,
+        "duplicate_page_blocks_deduped": 8592,
+        "mainspace_written": 773,
+        "redirects_written": 335,
+        "categories_written": 196,
+        "templates_seen": 476,
+        "files_seen": 688,
+        "other_ns_skipped": 3089,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 17,
+        "templates_harmonized": 290,
+        "templates_unmapped": 796,
+        "media_embeds": 100,
+        "max_page_bytes": 115653,
+        "dangling_redirects_flagged": 25,
+        "top_unmapped_templates": [
+          [
+            "osproject",
+            264
+          ],
+          [
+            "main",
+            139
+          ],
+          [
+            "stub",
+            136
+          ],
+          [
+            "rating",
+            71
+          ],
+          [
+            "in progress",
+            65
+          ],
+          [
+            "rating icon",
+            65
+          ],
+          [
+            "book",
+            46
+          ],
+          [
+            "anchor",
+            42
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 1.676,
+      "total_s": 11.972,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1304 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "osdev.parquet",
+      "parquet_rows": 1304,
+      "parquet_bytes": 1799760
+    },
+    {
+      "slug": "alpinelinux",
+      "name": "Alpine Linux Wiki (Independent Linux MediaWiki)",
+      "archetype": "independent_foss_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-wiki.alpinelinux.org_w-20261024/wiki.alpinelinux.org_w-20261024-history.xml.zst",
+      "download_bytes": 4063935,
+      "download_s": 15.807,
+      "extract_s": 0.0,
+      "convert_s": 7.526,
+      "stats": {
+        "total_xml_pages": 11725,
+        "duplicate_page_blocks_deduped": 8086,
+        "mainspace_written": 798,
+        "redirects_written": 259,
+        "categories_written": 80,
+        "templates_seen": 378,
+        "files_seen": 211,
+        "other_ns_skipped": 1913,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 32,
+        "templates_harmonized": 67,
+        "templates_unmapped": 8720,
+        "media_embeds": 59,
+        "max_page_bytes": 82286,
+        "dangling_redirects_flagged": 22,
+        "top_unmapped_templates": [
+          [
+            "cmd",
+            3539
+          ],
+          [
+            "path",
+            1287
+          ],
+          [
+            "pkg",
+            1079
+          ],
+          [
+            "ic",
+            807
+          ],
+          [
+            "cat",
+            540
+          ],
+          [
+            "note",
+            368
+          ],
+          [
+            "tip",
+            182
+          ],
+          [
+            "warning",
+            101
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 1.161,
+      "total_s": 24.494,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1137 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "alpinelinux.parquet",
+      "parquet_rows": 1137,
+      "parquet_bytes": 1075123
+    },
+    {
+      "slug": "nixos",
+      "name": "NixOS Wiki (Independent Linux MediaWiki)",
+      "archetype": "independent_foss_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-wiki.nixos.org_w-20250711/wiki.nixos.org_w-20250711-history.xml.zst",
+      "download_bytes": 3116483,
+      "download_s": 12.15,
+      "extract_s": 0.0,
+      "convert_s": 5.074,
+      "stats": {
+        "total_xml_pages": 13613,
+        "duplicate_page_blocks_deduped": 7626,
+        "mainspace_written": 950,
+        "redirects_written": 179,
+        "categories_written": 87,
+        "templates_seen": 432,
+        "files_seen": 255,
+        "other_ns_skipped": 4083,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 147,
+        "templates_harmonized": 83,
+        "templates_unmapped": 1667,
+        "media_embeds": 53,
+        "max_page_bytes": 36285,
+        "dangling_redirects_flagged": 9,
+        "spam_pages_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "file",
+            545
+          ],
+          [
+            "ic",
+            223
+          ],
+          [
+            "note",
+            170
+          ],
+          [
+            "nixos:option",
+            115
+          ],
+          [
+            "warning",
+            83
+          ],
+          [
+            "expansion",
+            69
+          ],
+          [
+            "commands",
+            55
+          ],
+          [
+            "arm/breadcrumb",
+            52
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 1.334,
+      "total_s": 18.558,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1216 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "nixos.parquet",
+      "parquet_rows": 1216,
+      "parquet_bytes": 1100574
+    },
+    {
+      "slug": "microformats",
+      "name": "Microformats Wiki (Independent Web Standards, CC0)",
+      "archetype": "independent_mediawiki_cc0_zst",
+      "format": "mediawiki_xml",
+      "license": "CC0-1.0",
+      "archive_url": "https://archive.org/download/wiki-microformats.org_wiki-20250913/microformats.org_wiki-20250913-history.xml.zst",
+      "download_bytes": 8776295,
+      "download_s": 34.657,
+      "extract_s": 0.0,
+      "convert_s": 25.929,
+      "stats": {
+        "total_xml_pages": 24703,
+        "duplicate_page_blocks_deduped": 18304,
+        "mainspace_written": 2411,
+        "redirects_written": 961,
+        "categories_written": 8,
+        "templates_seen": 599,
+        "files_seen": 0,
+        "other_ns_skipped": 2420,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 911,
+        "templates_harmonized": 964,
+        "templates_unmapped": 2537,
+        "media_embeds": 0,
+        "max_page_bytes": 109022,
+        "dangling_redirects_flagged": 32,
+        "top_unmapped_templates": [
+          [
+            "toc-right",
+            240
+          ],
+          [
+            "may",
+            229
+          ],
+          [
+            "must",
+            201
+          ],
+          [
+            "stub",
+            200
+          ],
+          [
+            "should",
+            171
+          ],
+          [
+            "events-related-pages",
+            152
+          ],
+          [
+            "newmarker",
+            146
+          ],
+          [
+            "openissue",
+            93
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 3.626,
+      "total_s": 64.212,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "3380 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "microformats.parquet",
+      "parquet_rows": 3380,
+      "parquet_bytes": 3694892
+    },
+    {
+      "slug": "musicbrainz",
+      "name": "MusicBrainz Wiki (Independent Open Music Docs)",
+      "archetype": "independent_foss_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-wiki.musicbrainz.org-20231012/wiki.musicbrainz.org-20231012-history.xml.zst",
+      "download_bytes": 8502536,
+      "download_s": 5.699,
+      "extract_s": 0.0,
+      "convert_s": 44.058,
+      "stats": {
+        "total_xml_pages": 29383,
+        "duplicate_page_blocks_deduped": 13678,
+        "mainspace_written": 2647,
+        "redirects_written": 1645,
+        "categories_written": 150,
+        "templates_seen": 214,
+        "files_seen": 1193,
+        "other_ns_skipped": 9856,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 38,
+        "templates_harmonized": 1,
+        "templates_unmapped": 380,
+        "media_embeds": 200,
+        "max_page_bytes": 277026,
+        "dangling_redirects_flagged": 1978,
+        "top_unmapped_templates": [
+          [
+            "stylebox",
+            72
+          ],
+          [
+            "note",
+            58
+          ],
+          [
+            "howtobox",
+            33
+          ],
+          [
+            "official capitalization standard",
+            28
+          ],
+          [
+            "official style",
+            21
+          ],
+          [
+            "official ngs style",
+            18
+          ],
+          [
+            "status",
+            9
+          ],
+          [
+            "mailinglistarchives",
+            9
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 2.444,
+      "total_s": 52.201,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "4442 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "musicbrainz.parquet",
+      "parquet_rows": 4442,
+      "parquet_bytes": 1387570
+    },
+    {
+      "slug": "archlinuxcn",
+      "name": "Arch Linux Chinese Wiki (Independent CJK Linux)",
+      "archetype": "independent_foss_cjk_zst",
+      "format": "mediawiki_xml",
+      "license": "GFDL-1.3",
+      "archive_url": "https://archive.org/download/wiki-wiki.archlinuxcn.org_wzh-20250422/wiki.archlinuxcn.org_wzh-20250422-history.xml.zst",
+      "download_bytes": 6159114,
+      "download_s": 1.343,
+      "extract_s": 0.0,
+      "convert_s": 16.548,
+      "stats": {
+        "total_xml_pages": 16363,
+        "duplicate_page_blocks_deduped": 12274,
+        "mainspace_written": 993,
+        "redirects_written": 1034,
+        "categories_written": 500,
+        "templates_seen": 537,
+        "files_seen": 36,
+        "other_ns_skipped": 787,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 10,
+        "templates_harmonized": 5,
+        "templates_unmapped": 51011,
+        "media_embeds": 19,
+        "max_page_bytes": 108988,
+        "dangling_redirects_flagged": 66,
+        "top_unmapped_templates": [
+          [
+            "ic",
+            25486
+          ],
+          [
+            "app",
+            4687
+          ],
+          [
+            "pkg",
+            4354
+          ],
+          [
+            "hc",
+            3074
+          ],
+          [
+            "aur",
+            2282
+          ],
+          [
+            "\u6ce8\u610f",
+            1804
+          ],
+          [
+            "related",
+            1391
+          ],
+          [
+            "man",
+            1214
+          ]
+        ]
+      },
+      "language": "zh",
+      "naiad_import_s": 2.597,
+      "total_s": 20.488,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "2527 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "archlinuxcn.parquet",
+      "parquet_rows": 2527,
+      "parquet_bytes": 2847761
+    },
+    {
+      "slug": "lostmedia",
+      "name": "Lost Media Archive (Fandom MediaWiki .7z)",
+      "archetype": "fandom_mediawiki_7z",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-lostmediaarchivefandomcom/lostmediaarchivefandomcom-20200216-history.xml.7z",
+      "download_bytes": 12470055,
+      "download_s": 0.0,
+      "extract_s": 4.948,
+      "convert_s": 13.206,
+      "stats": {
+        "total_xml_pages": 64279,
+        "duplicate_page_blocks_deduped": 282,
+        "mainspace_written": 4265,
+        "redirects_written": 1311,
+        "categories_written": 146,
+        "templates_seen": 159,
+        "files_seen": 13097,
+        "other_ns_skipped": 45017,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 277,
+        "templates_harmonized": 396,
+        "templates_unmapped": 677,
+        "media_embeds": 7713,
+        "max_page_bytes": 204963,
+        "dangling_redirects_flagged": 81,
+        "spam_pages_skipped": 2,
+        "top_unmapped_templates": [
+          [
+            "delete",
+            374
+          ],
+          [
+            "infoboxlost",
+            158
+          ],
+          [
+            "lost",
+            82
+          ],
+          [
+            "nsfw",
+            76
+          ],
+          [
+            "reflist",
+            39
+          ],
+          [
+            "template:infoboxlost",
+            38
+          ],
+          [
+            "infoboxfound",
+            37
+          ],
+          [
+            "template:infoboxfound",
+            21
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 3.13,
+      "total_s": 21.284,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "5722 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "lostmedia.parquet",
+      "parquet_rows": 5722,
+      "parquet_bytes": 3196361
+    },
+    {
+      "slug": "cookieclicker",
+      "name": "Cookie Clicker Wiki (wiki.gg MediaWiki .zst)",
+      "archetype": "wikigg_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-cookieclicker.wiki.gg-20231120/cookieclicker.wiki.gg-20231120-history.xml.zst",
+      "download_bytes": 7052068,
+      "download_s": 1.847,
+      "extract_s": 0.0,
+      "convert_s": 11.898,
+      "stats": {
+        "total_xml_pages": 68334,
+        "duplicate_page_blocks_deduped": 11314,
+        "mainspace_written": 112,
+        "redirects_written": 869,
+        "categories_written": 78,
+        "templates_seen": 1665,
+        "files_seen": 5136,
+        "other_ns_skipped": 49159,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 28,
+        "templates_harmonized": 12,
+        "templates_unmapped": 618,
+        "media_embeds": 259,
+        "max_page_bytes": 61691,
+        "dangling_redirects_flagged": 6,
+        "spam_pages_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "table",
+            42
+          ],
+          [
+            "table-end",
+            42
+          ],
+          [
+            "!collapsiblecode",
+            42
+          ],
+          [
+            "collapsiblecode!",
+            42
+          ],
+          [
+            "clr",
+            25
+          ],
+          [
+            "fortune upgrades",
+            25
+          ],
+          [
+            "unlockable cookies",
+            23
+          ],
+          [
+            "unshackled building heavenly upgrades",
+            22
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 0.635,
+      "total_s": 14.38,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1059 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "cookieclicker.parquet",
+      "parquet_rows": 1059,
+      "parquet_bytes": 288672
+    },
+    {
+      "slug": "zhpolandball",
+      "name": "Chinese Polandball Wiki (Miraheze CJK .zst)",
+      "archetype": "miraheze_cjk_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-zhpolandball.miraheze.org_w-20230826/zhpolandball.miraheze.org_w-20230826-history.xml.zst",
+      "download_bytes": 5096711,
+      "download_s": 0.0,
+      "extract_s": 0.0,
+      "convert_s": 8.943,
+      "stats": {
+        "total_xml_pages": 35069,
+        "duplicate_page_blocks_deduped": 9754,
+        "mainspace_written": 1319,
+        "redirects_written": 406,
+        "categories_written": 132,
+        "templates_seen": 2125,
+        "files_seen": 13324,
+        "other_ns_skipped": 8009,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 42,
+        "templates_harmonized": 215,
+        "templates_unmapped": 15574,
+        "media_embeds": 959,
+        "max_page_bytes": 64915,
+        "dangling_redirects_flagged": 15,
+        "top_unmapped_templates": [
+          [
+            "geticon",
+            6042
+          ],
+          [
+            "i",
+            4895
+          ],
+          [
+            "\u57fa\u672c\u8cc7\u6599",
+            792
+          ],
+          [
+            "quote",
+            456
+          ],
+          [
+            "gi",
+            394
+          ],
+          [
+            "\u570b\u5bb6\u7403",
+            259
+          ],
+          [
+            "\u9ed1\u5e55",
+            195
+          ],
+          [
+            "info box",
+            129
+          ]
+        ]
+      },
+      "language": "zh",
+      "naiad_import_s": 1.74,
+      "total_s": 10.683,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1857 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "zhpolandball.parquet",
+      "parquet_rows": 1857,
+      "parquet_bytes": 1157593
+    },
+    {
+      "slug": "rtishchevo",
+      "name": "Rtishchevo Encyclopedia (ShoutWiki Cyrillic .7z)",
+      "archetype": "shoutwiki_cyrillic_7z",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-wikirtishchevoshoutwikicom_w/wikirtishchevoshoutwikicom_w-20140131-history.xml.7z",
+      "download_bytes": 2468904,
+      "download_s": 0.0,
+      "extract_s": 0.606,
+      "convert_s": 4.535,
+      "stats": {
+        "total_xml_pages": 2804,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 737,
+        "redirects_written": 132,
+        "categories_written": 346,
+        "templates_seen": 264,
+        "files_seen": 1283,
+        "other_ns_skipped": 42,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 101,
+        "templates_harmonized": 264,
+        "templates_unmapped": 2805,
+        "media_embeds": 859,
+        "max_page_bytes": 119160,
+        "top_unmapped_templates": [
+          [
+            "\u0440\u0442\u0438\u0449\u0435\u0432\u043e \u0432 \u0442\u0435\u043c\u0430\u0445",
+            719
+          ],
+          [
+            "\u043f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u044f",
+            202
+          ],
+          [
+            "taxobox",
+            190
+          ],
+          [
+            "\u043f\u0435\u0440\u0441\u043e\u043d\u0430",
+            177
+          ],
+          [
+            "\u0431\u0438\u043e\u043b\u043e\u0433\u0438\u044f",
+            97
+          ],
+          [
+            "\u0444\u043b\u043e\u0440\u0430 \u0438 \u0444\u0430\u0443\u043d\u0430",
+            96
+          ],
+          [
+            "\u0430\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u0438\u0432\u043d\u0430\u044f \u0435\u0434\u0438\u043d\u0438\u0446\u0430",
+            86
+          ],
+          [
+            "\u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0430\u0442\u0434",
+            79
+          ]
+        ]
+      },
+      "language": "ru",
+      "naiad_import_s": 1.797,
+      "total_s": 6.938,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "1215 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "rtishchevo.parquet",
+      "parquet_rows": 1215,
+      "parquet_bytes": 1610106
+    },
+    {
+      "slug": "openwrt-dw",
+      "name": "OpenWrt Wiki (DokuWiki Technical Docs .7z)",
+      "archetype": "dokuwiki_ia_7z",
+      "format": "dokuwiki_ia",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-openwrt.org-20230923/openwrt.org-20230923-pages.7z",
+      "download_bytes": 55766352,
+      "download_s": 0.0,
+      "extract_s": 10.304,
+      "convert_s": 20.201,
+      "stats": {
+        "total_txt_files": 34305,
+        "mainspace_written": 5195,
+        "empty_or_invalid_title": 0,
+        "max_page_bytes": 224047
+      },
+      "language": "en",
+      "naiad_import_s": 18.27,
+      "total_s": 48.775,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "5195 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "openwrt-dw.parquet",
+      "parquet_rows": 5195,
+      "parquet_bytes": 8872607
+    },
+    {
+      "slug": "bashhackers-dw",
+      "name": "Bash Hackers Wiki (Rescued DokuWiki .7z)",
+      "archetype": "dokuwiki_ia_7z",
+      "format": "dokuwiki_ia",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-wiki.bash-hackers.org-20230415/wiki.bash-hackers.org-20230415-pages.7z",
+      "download_bytes": 302662,
+      "download_s": 1.598,
+      "extract_s": 0.053,
+      "convert_s": 0.225,
+      "stats": {
+        "total_txt_files": 170,
+        "mainspace_written": 170,
+        "empty_or_invalid_title": 0,
+        "max_page_bytes": 48637
+      },
+      "language": "en",
+      "naiad_import_s": 0.45,
+      "total_s": 2.326,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "170 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "bashhackers-dw.parquet",
+      "parquet_rows": 170,
+      "parquet_bytes": 237388
+    },
+    {
+      "slug": "vikidia-es-zim",
+      "name": "Spanish Vikidia Encyclopedia (Kiwix ZIM HTML)",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://lb.download.kiwix.org/zim/vikidia/vikidia_es_all_nopic_2026-12.zim",
+      "download_bytes": 21614478,
+      "download_s": 7.453,
+      "extract_s": 0.006,
+      "convert_s": 44.636,
+      "stats": {
+        "total_zim_entries": 12864,
+        "mainspace_written": 8418,
+        "redirects_written": 1396,
+        "dangling_redirects_flagged": 186,
+        "non_html_skipped": 0,
+        "max_page_bytes": 151184
+      },
+      "language": "es",
+      "naiad_import_s": 6.306,
+      "total_s": 58.401,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "10000 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "vikidia-es-zim.parquet",
+      "parquet_rows": 10000,
+      "parquet_bytes": 5637256
+    },
+    {
+      "slug": "ptwikivoyage-zim",
+      "name": "Portuguese Wikivoyage (Kiwix ZIM HTML)",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_pt_all_nopic_2026-12.zim",
+      "download_bytes": 18407379,
+      "download_s": 0.0,
+      "extract_s": 0.023,
+      "convert_s": 36.009,
+      "stats": {
+        "total_zim_entries": 4822,
+        "mainspace_written": 4111,
+        "redirects_written": 512,
+        "dangling_redirects_flagged": 0,
+        "non_html_skipped": 199,
+        "max_page_bytes": 262952
+      },
+      "language": "pt",
+      "naiad_import_s": 5.264,
+      "total_s": 41.296,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "4623 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "ptwikivoyage-zim.parquet",
+      "parquet_rows": 4623,
+      "parquet_bytes": 7843784
+    },
+    {
+      "slug": "scp",
+      "name": "SCP Foundation (Wikidot via HF Parquet)",
+      "archetype": "wikidot_hf_parquet",
+      "format": "hf_parquet",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://huggingface.co/datasets/PhilSad/SCP-Wiki-Dataset/resolve/main/data/train-00000-of-00001.parquet",
+      "download_bytes": 10250902,
+      "download_s": 0.5,
+      "extract_s": 0.305,
+      "convert_s": 2.035,
+      "stats": {
+        "total_rows": 2311,
+        "mainspace_written": 2311,
+        "max_page_bytes": 21592
+      },
+      "language": "en",
+      "naiad_import_s": 5.941,
+      "total_s": 8.781,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "2311 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "scp.parquet",
+      "parquet_rows": 2311,
+      "parquet_bytes": 5638178
+    },
+    {
+      "slug": "tldr-git",
+      "name": "tldr-pages CLI Wiki (Git Markdown Repo)",
+      "archetype": "git_markdown_wiki",
+      "format": "git_markdown",
+      "license": "MIT",
+      "archive_url": "https://github.com/tldr-pages/tldr.git",
+      "download_bytes": 4533102,
+      "download_s": 5.981,
+      "extract_s": 0.0,
+      "convert_s": 3.109,
+      "stats": {
+        "total_md_files": 7793,
+        "mainspace_written": 5000,
+        "max_page_bytes": 2445
+      },
+      "language": "en",
+      "naiad_import_s": 1.614,
+      "total_s": 10.704,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "4998 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "tldr-git.parquet",
+      "parquet_rows": 4998,
+      "parquet_bytes": 871705
+    }
+  ],
+  "parquet_export": {
+    "total_rows": 209405,
+    "total_bytes": 178323775,
+    "shards": [
+      {
+        "file": "alpinelinux.parquet",
+        "bytes": 1075123,
+        "rows": 1137
+      },
+      {
+        "file": "archlinuxcn.parquet",
+        "bytes": 2847761,
+        "rows": 2527
+      },
+      {
+        "file": "bashhackers-dw.parquet",
+        "bytes": 237388,
+        "rows": 170
+      },
+      {
+        "file": "cookieclicker.parquet",
+        "bytes": 288672,
+        "rows": 1059
+      },
+      {
+        "file": "esolangs.parquet",
+        "bytes": 8678782,
+        "rows": 8566
+      },
+      {
+        "file": "fowiki.parquet",
+        "bytes": 6761811,
+        "rows": 15498
+      },
+      {
+        "file": "frwikivoyage.parquet",
+        "bytes": 10869305,
+        "rows": 5500
+      },
+      {
+        "file": "gdwiki.parquet",
+        "bytes": 4722752,
+        "rows": 16499
+      },
+      {
+        "file": "iswiki.parquet",
+        "bytes": 15064886,
+        "rows": 20500
+      },
+      {
+        "file": "itwikivoyage.parquet",
+        "bytes": 11007711,
+        "rows": 6500
+      },
+      {
+        "file": "kwwiki.parquet",
+        "bytes": 3018302,
+        "rows": 8499
+      },
+      {
+        "file": "lostmedia.parquet",
+        "bytes": 3196361,
+        "rows": 5722
+      },
+      {
+        "file": "microformats.parquet",
+        "bytes": 3694892,
+        "rows": 3380
+      },
+      {
+        "file": "mtwiki.parquet",
+        "bytes": 21793833,
+        "rows": 10499
+      },
+      {
+        "file": "musicbrainz.parquet",
+        "bytes": 1387570,
+        "rows": 4442
+      },
+      {
+        "file": "nixos.parquet",
+        "bytes": 1100574,
+        "rows": 1216
+      },
+      {
+        "file": "openwrt-dw.parquet",
+        "bytes": 8872607,
+        "rows": 5195
+      },
+      {
+        "file": "osdev.parquet",
+        "bytes": 1799760,
+        "rows": 1304
+      },
+      {
+        "file": "plwikibooks.parquet",
+        "bytes": 10856357,
+        "rows": 10475
+      },
+      {
+        "file": "postmarketos.parquet",
+        "bytes": 2038061,
+        "rows": 3452
+      },
+      {
+        "file": "ptwikivoyage-zim.parquet",
+        "bytes": 7843784,
+        "rows": 4623
+      },
+      {
+        "file": "rtishchevo.parquet",
+        "bytes": 1610106,
+        "rows": 1215
+      },
+      {
+        "file": "scowiki.parquet",
+        "bytes": 14203861,
+        "rows": 18481
+      },
+      {
+        "file": "scp.parquet",
+        "bytes": 5638178,
+        "rows": 2311
+      },
+      {
+        "file": "swwiki.parquet",
+        "bytes": 10591152,
+        "rows": 20500
+      },
+      {
+        "file": "tldr-git.parquet",
+        "bytes": 871705,
+        "rows": 4998
+      },
+      {
+        "file": "vikidia-es-zim.parquet",
+        "bytes": 5637256,
+        "rows": 10000
+      },
+      {
+        "file": "yuewiktionary.parquet",
+        "bytes": 930721,
+        "rows": 8499
+      },
+      {
+        "file": "zhpolandball.parquet",
+        "bytes": 1157593,
+        "rows": 1857
+      },
+      {
+        "file": "zhwikiversity.parquet",
+        "bytes": 10526911,
+        "rows": 4781
+      }
+    ]
+  },
+  "naiad_db_zst": {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/c2b6c673-3e1f-4672-ae5b-e5ef7fee4e77/scratch/step_a_run/step_a_200k.db.zst",
+    "bytes": 557280263,
+    "compress_s": 5.29
+  },
+  "naiad_benchmark": {
+    "db_bytes": 801488896,
+    "pages": 208930,
+    "names": 1006569,
+    "links": 2310735,
+    "tags": 330543,
+    "redlink_names": 800825,
+    "bytes_per_page": 3836.2,
+    "dbstat_bytes": {
+      "revisions": 329777152,
+      "search_data": 289374208,
+      "sqlite_autoindex_names_1": 39792640,
+      "names": 35610624,
+      "links_page": 30711808,
+      "links": 29851648,
+      "tags": 9269248,
+      "tags_page": 9224192,
+      "pages": 9191424,
+      "sqlite_autoindex_pages_1": 8151040,
+      "revisions_page": 3719168,
+      "search_docsize": 2985984,
+      "pages_name": 2756608,
+      "search_idx": 1036288,
+      "users": 4096,
+      "sqlite_schema": 4096,
+      "sqlite_autoindex_users_1": 4096,
+      "sqlite_autoindex_sessions_1": 4096,
+      "sessions_expires": 4096,
+      "sessions": 4096,
+      "search_config": 4096,
+      "revisions_own": 4096,
+      "pages_deleted": 4096
+    },
+    "http_404_count": 0,
+    "http_errors": 0,
+    "http_error_samples": [],
+    "http_latency_ms": {
+      "page_html_p50": 2.23,
+      "page_html_p95": 7.8,
+      "page_raw_p50": 0.98,
+      "page_raw_p95": 2.13,
+      "page_brief_p50": 1.72,
+      "page_brief_p95": 3.6,
+      "search_p50": 16.86,
+      "search_p95": 24.25
+    }
+  }
+}

@@ -35,9 +35,11 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import mwparserfromhell
+import pyarrow as pa
 import pyarrow.parquet as pq
 import zstandard as zstd
 from bs4 import BeautifulSoup
@@ -221,7 +223,7 @@ def convert_wikitext_to_naiad(
 
     # Detect redirect (multilingual, with dangling-redirect guard when valid_titles is supplied)
     m_redir = re.match(
-        r"^\s*#(?:REDIRECT|WEITERLEITUNG|REDIRECCI[ÓO]N|REDIRECTION|REDIRECIONAMENTO|ПЕРЕНАПРАВЛЕНИЕ|重定向|DASWIRYA)\s*:?\s*\[\[([^\]|#]+)",
+        r"^\s*#(?:REDIRECT|WEITERLEITUNG|REDIRECCI[ÓO]N|REDIRECTION|REDIRECIONAMENTO|RINVIA|PATRZ|TILV[ÍI]SUN|ПЕРЕНАПРАВЛЕНИЕ|重定向|DASWIRYA|ATH-SHEÒLADH)\s*:?\s*\[\[([^\]|#]+)",
         raw,
         re.I,
     )
@@ -478,7 +480,11 @@ def convert_wikitext_to_naiad(
         for wl in list(code.filter_wikilinks(recursive=False)):
             target_raw = str(wl.title).strip()
             tlow = target_raw.lower()
-            if tlow.startswith(("category:", "kategorie:", "catégorie:", "categoría:", "categoria:", "flocc:", "klass:", "категория:", "分類:", "分类:", "kategoria:")):
+            if tlow.startswith((
+                "category:", "kategorie:", "catégorie:", "categoría:", "categoria:", "flocc:", "klass:",
+                "категория:", "分類:", "分类:", "kategoria:", "flokkur:", "jamii:", "roinn-seòrsa:",
+                "bólkur:", "kategorija:",
+            )):
                 cat_name = target_raw.split(":", 1)[1].split("|")[0].strip()
                 if cat_name:
                     if MAINT_CAT_RE.search(cat_name):
@@ -491,7 +497,11 @@ def convert_wikitext_to_naiad(
                     code.remove(wl)
                 except ValueError:
                     pass
-            elif tlow.startswith(("file:", "image:", "biliþ:", "datei:", "fichier:", "archivo:", "ficheiro:", "imagem:", "restren:", "файл:", "изображение:", "文件:", "圖像:", "图像:", "plik:")):
+            elif tlow.startswith((
+                "file:", "image:", "biliþ:", "datei:", "fichier:", "archivo:", "ficheiro:", "imagem:",
+                "restren:", "файл:", "изображение:", "文件:", "圖像:", "图像:", "plik:", "mynd:",
+                "picha:", "faidhle:", "stampa:", "immagine:",
+            )):
                 fname = target_raw.split(":", 1)[1].strip().replace(" ", "_")
                 opts = str(wl.text or "").split("|") if wl.text else []
                 width = ""
@@ -729,7 +739,7 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
             if ns == 14:
                 cname = title.split(":", 1)[1] if ":" in title else title
                 clean_cat = _clean_tag_name(cname)
-                nt = f"t:{clean_cat}" if clean_cat else None
+                nt = f"t/{clean_cat}" if clean_cat else None
                 if nt and (nt in latest_categories or len(latest_categories) < 500):
                     if nt in latest_categories:
                         stats["duplicate_page_blocks_deduped"] += 1
@@ -757,7 +767,7 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
             elif len(latest_mainspace) < max_pages:
                 latest_mainspace[nt] = (latest_rev[1], rid_int, latest_rev[0], latest_rev[2], title, latest_rev[3])
 
-        # Write deduplicated global tag pages (`t:<Name>.md` per latest FORMAT.md db45034)
+        # Write deduplicated global tag pages (`t/<Name>.md` -> Naiad `t:<Name>` per FORMAT.md ccad675)
         for nt, (_ts, cname, ctxt) in latest_categories.items():
             out_p = md_root / (nt + ".md")
             out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -767,28 +777,36 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
         # Build set of valid non-spam imported targets for dangling-redirect detection
         valid_titles = {k.lower() for k in latest_mainspace.keys()}
 
-        # Convert & write deduplicated latest mainspace pages
-        for nt, (rts, _rid_int, rid, rauth, title, rtxt) in latest_mainspace.items():
-            meta = {
-                "source_url": spec["base_url"].rstrip("/") + "/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
-                "license": spec["license"],
-                "rev_id": rid,
-                "rev_date": rts,
-                "author": rauth,
-            }
-            md, is_redir = convert_wikitext_to_naiad(subwiki, title, rtxt, meta, stats, tpl_counter, valid_titles=valid_titles)
-            if not md:
-                continue
-            md_bytes = len(md.encode("utf-8"))
-            if md_bytes > stats["max_page_bytes"]:
-                stats["max_page_bytes"] = md_bytes
-            out_p = md_root / (nt + ".md")
-            out_p.parent.mkdir(parents=True, exist_ok=True)
-            out_p.write_text(md, encoding="utf-8")
-            if is_redir:
-                stats["redirects_written"] += 1
-            else:
-                stats["mainspace_written"] += 1
+        # Convert & write deduplicated latest mainspace pages (parallelized across CPU cores)
+        workers = max(1, int(spec.get("_workers", 1)))
+        items_list = [
+            (nt, rts, rid, rauth, title, rtxt)
+            for nt, (rts, _rid_int, rid, rauth, title, rtxt) in latest_mainspace.items()
+        ]
+        if workers > 1 and len(items_list) >= 200:
+            chunk_sz = max(100, min(400, len(items_list) // (workers * 4) + 1))
+            chunks = [
+                (subwiki, spec["base_url"], spec["license"], valid_titles, str(md_root), items_list[i : i + chunk_sz])
+                for i in range(0, len(items_list), chunk_sz)
+            ]
+            with ProcessPoolExecutor(max_workers=workers) as ex:
+                for c_stats, c_tpl in ex.map(_mw_convert_chunk, chunks):
+                    for k, v in c_stats.items():
+                        if k == "max_page_bytes":
+                            stats[k] = max(stats.get(k, 0), v)
+                        else:
+                            stats[k] = stats.get(k, 0) + v
+                    tpl_counter.update(c_tpl)
+        else:
+            c_stats, c_tpl = _mw_convert_chunk(
+                (subwiki, spec["base_url"], spec["license"], valid_titles, str(md_root), items_list)
+            )
+            for k, v in c_stats.items():
+                if k == "max_page_bytes":
+                    stats[k] = max(stats.get(k, 0), v)
+                else:
+                    stats[k] = stats.get(k, 0) + v
+            tpl_counter.update(c_tpl)
     finally:
         try:
             stream.close()
@@ -809,6 +827,41 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
         "extract_s": round(t_extract, 3), "convert_s": round(t_conv, 3),
         "stats": stats,
     }
+
+
+def _mw_convert_chunk(args):
+    """Top-level worker for parallel MediaWiki conversion + direct disk write."""
+    subwiki, base_url, license_spdx, valid_titles, md_root_str, items = args
+    md_root = Path(md_root_str)
+    base_clean = base_url.rstrip("/") + "/wiki/"
+    lstats = {
+        "mainspace_written": 0, "redirects_written": 0, "parse_errors": 0,
+        "pages_with_raw_html": 0, "templates_harmonized": 0, "templates_unmapped": 0,
+        "media_embeds": 0, "max_page_bytes": 0,
+    }
+    ltpl: Counter = Counter()
+    for nt, rts, rid, rauth, title, rtxt in items:
+        meta = {
+            "source_url": base_clean + urllib.parse.quote(title.replace(" ", "_")),
+            "license": license_spdx,
+            "rev_id": rid,
+            "rev_date": rts,
+            "author": rauth,
+        }
+        md, is_redir = convert_wikitext_to_naiad(subwiki, title, rtxt, meta, lstats, ltpl, valid_titles=valid_titles)
+        if not md:
+            continue
+        md_bytes = len(md.encode("utf-8"))
+        if md_bytes > lstats["max_page_bytes"]:
+            lstats["max_page_bytes"] = md_bytes
+        out_p = md_root / (nt + ".md")
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(md, encoding="utf-8")
+        if is_redir:
+            lstats["redirects_written"] += 1
+        else:
+            lstats["mainspace_written"] += 1
+    return lstats, ltpl
 
 
 def convert_dokuwiki_to_naiad(subwiki: str, rel_page: str, txt: str, spec: dict) -> str:
@@ -1037,6 +1090,24 @@ def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict) -> str
     return "\n".join(lines).strip() + "\n"
 
 
+def _zim_convert_chunk(args):
+    """Top-level worker for parallel Kiwix ZIM HTML -> Markdown conversion + direct disk write."""
+    subwiki, spec, md_root_str, batch = args
+    md_root = Path(md_root_str)
+    written = 0
+    max_b = 0
+    for nt, title, html_str in batch:
+        md = html_to_naiad_md(subwiki, title, html_str, spec)
+        mb = len(md.encode("utf-8"))
+        if mb > max_b:
+            max_b = mb
+        out_p = md_root / (nt + ".md")
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(md, encoding="utf-8")
+        written += 1
+    return written, max_b
+
+
 def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
     from libzim.reader import Archive  # type: ignore
 
@@ -1058,11 +1129,29 @@ def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
         "max_page_bytes": 0,
     }
     max_pages = spec.get("max_pages", 2000)
+    workers = max(1, int(spec.get("_workers", 1)))
     pending_redirects: list[tuple[str, str]] = []
     valid_titles: set[str] = set()
+    html_buf: list[tuple[str, str, str]] = []
+
+    def _flush_html_buf():
+        if not html_buf:
+            return
+        if workers > 1 and len(html_buf) >= 100:
+            step = max(25, len(html_buf) // (workers * 2) + 1)
+            chunks = [(subwiki, spec, str(md_root), html_buf[i : i + step]) for i in range(0, len(html_buf), step)]
+            with ProcessPoolExecutor(max_workers=workers) as ex:
+                for w_cnt, mb in ex.map(_zim_convert_chunk, chunks):
+                    stats["mainspace_written"] += w_cnt
+                    stats["max_page_bytes"] = max(stats["max_page_bytes"], mb)
+        else:
+            w_cnt, mb = _zim_convert_chunk((subwiki, spec, str(md_root), html_buf))
+            stats["mainspace_written"] += w_cnt
+            stats["max_page_bytes"] = max(stats["max_page_bytes"], mb)
+        html_buf.clear()
 
     for idx in range(zim.all_entry_count):
-        if (stats["mainspace_written"] + len(pending_redirects)) >= max_pages:
+        if (stats["mainspace_written"] + len(html_buf) + len(pending_redirects)) >= max_pages:
             break
         entry = zim.get_entry_by_id(idx)
         path = entry.path
@@ -1085,13 +1174,12 @@ def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
         if not nt:
             continue
         html_str = bytes(item.content).decode("utf-8", errors="replace")
-        md = html_to_naiad_md(subwiki, title, html_str, spec)
-        stats["max_page_bytes"] = max(stats["max_page_bytes"], len(md.encode("utf-8")))
-        out_p = md_root / (nt + ".md")
-        out_p.parent.mkdir(parents=True, exist_ok=True)
-        out_p.write_text(md, encoding="utf-8")
         valid_titles.add(nt.lower())
-        stats["mainspace_written"] += 1
+        html_buf.append((nt, title, html_str))
+        if len(html_buf) >= 1200:
+            _flush_html_buf()
+
+    _flush_html_buf()
 
     # Pass 2: resolve redirects against imported valid_titles so out-of-slice redirects never 404
     for nt, nt_t in pending_redirects:
@@ -1288,13 +1376,13 @@ def benchmark_naiad_site(naiad_bin: Path, db_path: Path, sample_titles: list[str
                 if len(http_error_samples) < 10:
                     http_error_samples.append(f"ERR {path}: {e}")
 
-        for t in sample_titles[:40]:
+        for t in sample_titles[:60]:
             qt = urllib.parse.quote(t, safe="/")
             measure_get(f"/w/{qt}", lat_page)
             measure_get(f"/w/{qt}?raw", lat_raw)
             measure_get(f"/w/{qt}?brief", lat_brief)
         for q in search_terms:
-            measure_get(f"/search?q={urllib.parse.quote(q)}", lat_search)
+            measure_get(f"/s/search?q={urllib.parse.quote(q)}", lat_search)
     finally:
         proc.terminate()
         try:
@@ -1329,12 +1417,121 @@ def benchmark_naiad_site(naiad_bin: Path, db_path: Path, sample_titles: list[str
     }
 
 
+PARQUET_SCHEMA = pa.schema([
+    ("wiki_id", pa.string()),
+    ("subwiki", pa.string()),
+    ("title", pa.string()),
+    ("markdown", pa.large_string()),
+    ("license", pa.string()),
+    ("language", pa.string()),
+    ("archetype", pa.string()),
+    ("source_url", pa.string()),
+    ("source_rev", pa.string()),
+    ("source_date", pa.string()),
+    ("tags", pa.list_(pa.string())),
+    ("quality", pa.list_(pa.string())),
+    ("bytes", pa.int32()),
+])
+
+
+def _parse_fm_quick(md: str) -> dict:
+    fm: dict = {"tags": [], "quality": []}
+    if not md.startswith("---\n"):
+        return fm
+    end = md.find("\n---\n", 4)
+    if end == -1:
+        return fm
+    cur_list = None
+    for line in md[4:end].splitlines():
+        if line.startswith("  - ") and cur_list:
+            fm[cur_list].append(line[4:].strip())
+        else:
+            cur_list = None
+            if ":" in line:
+                k, v = line.split(":", 1)
+                k, v = k.strip(), v.strip()
+                if not v and k in ("tags", "quality"):
+                    cur_list = k
+                elif v.startswith("[") and v.endswith("]"):
+                    fm[k] = [x.strip() for x in v[1:-1].split(",") if x.strip()]
+                else:
+                    fm[k] = v
+    return fm
+
+
+def write_wiki_parquet(wiki_md: Path, spec: dict, parquet_dir: Path, row_group_size: int = 10_000) -> tuple[Path, int, int]:
+    """Atomically write all converted FORMAT.md pages for one wiki to `<parquet_dir>/<slug>.parquet`."""
+    parquet_dir.mkdir(parents=True, exist_ok=True)
+    slug = spec["slug"]
+    final_p = parquet_dir / f"{slug}.parquet"
+    tmp_p = parquet_dir / f".{slug}.parquet.tmp"
+    if tmp_p.exists():
+        tmp_p.unlink()
+
+    wiki_id = spec.get("wiki_id") or urllib.parse.urlparse(spec["base_url"]).netloc or slug
+    lang = spec.get("language", "")
+    arch = spec.get("archetype", "")
+    default_lic = spec.get("license", "")
+    buf: dict[str, list] = {f.name: [] for f in PARQUET_SCHEMA}
+    total_rows = 0
+    writer = pq.ParquetWriter(str(tmp_p), PARQUET_SCHEMA, compression="zstd", compression_level=6)
+    try:
+        def _flush():
+            nonlocal total_rows, buf
+            n = len(buf["title"])
+            if n == 0:
+                return
+            writer.write_table(pa.table(buf, schema=PARQUET_SCHEMA))
+            total_rows += n
+            buf = {f.name: [] for f in PARQUET_SCHEMA}
+
+        for fp in sorted(wiki_md.rglob("*.md")):
+            rel = fp.relative_to(wiki_md).as_posix()[:-3]
+            if rel.startswith("t/"):
+                title = "t:" + rel[2:]
+            elif rel.startswith("d/"):
+                title = "d:" + rel[2:]
+            else:
+                title = rel
+            md = fp.read_text(encoding="utf-8", errors="replace")
+            fm = _parse_fm_quick(md)
+            buf["wiki_id"].append(wiki_id)
+            buf["subwiki"].append(slug)
+            buf["title"].append(title)
+            buf["markdown"].append(md)
+            buf["license"].append(str(fm.get("license") or default_lic))
+            buf["language"].append(lang)
+            buf["archetype"].append(arch)
+            buf["source_url"].append(str(fm.get("source") or ""))
+            buf["source_rev"].append(str(fm.get("source_rev") or ""))
+            buf["source_date"].append(str(fm.get("source_date") or ""))
+            buf["tags"].append(fm.get("tags") if isinstance(fm.get("tags"), list) else [])
+            buf["quality"].append(fm.get("quality") if isinstance(fm.get("quality"), list) else [])
+            buf["bytes"].append(len(md.encode("utf-8")))
+            if len(buf["title"]) >= row_group_size:
+                _flush()
+        _flush()
+    finally:
+        writer.close()
+
+    tmp_p.rename(final_p)
+    return final_p, total_rows, final_p.stat().st_size
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True, help="JSON manifest of archived wikis to import")
     ap.add_argument("--naiad-bin", required=True, help="Path to compiled naiad binary")
     ap.add_argument("--work-dir", required=True, help="Working directory for downloads, MD staging, and SQLite DB")
     ap.add_argument("--report-out", required=True, help="Path to write JSON benchmark report")
+    ap.add_argument("--workers", type=int, default=max(1, os.cpu_count() or 1), help="Parallel converter worker processes")
+    ap.add_argument("--parquet-dir", default="", help="Optional output directory for atomic per-wiki Zstd-6 Parquet files")
+    ap.add_argument("--cleanup-staging", action="store_true", help="Delete per-wiki downloads/extracted/md_stage right after import+Parquet")
+    ap.add_argument("--cache-dir", default="", help="Optional existing downloads directory to symlink/reuse cached archives")
+    ap.add_argument("--zst-db-out", default="", help="Optional output path for Zstd-6 compressed final SQLite DB (.db.zst)")
+    ap.add_argument("--resume", action="store_true", help="Keep existing DB/report/Parquet files and skip already-completed wikis")
+    ap.add_argument("--slice", default="", help="Optional START:END index slice of manifest to process in this wave")
+    ap.add_argument("--skip-benchmark", action="store_true", help="Skip live HTTP benchmark & .db.zst compression (for intermediate waves)")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
@@ -1342,13 +1539,43 @@ def main():
     md_root = work_dir / "md_stage"
     db_path = work_dir / "pilot_naiad.db"
     naiad_bin = Path(args.naiad_bin)
+    cache_dir = Path(args.cache_dir) if args.cache_dir else None
+    pq_dir = Path(args.parquet_dir) if args.parquet_dir else None
+    report_p = Path(args.report_out)
 
-    if md_root.exists():
-        shutil.rmtree(md_root)
-    for p_rm in (db_path, Path(str(db_path) + "-wal"), Path(str(db_path) + "-shm")):
-        if p_rm.exists():
-            p_rm.unlink()
+    prev_by_slug: dict[str, dict] = {}
+    if args.resume:
+        if report_p.exists():
+            try:
+                old_rep = json.loads(report_p.read_text(encoding="utf-8"))
+                for w in old_rep.get("pilot_wikis", []):
+                    if not w.get("error") and w.get("naiad_exit_code", 0) == 0 and w.get("naiad_stdout"):
+                        prev_by_slug[w["slug"]] = w
+            except Exception:
+                pass
+    else:
+        if md_root.exists():
+            shutil.rmtree(md_root)
+        for p_rm in (db_path, Path(str(db_path) + "-wal"), Path(str(db_path) + "-shm")):
+            if p_rm.exists():
+                p_rm.unlink()
+        if pq_dir and pq_dir.exists():
+            for old in pq_dir.glob("*.parquet"):
+                old.unlink()
+
     md_root.mkdir(parents=True, exist_ok=True)
+    (work_dir / "downloads").mkdir(parents=True, exist_ok=True)
+    if pq_dir:
+        pq_dir.mkdir(parents=True, exist_ok=True)
+
+    # Determine wave slice
+    if args.slice:
+        s_lo, s_hi = args.slice.split(":", 1)
+        lo = int(s_lo) if s_lo else 0
+        hi = int(s_hi) if s_hi else len(manifest)
+        wave_slugs = {manifest[i]["slug"] for i in range(max(0, lo), min(len(manifest), hi))}
+    else:
+        wave_slugs = {s["slug"] for s in manifest}
 
     importers = {
         "mediawiki_xml": import_mediawiki_xml,
@@ -1360,18 +1587,41 @@ def main():
 
     per_wiki_results = []
     for spec in manifest:
-        print(f"\n==> [{spec['slug']}] ({spec['archetype']}, {spec['format']})", flush=True)
-        wiki_md = md_root / "_per_wiki" / spec["slug"]
+        slug = spec["slug"]
+        if args.resume and slug in prev_by_slug:
+            if not pq_dir or (pq_dir / f"{slug}.parquet").exists():
+                per_wiki_results.append(prev_by_slug[slug])
+                continue
+        if slug not in wave_slugs:
+            if slug in prev_by_slug:
+                per_wiki_results.append(prev_by_slug[slug])
+            continue
+
+        spec = dict(spec)
+        spec["_workers"] = args.workers
+        print(f"\n==> [{slug}] ({spec['archetype']}, {spec['format']}, workers={args.workers})", flush=True)
+        wiki_md = md_root / "_per_wiki" / slug
+        if wiki_md.exists():
+            shutil.rmtree(wiki_md)
         wiki_md.mkdir(parents=True, exist_ok=True)
+
+        if cache_dir and spec.get("filename"):
+            cached = cache_dir / spec["filename"]
+            target_dl = work_dir / "downloads" / spec["filename"]
+            if cached.exists() and cached.stat().st_size > 0 and not target_dl.exists():
+                target_dl.symlink_to(cached.resolve())
+
         try:
             res = importers[spec["format"]](spec, work_dir, wiki_md)
-            # Time individual `naiad import` into the shared fresh DB so we get per-wiki import speed & rejection diagnostics!
             t_imp0 = time.perf_counter()
             proc = subprocess.run(
                 [str(naiad_bin), "-db", str(db_path), "import", str(wiki_md)],
                 capture_output=True, text=True,
             )
             t_imp = time.perf_counter() - t_imp0
+            if proc.returncode != 0:
+                raise RuntimeError(f"naiad import failed (rc={proc.returncode}): {proc.stderr.strip()}")
+            res["language"] = spec.get("language", "")
             res["naiad_import_s"] = round(t_imp, 3)
             res["total_s"] = round(res["download_s"] + res["extract_s"] + res["convert_s"] + t_imp, 3)
             res["naiad_exit_code"] = proc.returncode
@@ -1379,34 +1629,93 @@ def main():
             left_out = [l for l in proc.stderr.splitlines() if l.startswith("left out ")]
             res["naiad_left_out_count"] = len(left_out)
             res["naiad_left_out_samples"] = left_out[:5]
-            # Write structured source page `d:source/<slug>.md` per latest FORMAT.md (db45034)
-            src_dir = md_root / "_sources" / "d:source"
+
+            # Write structured source page `d/source/<slug>.md` -> `d:source/<slug>` per FORMAT.md ccad675
+            src_root = md_root / "_sources"
+            if src_root.exists():
+                shutil.rmtree(src_root)
+            src_dir = src_root / "d" / "source"
             src_dir.mkdir(parents=True, exist_ok=True)
-            (src_dir / f"{spec['slug']}.md").write_text(
-                f"---\nwork: \"{spec['slug']}\"\nsource: {spec['base_url']}\nlicense: {spec['license']}\n"
+            (src_dir / f"{slug}.md").write_text(
+                f"---\nwork: \"{slug}\"\nsource: {spec['base_url']}\nlicense: {spec['license']}\n"
+                f"language: {spec.get('language', '')}\n"
                 f"article: {spec['base_url'].rstrip('/')}/wiki/{{}}\ntags: [pilot, {spec['archetype']}]\n---\n"
                 f"# {spec['name']}\n\nImported from archived dump: {spec['url']}\n",
                 encoding="utf-8",
             )
-            subprocess.run([str(naiad_bin), "-db", str(db_path), "import", str(md_root / "_sources")], capture_output=True)
+            subprocess.run([str(naiad_bin), "-db", str(db_path), "import", str(src_root)], capture_output=True)
+
+            pq_msg = ""
+            if pq_dir is not None:
+                pq_path, pq_rows, pq_bytes = write_wiki_parquet(wiki_md, spec, pq_dir)
+                res["parquet_file"] = pq_path.name
+                res["parquet_rows"] = pq_rows
+                res["parquet_bytes"] = pq_bytes
+                pq_msg = f", pq={pq_rows:,} rows/{pq_bytes/1e6:.2f}MB"
+
             print(
                 f"    dl={res['download_s']:.2f}s ({res['download_bytes']/1e6:.2f}MB) "
                 f"ext={res['extract_s']:.2f}s conv={res['convert_s']:.2f}s "
-                f"naiad_import={res['naiad_import_s']:.2f}s -> {res['naiad_stdout']} (left_out={len(left_out)})",
+                f"naiad_import={res['naiad_import_s']:.2f}s -> {res['naiad_stdout']} "
+                f"(left_out={len(left_out)}{pq_msg})",
                 flush=True,
             )
             per_wiki_results.append(res)
+            # Save incremental checkpoint report after every wiki
+            report_p.write_text(json.dumps({
+                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "workers": args.workers,
+                "pilot_wikis": per_wiki_results,
+            }, indent=2), encoding="utf-8")
         except Exception as e:
-            print(f"    ERROR importing {spec['slug']}: {e}", flush=True)
-            per_wiki_results.append({"slug": spec["slug"], "name": spec["name"], "error": str(e)})
+            print(f"    ERROR importing {slug}: {e}", flush=True)
+            per_wiki_results.append({"slug": slug, "name": spec["name"], "error": str(e)})
+        finally:
+            if args.cleanup_staging:
+                shutil.rmtree(wiki_md, ignore_errors=True)
+                shutil.rmtree(work_dir / "extracted" / slug, ignore_errors=True)
+                if spec.get("filename"):
+                    dl_p = work_dir / "downloads" / spec["filename"]
+                    if dl_p.is_symlink() or dl_p.exists():
+                        dl_p.unlink(missing_ok=True)
+                    ex_7z = work_dir / "downloads" / (Path(spec["filename"]).stem + "_extracted")
+                    if ex_7z.exists():
+                        shutil.rmtree(ex_7z, ignore_errors=True)
+                git_d = work_dir / "git" / slug
+                if git_d.exists():
+                    shutil.rmtree(git_d, ignore_errors=True)
 
-    # Sample titles from each imported subwiki for live HTTP benchmark
+    pq_summary = None
+    if pq_dir is not None:
+        shards_info = [
+            {"file": p.name, "bytes": p.stat().st_size, "rows": pq.read_metadata(str(p)).num_rows}
+            for p in sorted(pq_dir.glob("*.parquet"))
+        ]
+        pq_summary = {
+            "total_rows": sum(s["rows"] for s in shards_info),
+            "total_bytes": sum(s["bytes"] for s in shards_info),
+            "shards": shards_info,
+        }
+        print(f"\n==> Parquet status: {pq_summary['total_rows']:,} rows across {len(shards_info)} file(s), {pq_summary['total_bytes']/1e6:.2f} MB total", flush=True)
+
+    if args.skip_benchmark:
+        report_p.write_text(json.dumps({
+            "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "workers": args.workers,
+            "pilot_wikis": per_wiki_results,
+            "parquet_export": pq_summary,
+        }, indent=2), encoding="utf-8")
+        print(f"Wave checkpoint saved to {report_p}", flush=True)
+        return
+
+    # Sample up to 2 titles per imported subwiki for live HTTP benchmark (up to 60 pages)
     conn = sqlite3.connect(str(db_path))
     sample_titles = []
+    per_wiki_sample = max(2, 40 // max(len(manifest), 1))
     for spec in manifest:
         rows = conn.execute(
-            "SELECT title FROM pages WHERE title LIKE ? AND deleted=0 ORDER BY id LIMIT 4",
-            (f"{spec['slug']}/%",),
+            "SELECT title FROM pages WHERE title LIKE ? AND deleted=0 ORDER BY id LIMIT ?",
+            (f"{spec['slug']}/%", per_wiki_sample),
         ).fetchall()
         sample_titles.extend(r[0] for r in rows)
     conn.close()
@@ -1414,17 +1723,35 @@ def main():
     print(f"\n==> Benchmarking live Naiad server ({len(sample_titles)} sampled pages + 10 FTS5 queries)...", flush=True)
     bench = benchmark_naiad_site(
         naiad_bin, db_path, sample_titles,
-        ["history", "wiki", "world", "game", "language", "system", "water", "city", "music", "science"],
+        ["history", "wiki", "world", "linux", "language", "system", "water", "city", "music", "science"],
     )
     print(json.dumps(bench, indent=2), flush=True)
 
+    zst_info = None
+    if args.zst_db_out:
+        c_chk = sqlite3.connect(str(db_path))
+        c_chk.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        c_chk.close()
+        zst_out = Path(args.zst_db_out)
+        zst_out.parent.mkdir(parents=True, exist_ok=True)
+        t_z0 = time.perf_counter()
+        cctx = zstd.ZstdCompressor(level=6, threads=args.workers)
+        with open(db_path, "rb") as fin, open(zst_out, "wb") as fout:
+            cctx.copy_stream(fin, fout)
+        t_z = time.perf_counter() - t_z0
+        zst_info = {"file": str(zst_out), "bytes": zst_out.stat().st_size, "compress_s": round(t_z, 2)}
+        print(f"==> Compressed Naiad DB -> {zst_out} ({zst_info['bytes']/1e6:.2f} MB in {t_z:.2f}s)", flush=True)
+
     report = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "workers": args.workers,
         "pilot_wikis": per_wiki_results,
+        "parquet_export": pq_summary,
+        "naiad_db_zst": zst_info,
         "naiad_benchmark": bench,
     }
-    Path(args.report_out).write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"\nFull pilot benchmark saved to {args.report_out}", flush=True)
+    report_p.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"\nFull pilot benchmark saved to {report_p}", flush=True)
 
 
 if __name__ == "__main__":
