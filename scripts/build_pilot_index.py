@@ -40,7 +40,7 @@ def main():
         "",
         f"This live **Naiad** instance holds **{total_pages:,} pages**, **{total_links:,} links**, and **{total_tags:,} tags** ({db_mb:.2f} MB SQLite) imported strictly from **{len(bench['pilot_wikis'])} already-archived dumps** across multiple wiki formats — zero live wiki scraping.",
         "",
-        "Use the subwiki hubs below (structured using `FORMAT.md` `X` + `X/Contents` hierarchy, global `t:NAME` tags, and `> [!infobox]` callouts), or try live full-text search via `/search?q=...` or `/recent`.",
+        "Use the subwiki hubs below (structured using `FORMAT.md` `X` + `X/Contents` hierarchy, global `t:NAME` tags, and `> [!infobox]` callouts), or try live full-text search via `/s/search?q=...` or `/s/recent`.",
         "",
         f"## Imported Subwikis ({len(bench['pilot_wikis'])} Archetypes)",
         "",
@@ -57,6 +57,7 @@ def main():
         name = w["name"]
         arch = w["archetype"]
         lic = w["license"]
+        lang = w.get("language", "")
         st = w.get("stats", {})
 
         rows = con.execute(
@@ -88,6 +89,7 @@ def main():
             f"title: {name}",
             f"license: {lic}",
             "kind: published",
+            *([f"language: {lang}"] if lang else []),
             f"source: {w.get('archive_url', '')}",
             f"tags: [pilot, subwiki, {arch}]",
             "---",

@@ -148,6 +148,8 @@ def main():
     ap.add_argument("--bench", required=True, help="Path to benchmark JSON report")
     ap.add_argument("--manifest", required=True, help="Path to manifest JSON")
     ap.add_argument("--zst-db", default="", help="Optional path to compressed .db.zst shard")
+    ap.add_argument("--concordance-dir", default="", help="Optional local directory containing concordance_index.parquet & concordance_stats.json")
+    ap.add_argument("--cold-packs-dir", default="", help="Optional local directory containing Naiad NPK1 shard-*.npk + manifest.json")
     ap.add_argument("--catalog-dir", default="data", help="Local wiki-catalog data/ directory for metadata snapshots")
     ap.add_argument("--private", action="store_true", help="Create repo as private if new")
     args = ap.parse_args()
@@ -195,6 +197,34 @@ def main():
             commit_message=f"Upload prebuilt Naiad SQLite shard {zst_rel}",
         )
         print(f"Uploaded {zst_rel}", flush=True)
+
+    # 3b. Upload Concordance topic index (for Newpedia v.0 on-the-fly compilation)
+    if args.concordance_dir and Path(args.concordance_dir).exists():
+        cdir = Path(args.concordance_dir)
+        for fname in ("concordance_index.parquet", "concordance_stats.json"):
+            fp = cdir / fname
+            if fp.exists():
+                repo_p = f"concordance/{args.pack_name}/{fname}"
+                api.upload_file(
+                    path_or_fileobj=str(fp),
+                    path_in_repo=repo_p,
+                    repo_id=args.repo_id,
+                    repo_type="dataset",
+                    commit_message=f"Upload {repo_p}",
+                )
+                print(f"Uploaded {repo_p}", flush=True)
+
+    # 3c. Upload Naiad NPK1 cold packs (HTTP Range mountable via `naiad -cold https://huggingface.co/...`)
+    if args.cold_packs_dir and Path(args.cold_packs_dir).exists():
+        api.upload_folder(
+            folder_path=args.cold_packs_dir,
+            path_in_repo=f"cold-packs/{args.pack_name}",
+            repo_id=args.repo_id,
+            repo_type="dataset",
+            allow_patterns=["*.npk", "manifest.json"],
+            commit_message=f"Upload {args.pack_name} Naiad NPK1 cold packs",
+        )
+        print(f"Uploaded cold packs -> cold-packs/{args.pack_name}/", flush=True)
 
     # 4. Upload catalog metadata + manifest + benchmark JSONs
     cat_dir = Path(args.catalog_dir)
