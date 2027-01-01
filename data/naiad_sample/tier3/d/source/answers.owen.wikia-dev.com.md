@@ -28,9 +28,9 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-clean]
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **5/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `malware_risk:http_892_hijack_or_dead`
+- Risk+Noise signals: `malware_risk:http_992_hijack_or_dead`
 - Endangered: **50/100** (`high`), Rescue priority: **295.79**
-- Endangered factors: `http_892_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Endangered factors: `http_992_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

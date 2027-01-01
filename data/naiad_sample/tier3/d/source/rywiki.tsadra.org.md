@@ -4,7 +4,7 @@ source: https://rywiki.tsadra.org/index.php/Main_Page
 license: Unknown
 copy: no
 language: en
-tags: [tier-3, farm-independent, engine-mediawiki, risk-caution, lang-en]
+tags: [tier-3, farm-independent, engine-mediawiki, risk-clean, lang-en]
 ---
 # Rangjung Yeshe Wiki - Dharma Dictionary
 
@@ -18,8 +18,8 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-caution, lang-en]
 > good_pages: 461,902
 > total_pages: 1,074,122
 > files: 1,155
-> risk_noise: caution (20/100, risk_noise_eval_v0.1.0)
-> endangered: high (50/100, rescue_priority=283.23)
+> risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
+> endangered: elevated (40/100, rescue_priority=226.58)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
@@ -28,10 +28,9 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-caution, lang-en]
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
 
 ## Risk + Noise & Endangered Status
-- Risk+Noise: **20/100** (`caution`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `malware_risk:http_894_hijack_or_dead`
-- Endangered: **50/100** (`high`), Rescue priority: **283.23**
-- Endangered factors: `http_894_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
+- Endangered: **40/100** (`elevated`), Rescue priority: **226.58**
+- Endangered factors: `http_403_bot_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

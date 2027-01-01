@@ -27,6 +27,7 @@ Simplified Chinese collaborative encyclopedia
 
 ## Known Sources & Mirrors
 - **live_web**: [Live website](https://baike.sogou.com/) (`html`)
+- **registry_ref**: [Wikidata Q11078338](https://www.wikidata.org/wiki/Q11078338) (`sparql`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

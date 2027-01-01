@@ -21,7 +21,7 @@ How-to guides & instructional manuals across 19+ languages
 > total_pages: 14,512,853
 > files: 5,638,025
 > risk_noise: caution (20/100, risk_noise_eval_v0.1.0)
-> endangered: elevated (33/100, rescue_priority=178.78)
+> endangered: elevated (43/100, rescue_priority=232.95)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
@@ -30,13 +30,15 @@ How-to guides & instructional manuals across 19+ languages
 - **hf_dataset**: [b-mc2/wikihow_lists](https://huggingface.co/datasets/b-mc2/wikihow_lists) (`csv`)
 - **live_web**: [Live website](https://www.wikihow.com/Main-Page) (`html`)
 - **registry_ref**: [mediawiki-projects-list (standalone)](https://github.com/Markus-Rost/mediawiki-projects-list) (`json`)
+- **registry_ref**: [Meta Interwiki Map (wikihow:)](https://meta.wikimedia.org/wiki/Interwiki_map) (`html`)
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
+- **registry_ref**: [Wikidata Q306527](https://www.wikidata.org/wiki/Q306527) (`sparql`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **20/100** (`caution`, evaluator `risk_noise_eval_v0.1.0`)
 - Risk+Noise signals: `spam:extreme_non_article_page_ratio`, `quality:under_5pct_content_pages`
-- Endangered: **33/100** (`elevated`), Rescue priority: **178.78**
-- Endangered factors: `eol_mediawiki_1.33`, `self_hosted_single_operator_risk`
+- Endangered: **43/100** (`elevated`), Rescue priority: **232.95**
+- Endangered factors: `http_403_bot_blocked`, `eol_mediawiki_1.33`, `self_hosted_single_operator_risk`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

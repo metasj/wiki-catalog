@@ -30,9 +30,9 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-noisy, lang-en]
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **52/100** (`noisy`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `stale:eol_mw_1.16_spam_window`, `malware_risk:http_894_hijack_or_dead`, `malware_risk:insecure_http_eol_mw`, `quality:high_stub_ratio`
+- Risk+Noise signals: `stale:eol_mw_1.16_spam_window`, `malware_risk:http_500_hijack_or_dead`, `malware_risk:insecure_http_eol_mw`, `quality:high_stub_ratio`
 - Endangered: **75/100** (`critical`), Rescue priority: **430.55**
-- Endangered factors: `http_894_unstable_or_blocked`, `eol_mediawiki_1.16`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Endangered factors: `http_500_unstable_or_blocked`, `eol_mediawiki_1.16`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

@@ -7,6 +7,8 @@ tags: [tier-2, farm-independent, engine-mediawiki, risk-clean, lang-en]
 ---
 # Minecraft Wiki
 
+Minecraft is a sandbox construction video game.
+
 > [!infobox] Minecraft Wiki
 > wiki_id: minecraft.wiki
 > tier: 2
@@ -14,12 +16,12 @@ tags: [tier-2, farm-independent, engine-mediawiki, risk-clean, lang-en]
 > engine: MediaWiki 1.47.1
 > farm: independent
 > license: CC-BY-NC-SA-3.0 (verified_api)
-> good_pages: 18,897
-> total_pages: 335,324
-> files: 183,679
+> good_pages: 18,912
+> total_pages: 335,822
+> files: 183,918
 > risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
-> endangered: elevated (30/100, rescue_priority=128.29)
-> engagement_mode: mediawiki_api_polite
+> endangered: low (8/100, rescue_priority=34.21)
+> engagement_mode: kiwix_zim
 
 ## Known Sources & Mirrors
 - **api_mediawiki**: [MediaWiki Action API](https://minecraft.wiki/) (`api_json`)
@@ -34,20 +36,24 @@ tags: [tier-2, farm-independent, engine-mediawiki, risk-clean, lang-en]
 - **fork_origin**: [Superseded origin: Minecraft Bedrock Fandom Wiki](https://minecraftbedrock-archive.fandom.com) (`html`)
 - **fork_origin**: [Superseded origin: Minecraft Dungeons Fandom Wiki](https://minecraftdungeons-archive.fandom.com) (`html`)
 - **fork_origin**: [Superseded origin: Minecraft Dungeons Fextralife Wiki](https://minecraftdungeons.wiki.fextralife.com) (`html`)
+- **ia_wikiteam**: [IA WikiTeam dump (wiki-minecraft.wiki-20230924)](https://archive.org/details/wiki-minecraft.wiki-20230924) (`xml_zst`)
+- **ia_wikiteam**: [IA WikiTeam dump (wiki-minecraft.wiki-20260703)](https://archive.org/details/wiki-minecraft.wiki-20260703) (`xml_zst`)
+- **kiwix_zim**: [Kiwix ZIM: minecraft.wiki_en_all](https://lb.download.kiwix.org/zim/other/minecraft.wiki_en_all_full_2026-11.zim) (`zim`) — 2026-11-19
 - **live_web**: [Live website](https://minecraft.wiki/) (`html`)
+- **registry_ref**: [enwiki list](https://en.wikipedia.org/wiki/List_of_online_encyclopedias) (`html`)
 - **registry_ref**: [Indie Wiki Buddy (en-minecraft)](https://github.com/IndieWikiBuddy/indie-wiki-buddy-data) (`json`)
 - **registry_ref**: [mediawiki-projects-list (standalone)](https://github.com/Markus-Rost/mediawiki-projects-list) (`json`)
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
-- Endangered: **30/100** (`elevated`), Rescue priority: **128.29**
-- Endangered factors: `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Endangered: **8/100** (`low`), Rescue priority: **34.21**
+- Endangered factors: `self_hosted_single_operator_risk`
 
 ## Healthiest Engagement Policy
-- Preferred channel: `mediawiki_api_polite`
+- Preferred channel: `kiwix_zim`
 - Recommended rate limit: `0.5 req/s` with `maxlag=5`
 
 ## Future Public Domain / Cultural Snapshot Readiness
-- Cultural snapshot coverage: `unknown`
+- Cultural snapshot coverage: `full_dump`
 - Integration readiness: `drop_in_mediawiki_xml`

@@ -18,7 +18,7 @@ tags: [tier-2, farm-uncyclomedia, engine-mediawiki, risk-clean, lang-pt-br]
 > total_pages: 571,786
 > files: 225,094
 > risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
-> endangered: elevated (42/100, rescue_priority=203.54)
+> endangered: low (22/100, rescue_priority=106.62)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
@@ -28,9 +28,8 @@ tags: [tier-2, farm-uncyclomedia, engine-mediawiki, risk-clean, lang-pt-br]
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `malware_risk:http_894_unreachable`
-- Endangered: **42/100** (`elevated`), Rescue priority: **203.54**
-- Endangered factors: `http_894_unstable_or_blocked`, `no_known_public_dump_linked`
+- Endangered: **22/100** (`low`), Rescue priority: **106.62**
+- Endangered factors: `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

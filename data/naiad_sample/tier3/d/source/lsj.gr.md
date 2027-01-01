@@ -4,7 +4,8 @@ source: https://lsj.gr/wiki/Main_Page
 license: Unknown
 copy: no
 language: en
-tags: [tier-3, farm-independent, engine-mediawiki, risk-caution, lang-en]
+qid: Q116960027
+tags: [tier-3, farm-independent, engine-mediawiki, risk-clean, lang-en]
 ---
 # LSJ
 
@@ -18,20 +19,20 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-caution, lang-en]
 > good_pages: 733,229
 > total_pages: 1,049,423
 > files: 1,045
-> risk_noise: caution (20/100, risk_noise_eval_v0.1.0)
-> endangered: high (50/100, rescue_priority=293.26)
+> risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
+> endangered: elevated (40/100, rescue_priority=234.61)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
 - **api_mediawiki**: [MediaWiki Action API](https://lsj.gr/api.php) (`api_json`)
 - **live_web**: [Live website](https://lsj.gr/wiki/Main_Page) (`html`)
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
+- **registry_ref**: [Wikidata Q116960027](https://www.wikidata.org/wiki/Q116960027) (`sparql`)
 
 ## Risk + Noise & Endangered Status
-- Risk+Noise: **20/100** (`caution`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `malware_risk:http_894_hijack_or_dead`
-- Endangered: **50/100** (`high`), Rescue priority: **293.26**
-- Endangered factors: `http_894_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
+- Endangered: **40/100** (`elevated`), Rescue priority: **234.61**
+- Endangered factors: `http_403_bot_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

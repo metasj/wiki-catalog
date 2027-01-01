@@ -15,8 +15,8 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-clean, lang-zh-cn]
 > engine: MediaWiki 1.35.3
 > farm: independent
 > license: Unknown (unknown)
-> good_pages: 2,097,322
-> total_pages: 5,660,032
+> good_pages: 2,097,315
+> total_pages: 5,660,571
 > files: 620
 > risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
 > endangered: elevated (42/100, rescue_priority=265.51)

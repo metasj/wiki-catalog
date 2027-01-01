@@ -14,8 +14,8 @@ tags: [tier-1, farm-wikimedia, engine-mediawiki, risk-clean, lang-tr]
 > engine: MediaWiki 1.48.0-wmf.9
 > farm: wikimedia
 > license: CC-BY-SA-4.0 (verified_api)
-> good_pages: 2,369,081
-> total_pages: 2,492,103
+> good_pages: 2,459,777
+> total_pages: 2,582,920
 > files: 1
 > risk_noise: clean (15/100, risk_noise_eval_v0.1.0)
 > endangered: low (0/100, rescue_priority=0.0)

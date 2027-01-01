@@ -27,6 +27,7 @@ Collaborative book catalog (one web page per book ever published)
 ## Known Sources & Mirrors
 - **live_web**: [Live website](https://openlibrary.org/) (`html`)
 - **official_dump**: [Open Library monthly bulk JSONL dumps](https://openlibrary.org/developers/dumps) (`jsonl_gz`)
+- **registry_ref**: [Meta Interwiki Map (openlibrary:)](https://meta.wikimedia.org/wiki/Interwiki_map) (`html`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

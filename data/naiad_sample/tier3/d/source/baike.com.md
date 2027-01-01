@@ -28,6 +28,7 @@ Simplified Chinese collaborative encyclopedia
 ## Known Sources & Mirrors
 - **cultural_snapshot**: [Wayback Machine snapshots](https://web.archive.org/web/*/https://www.baike.com/*) (`warc`)
 - **live_web**: [Live website](https://www.baike.com/) (`html`)
+- **registry_ref**: [Wikidata Q1203487](https://www.wikidata.org/wiki/Q1203487) (`sparql`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

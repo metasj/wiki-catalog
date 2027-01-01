@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:38:04Z",
+  "generated_at": "2027-01-01T19:20:09Z",
   "upstream_registries": {
     "wikistats_wikipedias": 364,
     "wikistats_wiktionaries": 198,
@@ -10,7 +10,7 @@
     "wikistats_wikivoyage": 28,
     "wikistats_wikiversity": 18,
     "wikistats_wmspecials": 84,
-    "wikistats_miraheze": 32526,
+    "wikistats_miraheze": 32818,
     "wikistats_wikia": 49326,
     "wikistats_mediawikis": 12017,
     "wikistats_editthis": 1328,
@@ -37,92 +37,100 @@
     "ia_skywiki_added": 71,
     "indie_wiki_buddy": 880,
     "mediawiki_projects_list": 279,
-    "wikibase_cloud": 1591,
+    "wikibase_cloud": 1590,
     "kiwix_opds_total": 3706,
     "kiwix_opds_matched": 1325,
     "curated_projects": 34,
-    "shoutwiki_siteinfo_verified": 141
+    "shoutwiki_siteinfo_verified": 141,
+    "discovery_pass12_wikidata_multilingual_kiwix.json_new": 1622,
+    "discovery_pass12_wikidata_multilingual_kiwix.json_enriched": 320,
+    "discovery_pass3_commoncrawl_engines.json_new": 1692,
+    "discovery_pass3_commoncrawl_engines.json_enriched": 863,
+    "discovery_pass4_github_wikis_gardens.json_new": 72,
+    "discovery_pass4_github_wikis_gardens.json_enriched": 0,
+    "discovery_pass5_eastasian_civic_expert_farms.json_new": 1775,
+    "discovery_pass5_eastasian_civic_expert_farms.json_enriched": 38
   },
   "risk_noise_eval": {
     "eval_version": "risk_noise_eval_v0.1.0",
     "suppress_threshold": 55,
-    "eval_runtime_ms": 6276.6,
+    "eval_runtime_ms": 7233.8,
     "level_counts": {
-      "clean": 44142,
-      "caution": 37675,
-      "noisy": 18656,
-      "suppressed": 15553
+      "clean": 49517,
+      "caution": 37665,
+      "noisy": 18673,
+      "suppressed": 15623
     },
     "by_tier": {
       "tier1": {
-        "default_listed": 84764,
-        "suppressed": 12562
+        "default_listed": 87511,
+        "suppressed": 12606
       },
       "tier2": {
-        "default_listed": 214,
+        "default_listed": 306,
         "suppressed": 56
       },
       "tier3": {
-        "default_listed": 15495,
-        "suppressed": 2935
+        "default_listed": 18038,
+        "suppressed": 2961
       }
     },
     "top_signals": {
-      "editors:zero_active": 61504,
-      "small:tiny_lt_50_pages": 37043,
-      "malware_risk:http_404_unreachable": 31035,
-      "small:micro_lt_10_pages": 18548,
-      "small:unpolled_farm_stub": 18344,
-      "editors:very_few_active": 17829,
-      "quality:under_5pct_content_pages": 11726,
-      "quality:high_stub_ratio": 9284,
-      "spam:extreme_non_article_page_ratio": 6260,
-      "spam:test_or_gibberish_slug": 4090,
-      "malware_risk:http_992_hijack_or_dead": 3920,
-      "malware_risk:http_410_hijack_or_dead": 3357,
+      "editors:zero_active": 63638,
+      "small:tiny_lt_50_pages": 37157,
+      "malware_risk:http_404_unreachable": 31041,
+      "small:unpolled_farm_stub": 20474,
+      "small:micro_lt_10_pages": 18582,
+      "editors:very_few_active": 17611,
+      "quality:under_5pct_content_pages": 11736,
+      "quality:high_stub_ratio": 9267,
+      "spam:extreme_non_article_page_ratio": 6267,
+      "spam:test_or_gibberish_slug": 4135,
+      "malware_risk:http_410_hijack_or_dead": 3359,
       "stale:legacy_spam_prone_farm_wikkii": 3267,
       "malware_risk:defunct_or_parked_farm_wikkii": 3267,
-      "small:empty_wiki": 3002,
-      "malware_risk:insecure_http_eol_mw": 2725,
-      "malware_risk:http_525_hijack_or_dead": 2663,
+      "malware_risk:http_992_hijack_or_dead": 3015,
+      "small:empty_wiki": 3001,
+      "malware_risk:http_892_hijack_or_dead": 2999,
+      "malware_risk:insecure_http_eol_mw": 2729,
+      "malware_risk:http_525_hijack_or_dead": 2662,
       "stale:legacy_spam_prone_farm_wiki-site": 2659,
       "malware_risk:defunct_or_parked_farm_wiki-site": 2659,
-      "malware_risk:http_892_hijack_or_dead": 2091,
-      "malware_risk:http_894_hijack_or_dead": 1784,
-      "malware_risk:http_410_unreachable": 1649,
-      "stale:eol_mw_1.15_spam_window": 1360,
+      "malware_risk:http_894_hijack_or_dead": 1865,
+      "malware_risk:http_410_unreachable": 1744,
+      "stale:eol_mw_1.15_spam_window": 1361,
       "stale:legacy_spam_prone_farm_editthis": 1350,
-      "spam:high_edits_near_zero_articles": 1137
+      "spam:high_edits_near_zero_articles": 1136
     }
   },
   "shards": {
     "tier1": {
-      "wikis_total": 97326,
-      "default_listed": 84764,
-      "suppressed_longlist": 12562,
-      "sources": 412898,
-      "db_bytes": 244711424
+      "wikis_total": 100117,
+      "default_listed": 87511,
+      "suppressed_longlist": 12606,
+      "sources": 419739,
+      "db_bytes": 249843712
     },
     "tier2": {
-      "wikis_total": 270,
-      "default_listed": 214,
+      "wikis_total": 362,
+      "default_listed": 306,
       "suppressed_longlist": 56,
-      "sources": 1056,
-      "db_bytes": 761856
+      "sources": 1379,
+      "db_bytes": 970752
     },
     "tier3": {
-      "wikis_total": 18430,
-      "default_listed": 15495,
-      "suppressed_longlist": 2935,
-      "sources": 39818,
-      "db_bytes": 37769216
+      "wikis_total": 20999,
+      "default_listed": 18038,
+      "suppressed_longlist": 2961,
+      "sources": 46462,
+      "db_bytes": 43401216
     },
     "catalog_all": {
-      "wikis_total": 116026,
-      "default_listed": 100473,
-      "suppressed_longlist": 15553,
-      "sources": 453772,
-      "db_bytes": 284344320
+      "wikis_total": 121478,
+      "default_listed": 105855,
+      "suppressed_longlist": 15623,
+      "sources": 467580,
+      "db_bytes": 295206912
     }
   },
   "tier1_breakdown_by_farm": {
@@ -130,33 +138,33 @@
       "wikis": 1035,
       "default_listed": 1035,
       "suppressed": 0,
-      "good_pages": 408599623,
-      "total_pages": 727932122,
-      "files_count": 155224195
+      "good_pages": 409278087,
+      "total_pages": 729081086,
+      "files_count": 155526708
     },
     "miraheze": {
-      "wikis": 32539,
-      "default_listed": 29292,
-      "suppressed": 3247,
-      "good_pages": 7022441,
-      "total_pages": 26246632,
-      "files_count": 9253911
+      "wikis": 32826,
+      "default_listed": 29535,
+      "suppressed": 3291,
+      "good_pages": 7008448,
+      "total_pages": 26234638,
+      "files_count": 9274218
     },
     "fandom": {
-      "wikis": 49324,
-      "default_listed": 47434,
+      "wikis": 49322,
+      "default_listed": 47432,
       "suppressed": 1890,
-      "good_pages": 22795803,
-      "total_pages": 209894628,
-      "files_count": 63487840
+      "good_pages": 22769213,
+      "total_pages": 209515612,
+      "files_count": 63250343
     },
     "independent": {
-      "wikis": 377,
-      "default_listed": 372,
+      "wikis": 523,
+      "default_listed": 518,
       "suppressed": 5,
-      "good_pages": 242320499,
-      "total_pages": 264951222,
-      "files_count": 4385628
+      "good_pages": 264103252,
+      "total_pages": 312335608,
+      "files_count": 8369850
     },
     "editthis": {
       "wikis": 1350,
@@ -167,12 +175,12 @@
       "files_count": 18730
     },
     "wikigg": {
-      "wikis": 447,
-      "default_listed": 374,
+      "wikis": 490,
+      "default_listed": 417,
       "suppressed": 73,
-      "good_pages": 579630,
-      "total_pages": 1965746,
-      "files_count": 898003
+      "good_pages": 580903,
+      "total_pages": 1970982,
+      "files_count": 901639
     },
     "uncyclomedia": {
       "wikis": 19,
@@ -210,9 +218,9 @@
       "wikis": 9,
       "default_listed": 9,
       "suppressed": 0,
-      "good_pages": 14698,
-      "total_pages": 37916,
-      "files_count": 4009
+      "good_pages": 14702,
+      "total_pages": 37918,
+      "files_count": 4008
     },
     "sourceforge": {
       "wikis": 3,
@@ -247,8 +255,8 @@
       "files_count": 0
     },
     "wikidot": {
-      "wikis": 1,
-      "default_listed": 1,
+      "wikis": 14,
+      "default_listed": 14,
       "suppressed": 0,
       "good_pages": 17000,
       "total_pages": 40000,
@@ -287,16 +295,16 @@
       "files_count": 0
     },
     "wikibase_cloud": {
-      "wikis": 1591,
-      "default_listed": 1591,
+      "wikis": 1590,
+      "default_listed": 1590,
       "suppressed": 0,
-      "good_pages": 10748759,
-      "total_pages": 10748759,
+      "good_pages": 10754837,
+      "total_pages": 10754837,
       "files_count": 0
     },
     "stackexchange": {
-      "wikis": 1,
-      "default_listed": 1,
+      "wikis": 182,
+      "default_listed": 182,
       "suppressed": 0,
       "good_pages": 25000000,
       "total_pages": 60000000,
@@ -333,63 +341,225 @@
       "good_pages": 5000000,
       "total_pages": 15000000,
       "files_count": 0
+    },
+    "devdocs": {
+      "wikis": 243,
+      "default_listed": 243,
+      "suppressed": 0,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "freecodecamp": {
+      "wikis": 1,
+      "default_listed": 1,
+      "suppressed": 0,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "phet": {
+      "wikis": 1,
+      "default_listed": 1,
+      "suppressed": 0,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "oer": {
+      "wikis": 1,
+      "default_listed": 1,
+      "suppressed": 0,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "vikidia": {
+      "wikis": 6,
+      "default_listed": 6,
+      "suppressed": 0,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "scratchwiki": {
+      "wikis": 1,
+      "default_listed": 1,
+      "suppressed": 0,
+      "good_pages": 0,
+      "total_pages": 0,
+      "files_count": 0
+    },
+    "kiwix_zim": {
+      "wikis": 2,
+      "default_listed": 2,
+      "suppressed": 0,
+      "good_pages": 51000,
+      "total_pages": 71399,
+      "files_count": 0
+    },
+    "liquipedia": {
+      "wikis": 46,
+      "default_listed": 46,
+      "suppressed": 0,
+      "good_pages": 419200,
+      "total_pages": 1048000,
+      "files_count": 0
+    },
+    "huijiwiki": {
+      "wikis": 2,
+      "default_listed": 2,
+      "suppressed": 0,
+      "good_pages": 5000,
+      "total_pages": 7000,
+      "files_count": 0
+    },
+    "digital_garden": {
+      "wikis": 8,
+      "default_listed": 8,
+      "suppressed": 0,
+      "good_pages": 151784,
+      "total_pages": 182141,
+      "files_count": 0
+    },
+    "github_wiki": {
+      "wikis": 12,
+      "default_listed": 12,
+      "suppressed": 0,
+      "good_pages": 365908,
+      "total_pages": 439089,
+      "files_count": 0
+    },
+    "github_cc": {
+      "wikis": 43,
+      "default_listed": 43,
+      "suppressed": 0,
+      "good_pages": 2864224,
+      "total_pages": 3437270,
+      "files_count": 0
+    },
+    "wikimedia_incubator": {
+      "wikis": 255,
+      "default_listed": 255,
+      "suppressed": 0,
+      "good_pages": 43184,
+      "total_pages": 43184,
+      "files_count": 0
+    },
+    "localwiki": {
+      "wikis": 1500,
+      "default_listed": 1500,
+      "suppressed": 0,
+      "good_pages": 75000,
+      "total_pages": 120000,
+      "files_count": 0
+    },
+    "zum": {
+      "wikis": 1,
+      "default_listed": 1,
+      "suppressed": 0,
+      "good_pages": 15000,
+      "total_pages": 21000,
+      "files_count": 0
+    },
+    "oer_india": {
+      "wikis": 2,
+      "default_listed": 2,
+      "suppressed": 0,
+      "good_pages": 21632,
+      "total_pages": 30284,
+      "files_count": 0
     }
   },
   "tier1_totals": {
-    "wikis": 97326,
-    "default_listed": 84764,
-    "suppressed_longlist": 12562,
-    "good_pages": 902369994,
-    "total_pages": 1514519632,
-    "files_count": 233578376,
-    "edits": 9583758531,
-    "excluding_superseded_fandom_good_pages": 900604757
+    "wikis": 100117,
+    "default_listed": 87511,
+    "suppressed_longlist": 12606,
+    "good_pages": 928809915,
+    "total_pages": 1568072655,
+    "files_count": 237651556,
+    "edits": 9651692522,
+    "excluding_superseded_fandom_good_pages": 926502622
   },
   "top_endangered_tier1": [
     {
-      "wiki_id": "lietuvai.lt",
-      "name": "Enciklopedija Lietuvai ir Pasauliui (ELIP)",
+      "wiki_id": "pathfinderwiki.com",
+      "name": "PathfinderWiki",
       "farm": "independent",
-      "good_pages": 21355826,
-      "endangered_score": 50,
-      "endangered_level": "high",
-      "rescue_priority": 366.48,
+      "good_pages": 18197,
+      "endangered_score": 77,
+      "endangered_level": "critical",
+      "rescue_priority": 328.02,
+      "risk_noise_score": 5,
+      "reasons": [
+        "http_404_gone",
+        "aging_mediawiki_1.35",
+        "self_hosted_single_operator_risk",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "potsdam-wiki.de",
+      "name": "PotsdamWiki",
+      "farm": "independent",
+      "good_pages": 1853,
+      "endangered_score": 100,
+      "endangered_level": "critical",
+      "rescue_priority": 326.81,
       "risk_noise_score": 20,
       "reasons": [
-        "http_892_unstable_or_blocked",
+        "http_404_gone",
+        "eol_mediawiki_1.31",
+        "self_hosted_single_operator_risk",
+        "single_admin_bus_factor",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "wiki.lspace.org",
+      "name": "Discworld & Terry Pratchett Wiki",
+      "farm": "independent",
+      "good_pages": 4158,
+      "endangered_score": 90,
+      "endangered_level": "critical",
+      "rescue_priority": 325.71,
+      "risk_noise_score": 20,
+      "reasons": [
+        "http_404_gone",
+        "eol_mediawiki_1.29",
         "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
     },
     {
-      "wiki_id": "wiki.wizard101central.com",
-      "name": "Wizard101 Wiki",
+      "wiki_id": "enciclopedia.us.es",
+      "name": "Enciclopedia",
       "farm": "independent",
-      "good_pages": 67054,
-      "endangered_score": 75,
+      "good_pages": 54000,
+      "endangered_score": 67,
       "endangered_level": "critical",
-      "rescue_priority": 361.98,
-      "risk_noise_score": 5,
+      "rescue_priority": 317.07,
+      "risk_noise_score": 27,
       "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.28",
-        "self_hosted_single_operator_risk",
+        "http_992_unstable_or_blocked",
+        "eol_mediawiki_1.27",
         "no_known_public_dump_linked"
       ]
     },
     {
-      "wiki_id": "segaretro.org",
-      "name": "Sega Retro",
+      "wiki_id": "exotica.org.uk",
+      "name": "ExoticA",
       "farm": "independent",
-      "good_pages": 52039,
-      "endangered_score": 75,
+      "good_pages": 9577,
+      "endangered_score": 77,
       "endangered_level": "critical",
-      "rescue_priority": 353.73,
-      "risk_noise_score": 5,
+      "rescue_priority": 306.56,
+      "risk_noise_score": 46,
       "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.33",
+        "http_991_unstable_or_blocked",
+        "aging_mediawiki_1.35",
         "self_hosted_single_operator_risk",
+        "zero_active_users_high_content",
         "no_known_public_dump_linked"
       ]
     },
@@ -398,124 +568,47 @@
       "name": "Warhammer 40k - Lexicanum",
       "farm": "independent",
       "good_pages": 50348,
-      "endangered_score": 75,
+      "endangered_score": 65,
       "endangered_level": "critical",
-      "rescue_priority": 352.65,
-      "risk_noise_score": 5,
+      "rescue_priority": 305.63,
+      "risk_noise_score": 0,
       "reasons": [
-        "http_894_unstable_or_blocked",
+        "http_403_bot_blocked",
         "eol_mediawiki_1.30",
         "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
     },
     {
-      "wiki_id": "wikiapiary.com",
-      "name": "WikiApiary",
+      "wiki_id": "scworlds.net",
+      "name": "SCross",
       "farm": "independent",
-      "good_pages": 1065462,
-      "endangered_score": 50,
-      "endangered_level": "high",
-      "rescue_priority": 301.38,
-      "risk_noise_score": 20,
+      "good_pages": 2242,
+      "endangered_score": 90,
+      "endangered_level": "critical",
+      "rescue_priority": 301.57,
+      "risk_noise_score": 52,
       "reasons": [
-        "http_894_unstable_or_blocked",
+        "http_404_gone",
+        "eol_mediawiki_1.14",
         "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
     },
     {
-      "wiki_id": "wiki.web.ru",
-      "name": "wiki.web.ru",
+      "wiki_id": "2008.igem.org",
+      "name": "2008.igem.org",
       "farm": "independent",
-      "good_pages": 10392,
-      "endangered_score": 75,
+      "good_pages": 3096,
+      "endangered_score": 80,
       "endangered_level": "critical",
-      "rescue_priority": 301.26,
-      "risk_noise_score": 27,
+      "rescue_priority": 279.28,
+      "risk_noise_score": 46,
       "reasons": [
-        "http_892_unstable_or_blocked",
-        "eol_mediawiki_1.15",
+        "http_403_bot_blocked",
+        "eol_mediawiki_1.16",
         "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "wiki.laptop.org",
-      "name": "OLPC",
-      "farm": "independent",
-      "good_pages": 9910,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 299.71,
-      "risk_noise_score": 37,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.15",
-        "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "wh40k-fr.lexicanum.com",
-      "name": "Warhammer 40k - Lexicanum",
-      "farm": "independent",
-      "good_pages": 7009,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 288.43,
-      "risk_noise_score": 20,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.30",
-        "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "fairytail.wiki",
-      "name": "Fairy Tail Wiki",
-      "farm": "miraheze",
-      "good_pages": 183173,
-      "endangered_score": 53,
-      "endangered_level": "high",
-      "rescue_priority": 278.93,
-      "risk_noise_score": 24,
-      "reasons": [
-        "http_892_unstable_or_blocked",
-        "miraheze_dormancy_deletion_risk",
-        "zero_active_users_high_content"
-      ]
-    },
-    {
-      "wiki_id": "wiki.lspace.org",
-      "name": "Discworld & Terry Pratchett Wiki",
-      "farm": "independent",
-      "good_pages": 4158,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 271.42,
-      "risk_noise_score": 20,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.29",
-        "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "wikimoon.org",
-      "name": "WikiMoon",
-      "farm": "independent",
-      "good_pages": 4004,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 270.2,
-      "risk_noise_score": 20,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.30",
-        "self_hosted_single_operator_risk",
+        "zero_active_users_high_content",
         "no_known_public_dump_linked"
       ]
     },
@@ -535,115 +628,47 @@
       ]
     },
     {
-      "wiki_id": "pikminfanon.com",
-      "name": "Pikmin Fanon",
+      "wiki_id": "wiki.wizard101central.com",
+      "name": "Wizard101 Wiki",
       "farm": "independent",
-      "good_pages": 3503,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 265.84,
-      "risk_noise_score": 42,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.23",
-        "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "wiki.hard-light.net",
-      "name": "FreeSpace Wiki",
-      "farm": "independent",
-      "good_pages": 3356,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 264.45,
-      "risk_noise_score": 20,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.31",
-        "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "pathfinderwiki.com",
-      "name": "PathfinderWiki",
-      "farm": "independent",
-      "good_pages": 18197,
-      "endangered_score": 62,
+      "good_pages": 67054,
+      "endangered_score": 55,
       "endangered_level": "high",
-      "rescue_priority": 264.12,
-      "risk_noise_score": 5,
+      "rescue_priority": 265.45,
+      "risk_noise_score": 0,
       "reasons": [
-        "http_894_unstable_or_blocked",
-        "aging_mediawiki_1.35",
+        "eol_mediawiki_1.28",
         "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
     },
     {
-      "wiki_id": "ardapedia.herr-der-ringe-film.de",
-      "name": "Ardapedia",
+      "wiki_id": "tatoeba.org",
+      "name": "Tatoeba Collaborative Sentences Corpus",
       "farm": "independent",
-      "good_pages": 3300,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 263.9,
-      "risk_noise_score": 52,
+      "good_pages": 12000000,
+      "endangered_score": 37,
+      "endangered_level": "elevated",
+      "rescue_priority": 261.93,
+      "risk_noise_score": 0,
       "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.16",
-        "self_hosted_single_operator_risk",
+        "zero_active_users_high_content",
         "no_known_public_dump_linked"
       ]
     },
     {
-      "wiki_id": "wiki.seaknature.org",
-      "name": "Natural History of Southeast Alaska",
+      "wiki_id": "openwetware.org",
+      "name": "OpenWetWare",
       "farm": "independent",
-      "good_pages": 3115,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 262.02,
-      "risk_noise_score": 52,
+      "good_pages": 28805,
+      "endangered_score": 58,
+      "endangered_level": "archived_only",
+      "rescue_priority": 258.65,
+      "risk_noise_score": 34,
       "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.22",
+        "http_404_gone",
         "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "encyclopediaofmath.org",
-      "name": "Encyclopedia of Mathematics",
-      "farm": "independent",
-      "good_pages": 16234,
-      "endangered_score": 62,
-      "endangered_level": "high",
-      "rescue_priority": 261.05,
-      "risk_noise_score": 20,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "aging_mediawiki_1.35",
-        "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
-      ]
-    },
-    {
-      "wiki_id": "2009.igem.org",
-      "name": "2009.igem.org",
-      "farm": "independent",
-      "good_pages": 2964,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 260.4,
-      "risk_noise_score": 52,
-      "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.16",
-        "self_hosted_single_operator_risk",
-        "no_known_public_dump_linked"
+        "zero_active_users_high_content"
       ]
     },
     {
@@ -659,6 +684,37 @@
         "http_892_unstable_or_blocked",
         "miraheze_dormancy_deletion_risk",
         "zero_active_users_high_content"
+      ]
+    },
+    {
+      "wiki_id": "huijiwiki.com",
+      "name": "Huiji wiki",
+      "farm": "independent",
+      "good_pages": 500000,
+      "endangered_score": 45,
+      "endangered_level": "high",
+      "rescue_priority": 256.45,
+      "risk_noise_score": 14,
+      "reasons": [
+        "self_hosted_single_operator_risk",
+        "zero_active_users_high_content",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "wiki.cardhuntria.com",
+      "name": "Card Hunter Wiki",
+      "farm": "independent",
+      "good_pages": 4428,
+      "endangered_score": 70,
+      "endangered_level": "critical",
+      "rescue_priority": 255.24,
+      "risk_noise_score": 46,
+      "reasons": [
+        "eol_mediawiki_1.19",
+        "self_hosted_single_operator_risk",
+        "zero_active_users_high_content",
+        "no_known_public_dump_linked"
       ]
     },
     {
@@ -680,7 +736,7 @@
       "wiki_id": "dnd-wiki.org",
       "name": "D&D Homebrew Wiki",
       "farm": "independent",
-      "good_pages": 39032,
+      "good_pages": 39041,
       "endangered_score": 55,
       "endangered_level": "high",
       "rescue_priority": 252.53,
@@ -707,33 +763,106 @@
       ]
     },
     {
-      "wiki_id": "scworlds.net",
-      "name": "SCross",
+      "wiki_id": "letopisi.org",
+      "name": "Letopisi.ru",
       "farm": "independent",
-      "good_pages": 2242,
-      "endangered_score": 75,
-      "endangered_level": "critical",
-      "rescue_priority": 251.31,
+      "good_pages": 54368,
+      "endangered_score": 53,
+      "endangered_level": "high",
+      "rescue_priority": 250.97,
       "risk_noise_score": 52,
       "reasons": [
-        "http_894_unstable_or_blocked",
-        "eol_mediawiki_1.14",
+        "http_991_unstable_or_blocked",
+        "eol_mediawiki_1.19",
+        "self_hosted_single_operator_risk"
+      ]
+    },
+    {
+      "wiki_id": "segaretro.org",
+      "name": "Sega Retro",
+      "farm": "independent",
+      "good_pages": 52039,
+      "endangered_score": 53,
+      "endangered_level": "high",
+      "rescue_priority": 249.97,
+      "risk_noise_score": 5,
+      "reasons": [
+        "http_991_unstable_or_blocked",
+        "eol_mediawiki_1.33",
+        "self_hosted_single_operator_risk"
+      ]
+    },
+    {
+      "wiki_id": "wh40k-fr.lexicanum.com",
+      "name": "Warhammer 40k - Lexicanum",
+      "farm": "independent",
+      "good_pages": 7009,
+      "endangered_score": 65,
+      "endangered_level": "critical",
+      "rescue_priority": 249.97,
+      "risk_noise_score": 0,
+      "reasons": [
+        "http_403_bot_blocked",
+        "eol_mediawiki_1.30",
         "self_hosted_single_operator_risk",
         "no_known_public_dump_linked"
       ]
     },
     {
-      "wiki_id": "tfwiki.net",
-      "name": "Transformers Wiki",
-      "farm": "independent",
-      "good_pages": 33360,
-      "endangered_score": 55,
-      "endangered_level": "high",
-      "rescue_priority": 248.78,
-      "risk_noise_score": 7,
+      "wiki_id": "github.com/wikis",
+      "name": "GitHub Public Repository Wikis (Farm)",
+      "farm": "github",
+      "good_pages": 5000000,
+      "endangered_score": 37,
+      "endangered_level": "elevated",
+      "rescue_priority": 247.86,
+      "risk_noise_score": 0,
       "reasons": [
-        "eol_mediawiki_1.19",
-        "self_hosted_single_operator_risk",
+        "zero_active_users_high_content",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "imslp.org",
+      "name": "IMSLP",
+      "farm": "independent",
+      "good_pages": 259758,
+      "endangered_score": 45,
+      "endangered_level": "high",
+      "rescue_priority": 243.66,
+      "risk_noise_score": 27,
+      "reasons": [
+        "http_991_unstable_or_blocked",
+        "eol_mediawiki_1.18"
+      ]
+    },
+    {
+      "wiki_id": "sourceforge.net/p/shareaza/wiki",
+      "name": "shareaza",
+      "farm": "sourceforge",
+      "good_pages": 630,
+      "endangered_score": 87,
+      "endangered_level": "critical",
+      "rescue_priority": 243.6,
+      "risk_noise_score": 46,
+      "reasons": [
+        "eol_mediawiki_1.21",
+        "unstable_or_dead_farm_sourceforge",
+        "zero_active_users_high_content",
+        "no_known_public_dump_linked"
+      ]
+    },
+    {
+      "wiki_id": "world.openfoodfacts.org",
+      "name": "Open Food Facts",
+      "farm": "independent",
+      "good_pages": 3500000,
+      "endangered_score": 37,
+      "endangered_level": "elevated",
+      "rescue_priority": 242.13,
+      "risk_noise_score": 0,
+      "reasons": [
+        "zero_active_users_high_content",
         "no_known_public_dump_linked"
       ]
     }
@@ -828,6 +957,17 @@
       "estimated_pd_year": null
     },
     {
+      "wiki_id": "eksisozluk.com",
+      "name": "Zugang",
+      "kind": "wiki",
+      "license": "Copyrighted",
+      "good_pages": 4000000,
+      "risk_noise_score": 14,
+      "snapshot_status": "unknown",
+      "readiness": "unknown",
+      "estimated_pd_year": null
+    },
+    {
       "wiki_id": "tw.chahaoba.com",
       "name": "Chahaoba",
       "kind": "wiki",
@@ -843,21 +983,21 @@
       "name": "Chahaoba",
       "kind": "wiki",
       "license": "Unknown",
-      "good_pages": 2097322,
+      "good_pages": 2097315,
       "risk_noise_score": 0,
       "snapshot_status": "unknown",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": null
     },
     {
-      "wiki_id": "qiuwenbaike.cn",
-      "name": "\u6c42\u95fb\u767e\u79d1",
-      "kind": "wiki",
+      "wiki_id": "github.com/willwulfken/midjourney-styles-and-keywords-reference",
+      "name": "willwulfken/MidJourney-Styles-and-Keywords-Reference \u2014 A reference containing Styles and Keywords that you can use with MidJo",
+      "kind": "code_wiki_farm",
       "license": "Unknown",
-      "good_pages": 1186604,
-      "risk_noise_score": 5,
-      "snapshot_status": "unknown",
-      "readiness": "drop_in_mediawiki_xml",
+      "good_pages": 2003709,
+      "risk_noise_score": 0,
+      "snapshot_status": "full_dump",
+      "readiness": "git_markdown",
       "estimated_pd_year": null
     },
     {
@@ -866,7 +1006,7 @@
       "kind": "wiki",
       "license": "Unknown",
       "good_pages": 973627,
-      "risk_noise_score": 46,
+      "risk_noise_score": 26,
       "snapshot_status": "unknown",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": null
@@ -877,7 +1017,7 @@
       "kind": "wiki",
       "license": "Unknown",
       "good_pages": 908900,
-      "risk_noise_score": 50,
+      "risk_noise_score": 30,
       "snapshot_status": "unknown",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": null
@@ -921,9 +1061,20 @@
       "kind": "wiki",
       "license": "Unknown",
       "good_pages": 733229,
-      "risk_noise_score": 20,
+      "risk_noise_score": 0,
       "snapshot_status": "unknown",
       "readiness": "drop_in_mediawiki_xml",
+      "estimated_pd_year": null
+    },
+    {
+      "wiki_id": "dic.pixiv.net",
+      "name": "Pixiv Encyclopedia",
+      "kind": "encyclopedia",
+      "license": "Copyrighted",
+      "good_pages": 700000,
+      "risk_noise_score": 0,
+      "snapshot_status": "unknown",
+      "readiness": "unknown",
       "estimated_pd_year": null
     },
     {
@@ -932,10 +1083,21 @@
       "kind": "wiki",
       "license": "Copyrighted",
       "good_pages": 678928,
-      "risk_noise_score": 5,
+      "risk_noise_score": 0,
       "snapshot_status": "wayback_only",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": 2121
+    },
+    {
+      "wiki_id": "dic.nicovideo.jp",
+      "name": "Niconico Pedia",
+      "kind": "encyclopedia",
+      "license": "Copyrighted",
+      "good_pages": 600000,
+      "risk_noise_score": 0,
+      "snapshot_status": "unknown",
+      "readiness": "unknown",
+      "estimated_pd_year": null
     },
     {
       "wiki_id": "warmemorial.us",
@@ -965,7 +1127,7 @@
       "kind": "wiki",
       "license": "Unknown",
       "good_pages": 461902,
-      "risk_noise_score": 20,
+      "risk_noise_score": 0,
       "snapshot_status": "unknown",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": null
@@ -975,42 +1137,9 @@
       "name": "veikkos-archiv",
       "kind": "wiki",
       "license": "Unknown",
-      "good_pages": 454273,
+      "good_pages": 454286,
       "risk_noise_score": 0,
-      "snapshot_status": "unknown",
-      "readiness": "drop_in_mediawiki_xml",
-      "estimated_pd_year": null
-    },
-    {
-      "wiki_id": "omegawiki.org",
-      "name": "OmegaWiki",
-      "kind": "wiki",
-      "license": "Unknown",
-      "good_pages": 424377,
-      "risk_noise_score": 20,
-      "snapshot_status": "unknown",
-      "readiness": "drop_in_mediawiki_xml",
-      "estimated_pd_year": null
-    },
-    {
-      "wiki_id": "kwikpedia.org",
-      "name": "Kwikpedia",
-      "kind": "wiki",
-      "license": "Unknown",
-      "good_pages": 365698,
-      "risk_noise_score": 35,
-      "snapshot_status": "unknown",
-      "readiness": "drop_in_mediawiki_xml",
-      "estimated_pd_year": null
-    },
-    {
-      "wiki_id": "scholarwiki.indiana.edu",
-      "name": "ScholarWiki",
-      "kind": "wiki",
-      "license": "Unknown",
-      "good_pages": 329926,
-      "risk_noise_score": 50,
-      "snapshot_status": "unknown",
+      "snapshot_status": "full_dump",
       "readiness": "drop_in_mediawiki_xml",
       "estimated_pd_year": null
     }

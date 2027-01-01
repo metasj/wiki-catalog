@@ -28,6 +28,7 @@ Collaborative film, TV, cast, and crew database
 ## Known Sources & Mirrors
 - **live_web**: [Live website](https://www.imdb.com/) (`html`)
 - **official_dump**: [IMDb Non-Commercial TSV Datasets (personal/non-commercial only)](https://datasets.imdbws.com/) (`tsv_gz`)
+- **registry_ref**: [dewiki: Liste_von_Online-Enzyklopädien](https://de.wikipedia.org/wiki/Liste_von_Online-Enzyklopädien) (`wikitext`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

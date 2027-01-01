@@ -29,6 +29,9 @@ Simplified Chinese collaborative encyclopedia (largest Chinese encyclopedia)
 - **cultural_snapshot**: [Common Crawl CDX index (baike.baidu.com)](https://index.commoncrawl.org/) (`warc`)
 - **cultural_snapshot**: [Wayback Machine snapshots](https://web.archive.org/web/*/https://baike.baidu.com/item/*) (`warc`)
 - **live_web**: [Live website](https://baike.baidu.com/) (`html`)
+- **registry_ref**: [dewiki: Liste_von_Online-Enzyklopädien](https://de.wikipedia.org/wiki/Liste_von_Online-Enzyklopädien) (`wikitext`)
+- **registry_ref**: [Wikidata Q138461372](https://www.wikidata.org/wiki/Q138461372) (`sparql`)
+- **registry_ref**: [Wikidata Q803722](https://www.wikidata.org/wiki/Q803722) (`sparql`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

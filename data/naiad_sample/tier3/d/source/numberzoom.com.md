@@ -3,7 +3,7 @@ title: Reverse Phone Lookup | Reverse Cell Phone Number Lookup | Caller ID
 source: http://www.numberzoom.com/phone_lookup/api.php
 license: Unknown
 copy: no
-tags: [tier-3, farm-independent, engine-mediawiki, risk-noisy]
+tags: [tier-3, farm-independent, engine-mediawiki, risk-caution]
 ---
 # Reverse Phone Lookup | Reverse Cell Phone Number Lookup | Caller ID
 
@@ -17,8 +17,8 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-noisy]
 > good_pages: 908,900
 > total_pages: 973,041
 > files: 0
-> risk_noise: noisy (50/100, risk_noise_eval_v0.1.0)
-> endangered: high (60/100, rescue_priority=357.51)
+> risk_noise: caution (30/100, risk_noise_eval_v0.1.0)
+> endangered: high (50/100, rescue_priority=297.93)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
@@ -27,10 +27,10 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-noisy]
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
 
 ## Risk + Noise & Endangered Status
-- Risk+Noise: **50/100** (`noisy`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `malware_risk:http_894_hijack_or_dead`, `quality:high_stub_ratio`, `quality:bot_dumped_low_edits_per_page`
-- Endangered: **60/100** (`high`), Rescue priority: **357.51**
-- Endangered factors: `http_894_unstable_or_blocked`, `self_hosted_single_operator_risk`, `single_admin_bus_factor`, `no_known_public_dump_linked`
+- Risk+Noise: **30/100** (`caution`, evaluator `risk_noise_eval_v0.1.0`)
+- Risk+Noise signals: `quality:high_stub_ratio`, `quality:bot_dumped_low_edits_per_page`
+- Endangered: **50/100** (`high`), Rescue priority: **297.93**
+- Endangered factors: `http_403_bot_blocked`, `self_hosted_single_operator_risk`, `single_admin_bus_factor`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

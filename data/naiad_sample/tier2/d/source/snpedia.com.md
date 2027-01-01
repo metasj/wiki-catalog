@@ -3,7 +3,8 @@ title: SNPedia
 source: https://www.SNPedia.com/index.php/SNPedia
 license: CC-BY-NC-SA-3.0
 language: en
-tags: [tier-2, farm-independent, engine-mediawiki, risk-caution, lang-en]
+qid: Q7391890
+tags: [tier-2, farm-independent, engine-mediawiki, risk-clean, lang-en]
 ---
 # SNPedia
 
@@ -17,20 +18,21 @@ tags: [tier-2, farm-independent, engine-mediawiki, risk-caution, lang-en]
 > good_pages: 195,101
 > total_pages: 276,107
 > files: 247
-> risk_noise: caution (20/100, risk_noise_eval_v0.1.0)
-> endangered: critical (75/100, rescue_priority=396.77)
+> risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
+> endangered: critical (65/100, rescue_priority=343.87)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
 - **api_mediawiki**: [MediaWiki Action API](https://snpedia.com/api.php) (`api_json`)
 - **live_web**: [Live website](https://www.SNPedia.com/index.php/SNPedia) (`html`)
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
+- **registry_ref**: [Wikidata Q7391890](https://www.wikidata.org/wiki/Q7391890) (`sparql`)
 
 ## Risk + Noise & Endangered Status
-- Risk+Noise: **20/100** (`caution`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `malware_risk:http_894_hijack_or_dead`, `quality:high_stub_ratio`
-- Endangered: **75/100** (`critical`), Rescue priority: **396.77**
-- Endangered factors: `http_894_unstable_or_blocked`, `eol_mediawiki_1.32`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
+- Risk+Noise signals: `quality:high_stub_ratio`
+- Endangered: **65/100** (`critical`), Rescue priority: **343.87**
+- Endangered factors: `http_403_bot_blocked`, `eol_mediawiki_1.32`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

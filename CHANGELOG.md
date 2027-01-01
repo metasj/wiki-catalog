@@ -4,6 +4,26 @@ All notable dataset builds, evaluator versions, schema changes, and importer upg
 
 ---
 
+## `2027-01-01` — Dataset `v0.3.0` (Global Multi-Language & Multi-Engine Discovery Expansion)
+
+### 4-Wave Global Discovery Pipeline ([`scripts/discover_global_wikis.py`](scripts/discover_global_wikis.py))
+- Added 4 auditable, compressed discovery feeds under `data/discovery/pass*.json.gz` (`380 KB` total) merged cleanly in `scripts/build_catalog.py` without ever downgrading verified licenses:
+  - **Pass 1+2 (`pass12_wikidata_multilingual_kiwix.json.gz`, `1,942` unique entries — `+1,622` net new, `320` enriched):** API-verified Wikidata SPARQL (`Q171` wiki, `Q615699` online encyclopedia, `Q2166013` wiki farm, `Q33120876` Wikimedia projects, plus `P408` MediaWiki/DokuWiki/MoinMoin/PmWiki/TikiWiki/XWiki), multilingual Wikipedia lists (`de`, `ko`, `de:Regiowiki`), and `1,295` previously unmatched non-Wikimedia Kiwix OPDS ZIM archives (all `181` individual Stack Exchange sites, `17` Vikidia editions, `13` LibreTexts, `12` iFixit language editions, `243` DevDocs, `MDWiki`, `Psiram`, `Yeshiva`, `Scratch Wiki`, `OpenStreetMap Wiki`, `PhET`, `Gutenberg`, `freeCodeCamp`, `Open Textbook Library`).
+  - **Pass 3 (`pass3_commoncrawl_engines.json.gz`, `2,555` unique entries — `+1,692` net new, `863` enriched):** Archive-backed multi-engine & non-English discovery via Internet Archive `collection:wikiteam` (`+461` DokuWikis, `+495` Japanese PukiWikis/WikiHouse, `+81` emerging farms, `+633` top independent MediaWikis, `+687` non-English independent wikis across 15 languages), Wikimedia Meta global Interwiki Map (`+138`), Wikidata non-MW engines (`+4`), Wikipedia encyclopedia lists (`+32`), Liquipedia esports roster (`46` Tier 1 CC BY-SA 3.0 wikis total), and polite concurrent `siteinfo` verification (`38/80` hosts verified live, `+14` promoted to Tier 1).
+  - **Pass 4 (`pass4_github_wikis_gardens.json.gz`, `72` unique entries — `+72` net new):** Audited Markdown/CC-licensed GitHub content wikis, Quartz digital gardens, Obsidian vaults, and encyclopedias (`61` Tier 1 · `11` Tier 3; software apps and template repos strictly filtered out).
+  - **Pass 5 (`pass5_eastasian_civic_expert_farms.json.gz`, `1,813` unique entries — `+1,775` net new, `38` enriched):** Wikimedia Incubator (`+255` active endangered/minority-language test wikis `>=5` pages, `CC-BY-SA-4.0`), LocalWiki API (`+1,500` civic city wikis, `CC-BY-4.0`), and a `58`-site curated global blind-spot cohort spanning scholarly/scientific (`IMSLP`, `CPDL`, `WikiPathways`, `Open Food Facts`, `Tatoeba`, `FactGrid`, `Pleiades`, `Lingua Libre`, `ProofWiki`, `OEIS`), medical (`WikiSkripta`, `Radiopaedia`, `DocCheck Flexikon`), East Asian (`HuijiWiki`, `OI Wiki`, `CTF Wiki`, `Libre Wiki`, `Qiuwen Baike`, `Moegirlpedia`, `WIKIWIKI.jp`, `atwiki.jp`, `seesaawiki.jp`, `Cosense`, `NicoNico Pedia`, `Pixiv Encyclopedia`, `BWIKI`, `MBA Lib`), European/Nordic/Arabic/Latin American/South Asian (`Klexikon`, `ZUM-Unterrichten`, `GenWiki`, `Movilab`, `Ubuntu-fr Doc`, `Enciclopedia Libre Universal`, `Znanie.Wiki`, `Store norske leksikon`, `Lex.dk`, `Marefa`, `EcuRed`, `TDV İslam Ansiklopedisi`, `Ekşi Sözlük`, `Austria-Forum`, `WikiAves`, `Konkani/Marathi Vishwakosh`, `Vikaspedia`, `Banglapedia`, `Webonary`).
+
+### Expanded 3-Shard Totals & `risk_noise_eval_v0.1.0` Re-Run
+- **Evaluator version run:** **`risk_noise_eval_v0.1.0`** (`7.23 s` across all `121,478` wikis). **`98.7%`** of the `+5,452` net new entries passed cleanly into default search (`+5,382` default listed vs. `+70` suppressed), with **`0`** strict tier-policy violations.
+- **Total catalog:** **`121,478` unique wikis** (`+5,452` vs `v0.2.0`), **`467,580` linked sources** (`+13,808`).
+  - **Tier 1 (Living Open Library):** **`100,117` total** (`87,511` default listed + `12,606` suppressed; `+2,791` wikis, crossing 100k Tier 1 entries).
+  - **Tier 2 (NC / NC-SA Only, Zero `-ND`):** **`362` total** (`306` default listed + `56` suppressed; `+92` wikis, `+43%` default-listed expansion).
+  - **Tier 3 (World Knowledge Catalog):** **`20,999` total** (`18,038` default listed + `2,961` suppressed; `+2,569` wikis, including audited `snl.no` / `lex.dk` `Mixed-CC-DB-Restricted` and `ecured.cu` `CC-BY-NC-ND-3.0`).
+  - **Suppressed Longlist (URL-free deduplication):** **`15,623`** entries (`+70`).
+- **Hugging Face Sync:** Updated `catalog/` snapshots (`tier1/2/3.jsonl.gz`, `suppressed_longlist.jsonl.gz`, `catalog_summary.json`) synced to [`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias).
+
+---
+
 ## `2026-12-31` — Pipeline `v0.4.0` (Step A: 30 Wikis / 209k Pages, Multiprocessing, Per-Wiki Parquet & Hugging Face Hub)
 
 ### Step A Benchmark & Hugging Face Publication (`newpedia/modern-pedias`)

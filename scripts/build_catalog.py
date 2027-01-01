@@ -20,6 +20,7 @@ Populates live from:
 """
 
 import csv
+import gzip
 import io
 import json
 import math
@@ -1509,6 +1510,110 @@ def build_all():
             print(f"  Applied {sw_applied} verified ShoutWiki siteinfo records (IA + live)", flush=True)
         except Exception as e:
             print(f"  [warn] failed loading {sw_sweep_path.name}: {e}", flush=True)
+
+    # Apply global multi-language / multi-engine discovery passes (data/discovery/pass*.json[.gz])
+    disc_dir = DATA_DIR / "discovery"
+    if disc_dir.exists():
+        disc_files = sorted(list(disc_dir.glob("pass*.json")) + list(disc_dir.glob("pass*.json.gz")))
+        seen_stems: set[str] = set()
+        for dfp in disc_files:
+            stem = dfp.name.removesuffix(".gz").removesuffix(".json")
+            if stem in seen_stems:
+                continue
+            seen_stems.add(stem)
+            try:
+                if dfp.name.endswith(".gz"):
+                    with gzip.open(dfp, "rt", encoding="utf-8") as gz:
+                        ddata = json.load(gz)
+                else:
+                    ddata = json.loads(dfp.read_text(encoding="utf-8"))
+                d_new, d_enriched = 0, 0
+                for item in ddata.get("entries", []):
+                    wid = (item.get("wiki_id") or "").strip().lower()
+                    if not wid:
+                        continue
+                    existed = wid in wikis
+                    w = ensure_wiki(wid, {
+                        "canonical_name": item.get("canonical_name") or wid,
+                        "canonical_url": item.get("canonical_url") or f"https://{item.get('host') or wid}/",
+                        "host": item.get("host") or wid,
+                        "project_kind": item.get("project_kind") or "wiki",
+                        "engine": item.get("engine") or "unknown",
+                        "farm": item.get("farm") or "independent",
+                        "language": item.get("language") or "",
+                        "topic": item.get("topic") or "",
+                        "tier": item.get("tier", 3),
+                        "license_spdx": item.get("license_spdx") or "Unknown",
+                        "license_raw": item.get("license_raw") or "",
+                        "license_confidence": item.get("license_confidence") or "unknown",
+                    })
+                    if existed:
+                        d_enriched += 1
+                        # Never downgrade a verified/curated license; only upgrade Unknown or apply stronger verification
+                        # (Exception: curated_global_blindspots_v03 is our manual audit override, e.g., EcuRed NC-ND / SNL DB-rights)
+                        cur_conf = w.get("license_confidence", "unknown")
+                        new_conf = item.get("license_confidence", "unknown")
+                        conf_rank = {"unknown": 0, "inferred": 1, "farm_default": 2, "curated_list": 3, "verified_api": 4}
+                        is_audit_override = item.get("discovered_by") == "curated_global_blindspots_v03"
+                        if item.get("license_spdx") not in ("", "Unknown") and (
+                            is_audit_override
+                            or w.get("license_spdx") in ("", "Unknown")
+                            or conf_rank.get(new_conf, 0) > conf_rank.get(cur_conf, 0)
+                        ):
+                            w["tier"] = int(item["tier"])
+                            w["license_spdx"] = item["license_spdx"]
+                            if item.get("license_raw"):
+                                w["license_raw"] = item["license_raw"]
+                            w["license_confidence"] = new_conf
+                        if is_audit_override:
+                            if item.get("project_kind"):
+                                w["project_kind"] = item["project_kind"]
+                            if item.get("engine") and item["engine"] != w.get("engine"):
+                                w["engine"] = item["engine"]
+                                if item["engine"] != "mediawiki":
+                                    w["engine_version"] = ""
+                                    w["http_status"] = 0
+                        elif w.get("engine") in ("", "unknown") and item.get("engine") not in ("", "unknown"):
+                            w["engine"] = item["engine"]
+                        if not w.get("language") and item.get("language"):
+                            w["language"] = item["language"]
+                        if not w.get("topic") and item.get("topic"):
+                            w["topic"] = item["topic"]
+                    else:
+                        d_new += 1
+                        w["tier"] = int(item.get("tier", 3))
+                        w["license_spdx"] = item.get("license_spdx") or "Unknown"
+                        w["license_raw"] = item.get("license_raw") or ""
+                        w["license_confidence"] = item.get("license_confidence") or "unknown"
+                        w["project_kind"] = item.get("project_kind") or "wiki"
+                        w["engine"] = item.get("engine") or "unknown"
+                        farm_val = item.get("farm") or "independent"
+                        w["farm"] = "liquipedia" if farm_val == "liquipedia_net" else farm_val
+                        w["language"] = item.get("language") or ""
+                        w["topic"] = item.get("topic") or ""
+                    if not w.get("wikidata_qid") and item.get("wikidata_qid"):
+                        w["wikidata_qid"] = item["wikidata_qid"]
+                    if item.get("good_pages", 0) > w.get("good_pages", 0):
+                        w["good_pages"] = int(item["good_pages"])
+                        w["total_pages"] = max(int(w.get("total_pages", 0)), int(item.get("total_pages", item["good_pages"])))
+                    if w.get("cultural_snapshot_status") in ("", "unknown") and item.get("cultural_snapshot_status") not in ("", "unknown"):
+                        w["cultural_snapshot_status"] = item["cultural_snapshot_status"]
+                    if w.get("integration_readiness") in ("", "unknown") and item.get("integration_readiness") not in ("", "unknown"):
+                        w["integration_readiness"] = item["integration_readiness"]
+                    if not w.get("pd_horizon_notes") and item.get("pd_horizon_notes"):
+                        w["pd_horizon_notes"] = item["pd_horizon_notes"]
+                    for s in item.get("sources", []):
+                        if len(s) >= 4:
+                            sdate = s[4] if len(s) > 4 else ""
+                            ssize = int(s[5]) if len(s) > 5 and s[5] else 0
+                            snotes = s[6] if len(s) > 6 else ""
+                            add_source(wid, s[0], s[1], s[2], s[3], sdate, ssize, snotes)
+                stem = dfp.stem
+                meta_counts[f"discovery_{stem}_new"] = d_new
+                meta_counts[f"discovery_{stem}_enriched"] = d_enriched
+                print(f"  Merged {dfp.name}: +{d_new:,} new, {d_enriched:,} enriched", flush=True)
+            except Exception as e:
+                print(f"  [warn] failed loading {dfp.name}: {e}", flush=True)
 
     # ------------------------------------------------------------------
     # 7. Compute Endangered Status, Engagement Profiles & Write Shards

@@ -3,7 +3,7 @@ title: LibreOffice Help
 source: https://help.libreoffice.org/api.php
 license: Unknown
 copy: no
-tags: [tier-3, farm-independent, engine-mediawiki, risk-noisy]
+tags: [tier-3, farm-independent, engine-mediawiki, risk-caution]
 ---
 # LibreOffice Help
 
@@ -17,8 +17,8 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-noisy]
 > good_pages: 973,627
 > total_pages: 1,508,227
 > files: 873
-> risk_noise: noisy (46/100, risk_noise_eval_v0.1.0)
-> endangered: critical (77/100, rescue_priority=461.11)
+> risk_noise: caution (26/100, risk_noise_eval_v0.1.0)
+> endangered: high (57/100, rescue_priority=341.34)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
@@ -27,10 +27,10 @@ tags: [tier-3, farm-independent, engine-mediawiki, risk-noisy]
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
 
 ## Risk + Noise & Endangered Status
-- Risk+Noise: **46/100** (`noisy`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `stale:aging_mw_1.35_inactive`, `editors:zero_active`, `malware_risk:http_894_hijack_or_dead`
-- Endangered: **77/100** (`critical`), Rescue priority: **461.11**
-- Endangered factors: `http_894_unstable_or_blocked`, `aging_mediawiki_1.35`, `self_hosted_single_operator_risk`, `zero_active_users_high_content`, `no_known_public_dump_linked`
+- Risk+Noise: **26/100** (`caution`, evaluator `risk_noise_eval_v0.1.0`)
+- Risk+Noise signals: `stale:aging_mw_1.35_inactive`, `editors:zero_active`
+- Endangered: **57/100** (`high`), Rescue priority: **341.34**
+- Endangered factors: `aging_mediawiki_1.35`, `self_hosted_single_operator_risk`, `zero_active_users_high_content`, `no_known_public_dump_linked`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

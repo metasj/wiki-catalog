@@ -28,6 +28,8 @@ Narrative tropes, media conventions, and cultural analysis
 - **hf_dataset**: [KaraKaraWitch/TvTroper-2025](https://huggingface.co/datasets/KaraKaraWitch/TvTroper-2025) (`parquet`)
 - **hf_dataset**: [RyokoExtra/TvTroper (651k pages)](https://huggingface.co/datasets/RyokoExtra/TvTroper) (`parquet`)
 - **live_web**: [Live website](https://tvtropes.org/) (`html`)
+- **registry_ref**: [dewiki: Liste_von_Online-Enzyklopädien](https://de.wikipedia.org/wiki/Liste_von_Online-Enzyklopädien) (`wikitext`)
+- **registry_ref**: [Wikidata Q2537428](https://www.wikidata.org/wiki/Q2537428) (`sparql`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

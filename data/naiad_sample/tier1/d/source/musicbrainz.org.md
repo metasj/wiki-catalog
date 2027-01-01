@@ -27,6 +27,7 @@ Structured music metadata (artists, releases, recordings, works)
 ## Known Sources & Mirrors
 - **live_web**: [Live website](https://musicbrainz.org/) (`html`)
 - **official_dump**: [MusicBrainz Postgres full exports](https://data.metabrainz.org/pub/musicbrainz/data/fullexport/) (`sql_tar`)
+- **registry_ref**: [enwiki list](https://en.wikipedia.org/wiki/List_of_online_encyclopedias) (`html`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

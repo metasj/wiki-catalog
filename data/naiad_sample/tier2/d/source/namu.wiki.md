@@ -28,6 +28,8 @@ Korean-language general & pop-culture encyclopedia
 - **hf_dataset**: [heegyu/namuwiki](https://huggingface.co/datasets/heegyu/namuwiki) (`parquet`)
 - **hf_dataset**: [wseo/namuwiki](https://huggingface.co/datasets/wseo/namuwiki) (`parquet`)
 - **live_web**: [Live website](https://namu.wiki/) (`html`)
+- **registry_ref**: [kowiki: 한국어_위키_목록](https://ko.wikipedia.org/wiki/한국어_위키_목록) (`wikitext`)
+- **registry_ref**: [Wikidata Q19832999](https://www.wikidata.org/wiki/Q19832999) (`sparql`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)

@@ -21,21 +21,24 @@ United States elections, ballot measures, courts, and public policy
 > good_pages: 678,928
 > total_pages: 1,066,175
 > files: 101,683
-> risk_noise: clean (5/100, risk_noise_eval_v0.1.0)
-> endangered: high (50/100, rescue_priority=291.59)
+> risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
+> endangered: low (8/100, rescue_priority=46.65)
 > engagement_mode: mediawiki_api_polite
 
 ## Known Sources & Mirrors
 - **api_mediawiki**: [MediaWiki Action API](https://ballotpedia.org/wiki/api.php) (`api_json`)
 - **cultural_snapshot**: [Wayback Machine snapshots](https://web.archive.org/web/*/https://ballotpedia.org/*) (`warc`)
+- **ia_wikiteam**: [IA WikiTeam dump (wiki-ballotpedia.org_wiki-20231013)](https://archive.org/details/wiki-ballotpedia.org_wiki-20231013) (`xml_zst`)
+- **ia_wikiteam**: [IA WikiTeam dump (wiki-ballotpedia.org_wiki-20241017)](https://archive.org/details/wiki-ballotpedia.org_wiki-20241017) (`xml_zst`)
+- **ia_wikiteam**: [IA WikiTeam dump (wiki-ballotpediaorg_wiki)](https://archive.org/details/wiki-ballotpediaorg_wiki) (`xml_zst`)
 - **live_web**: [Live website](https://ballotpedia.org/Main_Page) (`html`)
 - **registry_ref**: [WikiStats table: mediawikis](https://wikistats.wmcloud.org/display.php?t=mediawikis) (`csv`)
+- **registry_ref**: [Wikidata Q4851899](https://www.wikidata.org/wiki/Q4851899) (`sparql`)
 
 ## Risk + Noise & Endangered Status
-- Risk+Noise: **5/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
-- Risk+Noise signals: `malware_risk:http_894_hijack_or_dead`
-- Endangered: **50/100** (`high`), Rescue priority: **291.59**
-- Endangered factors: `http_894_unstable_or_blocked`, `self_hosted_single_operator_risk`, `no_known_public_dump_linked`
+- Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
+- Endangered: **8/100** (`low`), Rescue priority: **46.65**
+- Endangered factors: `self_hosted_single_operator_risk`
 
 ## Healthiest Engagement Policy
 - Preferred channel: `mediawiki_api_polite`

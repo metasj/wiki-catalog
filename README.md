@@ -1,32 +1,33 @@
 # wiki-catalog
 
-A unified catalog of **115,000+ public wikis & collaborative knowledge projects** (from `500,000` linked sources), split into three SQLite shards (`tier1`, `tier2`, `tier3`). With tools for polite engagement with archives and live sites, license probers, fast risk+noise triage, and archive-first multi-format importers.
+A unified catalog of **121,400+ public wikis & collaborative knowledge projects** (from `467,500+` linked sources across **15+ wiki engines** and **100+ languages**), split into three SQLite shards (`tier1`, `tier2`, `tier3`). With tools for polite engagement with archives and live sites, license probers, fast risk+noise triage, multi-language/multi-engine discovery, and archive-first multi-format importers.
 
 Designed to be useful both standalone (for WikiTeam archival triage, open-knowledge research, dataset pipelines, and WCP/[`wiki-mcp`](https://github.com/metasj/wiki-mcp) discovery routing), as an ingestion source for [`naiad`](https://github.com/metasj/naiad) vaults, and as a reference for claim extraction for the evidence.guide.
 
-## 3-Shard License & Cleanup Architecture
+## 3-Shard License & Cleanup Architecture (`v0.3.0`)
 
 Every wiki is scored by a fast, deterministic, versioned **Risk + Noise evaluator** (currently **`risk_noise_eval_v0.1.0`** in [`scripts/risk_noise_eval.py`](scripts/risk_noise_eval.py); see [`CHANGELOG.md`](CHANGELOG.md)). High-risk / noisy entries (`risk_noise_score >= 55`) are suppressed from default searches (`wikis_fts` / `wikis_default`), stripped of outbound links, and recorded only in **`data/suppressed_longlist.jsonl.gz`** for completeness and deduplication.
 
 | Shard | Scope | License Policy | Default Listed | Suppressed Longlist |
 | :--- | :--- | :--- | ---: | ---: |
-| **`tier1.db`** | **Living Open Library** | Any [free license](https://freedomdefined.org/Definition), including `CC0`, `PD`, `CC BY`, `CC BY-SA 3.0/4.0`, `GFDL` dual, `ODbL` | `84,764` (`9.73 MB` `.jsonl.gz`) | `12,562` |
-| **`tier2.db`** | **NC-SA Library** | Non-commercial licenses (`CC BY-NC-SA`, `CC BY-NC`; includes media wikis `nccommons.org` & `openverse.org`). **Zero `-ND` entries.** | `214` (`0.03 MB` `.jsonl.gz`) | `56` |
-| **`tier3.db`** | **World Knowledge Catalog ("Longest Now")** | All `-ND` (`CC BY-ND`, `CC BY-NC-ND`); works licensed for research or university use only; unverified wikis; and copyrighted or proprietary knowledge projects. Tracks cultural snapshots & PD horizons | `15,495` (`1.34 MB` `.jsonl.gz`) | `2,935` |
-| **Suppressed Longlist** | **Deduplication Only (No Outbound URLs)** | Flagged risky/spam/empty/defunct items (`default_listed = 0`, excluded from `wikis_fts`) | — | **`15,553`** (`0.23 MB` `.jsonl.gz`) |
+| **`tier1.db`** | **Living Open Library** | Any [free license](https://freedomdefined.org/Definition), including `CC0`, `PD`, `CC BY`, `CC BY-SA 3.0/4.0`, `GFDL` dual, `ODbL`, `MIT`/`GPL` | `87,511` (`10.03 MB` `.jsonl.gz`) | `12,606` |
+| **`tier2.db`** | **NC-SA Library** | Non-commercial licenses (`CC BY-NC-SA`, `CC BY-NC`; includes media wikis `nccommons.org` & `openverse.org`, plus `iFixit`, `Moegirlpedia`, `Radiopaedia`). **Zero `-ND` entries.** | `306` (`0.05 MB` `.jsonl.gz`) | `56` |
+| **`tier3.db`** | **World Knowledge Catalog ("Longest Now")** | All `-ND` (`CC BY-ND`, `CC BY-NC-ND`); DB-rights restricted (`snl.no`, `lex.dk`); research/university-only; unverified wikis; and copyrighted/proprietary knowledge projects. Tracks cultural snapshots & PD horizons | `18,038` (`1.72 MB` `.jsonl.gz`) | `2,961` |
+| **Suppressed Longlist** | **Deduplication Only (No Outbound URLs)** | Flagged risky/spam/empty/defunct items (`default_listed = 0`, excluded from `wikis_fts`) | — | **`15,623`** (`0.23 MB` `.jsonl.gz`) |
 
 See [`schema.sql`](schema.sql), [`CHANGELOG.md`](CHANGELOG.md), and [`data/catalog_summary.json`](data/catalog_summary.json) for per-farm totals, risk+noise telemetry, and rescue priorities for endangered wikis.
 
 ## Repository Layout
 
 - `schema.sql` — Shared SQLite + FTS5 schema (`wikis`, `wikis_default`, `wikis_suppressed_longlist`, `wikis_fts`).
-- `CHANGELOG.md` — Versioned dataset & evaluator changelog (tracks `risk_noise_eval_v*` runs and pipeline milestones).
+- `CHANGELOG.md` — Versioned dataset & evaluator changelog (tracks `risk_noise_eval_v*` runs, global discovery expansions, and pipeline milestones).
 - `docs/NEWPEDIA_V0_CONCORDANCE_COORDINATION.md` — Architecture & interface contract uniting Living Wiki Library (Step A → Step B Concordance org), Naiad `NPK2` cold packs / `subwikis`, and Newpedia v.0 on-the-fly view compilation.
-- `data/` — Default-listed compressed JSONL snapshots (`tier1.jsonl.gz`, `tier2.jsonl.gz`, `tier3.jsonl.gz`), URL-free deduplication longlist (`suppressed_longlist.jsonl.gz`), summary telemetry (`catalog_summary.json`), 9-farm crosscheck (`crosscheck_9_farms.json`), live engagement probe (`probe_sample.json`), ShoutWiki sweep (`shoutwiki_siteinfo_sweep.json`), and pilot/Step A manifests & benchmarks (`pilot_10_*`, `pilot_10_5x_*`, `step_a_*`).
+- `data/` — Default-listed compressed JSONL snapshots (`tier1.jsonl.gz`, `tier2.jsonl.gz`, `tier3.jsonl.gz`), URL-free deduplication longlist (`suppressed_longlist.jsonl.gz`), summary telemetry (`catalog_summary.json`), 4-wave global discovery feeds (`data/discovery/pass*.json.gz`), 9-farm crosscheck (`crosscheck_9_farms.json`), live engagement probe (`probe_sample.json`), ShoutWiki sweep (`shoutwiki_siteinfo_sweep.json`), and pilot/Step A manifests & benchmarks (`pilot_10_*`, `pilot_10_5x_*`, `step_a_*`).
 - `scripts/`
-  - **Catalog, Risk+Noise Evaluation & Auditing (engine-agnostic):**
+  - **Catalog, Global Discovery, Risk+Noise Evaluation & Auditing (engine-agnostic):**
+    - `scripts/discover_global_wikis.py` — 4-wave global multi-language & multi-engine discovery pipeline (Wikidata SPARQL, multilingual Wikipedia lists, unmatched Kiwix OPDS ZIMs, IA WikiTeam multi-engine sweep, Meta Interwiki Map, GitHub digital gardens/wikis, Wikimedia Incubator, LocalWiki, and curated global blind-spot cohort).
     - `scripts/risk_noise_eval.py` — Versioned fast composite `risk+noise` scorer (`risk_noise_eval_v0.1.0`).
-    - `scripts/build_catalog.py` — Aggregates 27 WikiStats tables, WikiTeam farm lists, Indie Wiki Buddy, Markus-Rost MediaWiki list, Wikibase Cloud Discovery, Kiwix OPDS ZIMs, and curated knowledge projects.
+    - `scripts/build_catalog.py` — Aggregates 27 WikiStats tables, WikiTeam farm lists, Indie Wiki Buddy, Markus-Rost MediaWiki list, Wikibase Cloud Discovery, Kiwix OPDS ZIMs, global discovery feeds (`data/discovery/pass*.json.gz`), and curated knowledge projects.
     - `scripts/probe_engagement.py` — Politely probes `robots.txt`, `agents.md`, `llms.txt`, `siteinfo`/`rightsinfo`, REST API, and Internet Archive `collection:wikiteam`.
     - `scripts/sweep_shoutwiki.py` — Archive-first IA `*-siteinfo.json` + polite live license sweep for ShoutWiki.
   - **Naiad Export, Archive-Only Importers & Concordance / Cold Packs (`FORMAT.md` `ccad675`):**

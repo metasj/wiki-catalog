@@ -14,9 +14,9 @@ tags: [tier-1, farm-wikimedia, engine-mediawiki, risk-clean, lang-fr]
 > engine: MediaWiki 1.48.0-wmf.9
 > farm: wikimedia
 > license: CC-BY-SA-4.0 (verified_api)
-> good_pages: 2,796,829
-> total_pages: 14,284,916
-> files: 79,484
+> good_pages: 2,797,517
+> total_pages: 14,289,413
+> files: 79,496
 > risk_noise: clean (0/100, risk_noise_eval_v0.1.0)
 > endangered: low (0/100, rescue_priority=0.0)
 > engagement_mode: hf_dataset
@@ -27,7 +27,7 @@ tags: [tier-1, farm-wikimedia, engine-mediawiki, risk-clean, lang-fr]
 - **hf_dataset**: [wikimedia/structured-wikipedia (Enterprise Parquet)](https://huggingface.co/datasets/wikimedia/structured-wikipedia) (`parquet`)
 - **hf_dataset**: [wikimedia/wikipedia (HF)](https://huggingface.co/datasets/wikimedia/wikipedia) (`parquet`)
 - **kiwix_zim**: [Kiwix ZIM: wikipedia_fr_all (maxi)](https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2026-05.zim) (`zim`) — 2026-05-18
-- **kiwix_zim**: [Kiwix ZIM: wikipedia_fr_all (mini)](https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_all_mini_2026-11.zim) (`zim`) — 2026-11-10
+- **kiwix_zim**: [Kiwix ZIM: wikipedia_fr_all (mini)](https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_all_mini_2026-12.zim) (`zim`) — 2026-12-28
 - **kiwix_zim**: [Kiwix ZIM: wikipedia_fr_all (nopic)](https://lb.download.kiwix.org/zim/wikipedia/wikipedia_fr_all_nopic_2026-05.zim) (`zim`) — 2026-05-18
 - **live_web**: [Live website](https://fr.wikipedia.org/wiki/Wikip%C3%A9dia:Accueil_principal) (`html`)
 - **mcp_server**: [wiki-mcp Wikimedia gateway](https://github.com/metasj/wiki-mcp) (`mcp`)

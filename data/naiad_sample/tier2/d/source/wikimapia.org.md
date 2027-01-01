@@ -26,6 +26,7 @@ Collaborative polygonal place descriptions in 35 languages
 
 ## Known Sources & Mirrors
 - **live_web**: [Live website](https://wikimapia.org/) (`html`)
+- **registry_ref**: [Wikidata Q187491](https://www.wikidata.org/wiki/Q187491) (`sparql`)
 
 ## Risk + Noise & Endangered Status
 - Risk+Noise: **0/100** (`clean`, evaluator `risk_noise_eval_v0.1.0`)
