@@ -134,6 +134,8 @@ def main():
     cold_pages_written = 0
 
     cold_fh = gzip.open(out / "cold_pages.jsonl.gz", "wt", encoding="utf-8", compresslevel=6) if args.emit_cold_pages else None
+    global_meta_seen: set[str] = set()
+    case_collisions_resolved = 0
     try:
         for fp in files:
             tbl = pq.read_table(
@@ -143,12 +145,33 @@ def main():
             cols = {c: tbl[c].to_pylist() for c in tbl.column_names}
             n = len(cols["title"])
             total_rows += n
+            # Per-file folded dedup for cold_pages.jsonl.gz:
+            # MediaWiki is case-sensitive (e.g. `osdev/QEMU` + redirect `osdev/Qemu`), whereas Naiad
+            # cold packs index by fold(title). Always keep substantive articles over case-variant redirects.
+            per_file_cold: dict[str, tuple[bool, int, str, str]] = {}
             for i in range(n):
                 title = cols["title"][i]
                 md = cols["markdown"][i]
+                brief_line, is_redir = extract_brief(md)
+                b = int(cols["bytes"][i] or len(md.encode("utf-8")))
+
                 if cold_fh is not None:
-                    cold_fh.write(json.dumps({"title": title, "text": md}, ensure_ascii=False) + "\n")
-                    cold_pages_written += 1
+                    ft = fold_title(title)
+                    if title.startswith(("t:", "d:")):
+                        if ft not in global_meta_seen:
+                            global_meta_seen.add(ft)
+                            cold_fh.write(json.dumps({"title": title, "text": md}, ensure_ascii=False) + "\n")
+                            cold_pages_written += 1
+                    else:
+                        prev = per_file_cold.get(ft)
+                        if prev is None:
+                            per_file_cold[ft] = (is_redir, b, title, md)
+                        else:
+                            case_collisions_resolved += 1
+                            prev_redir, prev_b, _, _ = prev
+                            # Prefer non-redirect over redirect; among equal kind prefer larger body.
+                            if (prev_redir and not is_redir) or (prev_redir == is_redir and b > prev_b):
+                                per_file_cold[ft] = (is_redir, b, title, md)
 
                 if "/" not in title or title.startswith(("t:", "d:")):
                     skipped_meta += 1
@@ -160,12 +183,10 @@ def main():
                     skipped_boilerplate += 1
                     continue
 
-                brief_line, is_redir = extract_brief(md)
                 if is_redir:
                     skipped_redirects += 1
                     continue
 
-                b = int(cols["bytes"][i] or len(md.encode("utf-8")))
                 topics[key].append({
                     "subwiki": subwiki,
                     "title": title,
@@ -178,6 +199,11 @@ def main():
                     "brief": brief_line,
                 })
                 indexed_articles += 1
+
+            if cold_fh is not None:
+                for _, _, t_out, md_out in per_file_cold.values():
+                    cold_fh.write(json.dumps({"title": t_out, "text": md_out}, ensure_ascii=False) + "\n")
+                    cold_pages_written += 1
     finally:
         if cold_fh is not None:
             cold_fh.close()
@@ -261,6 +287,7 @@ def main():
         "concordance_parquet_bytes": conc_pq.stat().st_size,
         "concordance_npk_jsonl_gz_bytes": npk_path.stat().st_size,
         "cold_pages_written": cold_pages_written,
+        "case_collisions_resolved": case_collisions_resolved,
         "elapsed_s": elapsed,
     }
     (out / "concordance_stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
