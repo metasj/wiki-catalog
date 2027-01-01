@@ -1,0 +1,624 @@
+{
+  "generated_at": "2027-01-01T20:22:37Z",
+  "workers": 4,
+  "pilot_wikis": [
+    {
+      "slug": "ubuntu-fr-dw",
+      "name": "Ubuntu-fr Documentation Wiki (French DokuWiki .7z)",
+      "archetype": "dokuwiki_ia_7z",
+      "format": "dokuwiki_ia",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-doc.ubuntu-fr.org-20230521/doc.ubuntu-fr.org-20230521-pages.7z",
+      "download_bytes": 13405884,
+      "download_s": 1.635,
+      "extract_s": 1.871,
+      "convert_s": 9.761,
+      "stats": {
+        "total_txt_files": 5900,
+        "mainspace_written": 5897,
+        "empty_or_invalid_title": 0,
+        "max_page_bytes": 411327
+      },
+      "language": "fr",
+      "naiad_import_s": 10.842,
+      "total_s": 24.109,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "5897 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "ubuntu-fr-dw.parquet",
+      "parquet_rows": 5897,
+      "parquet_bytes": 9838680
+    },
+    {
+      "slug": "zaanwiki-dw",
+      "name": "Zaanwiki (Dutch Regional Encyclopedia DokuWiki .7z)",
+      "archetype": "dokuwiki_ia_7z",
+      "format": "dokuwiki_ia",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-www.zaanwiki.nl_encyclopedie-20241121/www.zaanwiki.nl_encyclopedie-20241121-pages.7z",
+      "download_bytes": 4854733,
+      "download_s": 1.316,
+      "extract_s": 0.813,
+      "convert_s": 4.135,
+      "stats": {
+        "total_txt_files": 4954,
+        "mainspace_written": 4954,
+        "empty_or_invalid_title": 0,
+        "max_page_bytes": 165929
+      },
+      "language": "nl",
+      "naiad_import_s": 4.781,
+      "total_s": 11.045,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "4954 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "zaanwiki-dw.parquet",
+      "parquet_rows": 4954,
+      "parquet_bytes": 3479982
+    },
+    {
+      "slug": "severance-dw",
+      "name": "Severance Wiki (English DokuWiki .7z)",
+      "archetype": "dokuwiki_ia_7z",
+      "format": "dokuwiki_ia",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-severance.wiki-20240820/severance.wiki-20240820-pages.7z",
+      "download_bytes": 496567,
+      "download_s": 2.306,
+      "extract_s": 0.075,
+      "convert_s": 0.462,
+      "stats": {
+        "total_txt_files": 355,
+        "mainspace_written": 355,
+        "empty_or_invalid_title": 0,
+        "max_page_bytes": 117952
+      },
+      "language": "en",
+      "naiad_import_s": 0.641,
+      "total_s": 3.484,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "355 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "severance-dw.parquet",
+      "parquet_rows": 355,
+      "parquet_bytes": 373287
+    },
+    {
+      "slug": "wikiskripta",
+      "name": "WikiSkripta (Charles University Czech Medical MediaWiki .7z)",
+      "archetype": "independent_mediawiki_7z",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-wikiskriptaeu/wikiskriptaeu-20200224-history.xml.7z",
+      "download_bytes": 21652641,
+      "download_s": 1.918,
+      "extract_s": 0.503,
+      "convert_s": 18.68,
+      "stats": {
+        "total_xml_pages": 70259,
+        "duplicate_page_blocks_deduped": 1,
+        "mainspace_written": 7222,
+        "redirects_written": 7768,
+        "categories_written": 500,
+        "templates_seen": 630,
+        "files_seen": 6970,
+        "other_ns_skipped": 34209,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 1,
+        "pages_with_raw_html": 220,
+        "templates_harmonized": 689,
+        "templates_unmapped": 7293,
+        "media_embeds": 7864,
+        "max_page_bytes": 94306,
+        "xml_truncated_recovered": "mismatched tag: line 2479495, column 2",
+        "dangling_redirects_flagged": 2594,
+        "spam_pages_skipped": 10,
+        "top_unmapped_templates": [
+          [
+            "hvlp",
+            1603
+          ],
+          [
+            "citace",
+            1459
+          ],
+          [
+            "podrobnosti",
+            979
+          ],
+          [
+            "edituj \u010dl\u00e1nek",
+            524
+          ],
+          [
+            "zkontrolov\u00e1no",
+            460
+          ],
+          [
+            "heslo",
+            359
+          ],
+          [
+            "cave",
+            152
+          ],
+          [
+            "infobox - sval",
+            151
+          ]
+        ]
+      },
+      "language": "cs",
+      "naiad_import_s": 14.705,
+      "total_s": 35.806,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "15490 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "wikiskripta.parquet",
+      "parquet_rows": 15490,
+      "parquet_bytes": 6786819
+    },
+    {
+      "slug": "fuerthwiki",
+      "name": "F\u00fcrthWiki (German Civic Regiowiki MediaWiki .zst)",
+      "archetype": "independent_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-www.fuerthwiki.de_wiki-20230923/www.fuerthwiki.de_wiki-20230923-history.xml.zst",
+      "download_bytes": 33921315,
+      "download_s": 1.879,
+      "extract_s": 0.0,
+      "convert_s": 66.873,
+      "stats": {
+        "total_xml_pages": 284984,
+        "duplicate_page_blocks_deduped": 120476,
+        "mainspace_written": 11669,
+        "redirects_written": 3329,
+        "categories_written": 409,
+        "templates_seen": 1223,
+        "files_seen": 133815,
+        "other_ns_skipped": 13504,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 43,
+        "templates_harmonized": 269,
+        "templates_unmapped": 30305,
+        "media_embeds": 5104,
+        "max_page_bytes": 266900,
+        "dangling_redirects_flagged": 36,
+        "spam_pages_skipped": 2,
+        "top_unmapped_templates": [
+          [
+            "familie",
+            4622
+          ],
+          [
+            "person",
+            2970
+          ],
+          [
+            "bilder dieses geb\u00e4udes",
+            2744
+          ],
+          [
+            "geb\u00e4ude",
+            2542
+          ],
+          [
+            "bilder dieser person",
+            2002
+          ],
+          [
+            "auszeichnung",
+            982
+          ],
+          [
+            "stra\u00dfe",
+            889
+          ],
+          [
+            "funktion",
+            879
+          ]
+        ]
+      },
+      "language": "de",
+      "naiad_import_s": 16.662,
+      "total_s": 85.414,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "15407 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "fuerthwiki.parquet",
+      "parquet_rows": 15407,
+      "parquet_bytes": 9422822
+    },
+    {
+      "slug": "wikibrest",
+      "name": "Wiki-Brest (French Civic Heritage MediaWiki .zst)",
+      "archetype": "independent_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-www.wiki-brest.net-20261102/www.wiki-brest.net-20261102-history.xml.zst",
+      "download_bytes": 13524782,
+      "download_s": 1.177,
+      "extract_s": 0.0,
+      "convert_s": 20.552,
+      "stats": {
+        "total_xml_pages": 81119,
+        "duplicate_page_blocks_deduped": 34821,
+        "mainspace_written": 5248,
+        "redirects_written": 1254,
+        "categories_written": 500,
+        "templates_seen": 2387,
+        "files_seen": 30364,
+        "other_ns_skipped": 5468,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 1995,
+        "templates_harmonized": 1057,
+        "templates_unmapped": 6068,
+        "media_embeds": 18183,
+        "max_page_bytes": 168240,
+        "dangling_redirects_flagged": 40,
+        "spam_pages_skipped": 2,
+        "top_unmapped_templates": [
+          [
+            "w",
+            671
+          ],
+          [
+            "cadre portail/ent\u00eate",
+            547
+          ],
+          [
+            "cadre portail/d\u00e9but",
+            536
+          ],
+          [
+            "cadre portail",
+            499
+          ],
+          [
+            "maps",
+            371
+          ],
+          [
+            "cadre portail/fin",
+            347
+          ],
+          [
+            "cc-by-nd",
+            270
+          ],
+          [
+            "ancre",
+            267
+          ]
+        ]
+      },
+      "language": "fr",
+      "naiad_import_s": 8.04,
+      "total_s": 29.769,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "7002 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "wikibrest.parquet",
+      "parquet_rows": 7002,
+      "parquet_bytes": 5520401
+    },
+    {
+      "slug": "wetzipedia",
+      "name": "Wetzipedia (Swiss Local History MediaWiki .7z)",
+      "archetype": "independent_mediawiki_7z",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-wetzipediach/wetzipediach-20180505-history.xml.7z",
+      "download_bytes": 2604025,
+      "download_s": 2.056,
+      "extract_s": 1.477,
+      "convert_s": 5.413,
+      "stats": {
+        "total_xml_pages": 11032,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 1335,
+        "redirects_written": 446,
+        "categories_written": 339,
+        "templates_seen": 16,
+        "files_seen": 8838,
+        "other_ns_skipped": 58,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 9,
+        "templates_harmonized": 0,
+        "templates_unmapped": 574,
+        "media_embeds": 9900,
+        "max_page_bytes": 76437,
+        "top_unmapped_templates": [
+          [
+            "pdf",
+            497
+          ],
+          [
+            "osm",
+            46
+          ],
+          [
+            "navigationsleiste flugaufnahmen",
+            11
+          ],
+          [
+            "navigationsleiste fasnacht",
+            10
+          ],
+          [
+            "navigationsleiste heimatspiegel",
+            7
+          ],
+          [
+            "hauptseite",
+            1
+          ],
+          [
+            "spielwiese",
+            1
+          ],
+          [
+            "!wetzipedia",
+            1
+          ]
+        ]
+      },
+      "language": "de",
+      "naiad_import_s": 2.199,
+      "total_s": 11.145,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "2120 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "wetzipedia.parquet",
+      "parquet_rows": 2120,
+      "parquet_bytes": 1196123
+    },
+    {
+      "slug": "coasterpedia",
+      "name": "Coasterpedia (English Engineering & Amusement MediaWiki .zst)",
+      "archetype": "independent_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-coasterpedia.net_w-20240916/coasterpedia.net_w-20240916-history.xml.zst",
+      "download_bytes": 21019493,
+      "download_s": 3.315,
+      "extract_s": 0.0,
+      "convert_s": 42.92,
+      "stats": {
+        "total_xml_pages": 202127,
+        "duplicate_page_blocks_deduped": 116404,
+        "mainspace_written": 13068,
+        "redirects_written": 1890,
+        "categories_written": 500,
+        "templates_seen": 4952,
+        "files_seen": 30587,
+        "other_ns_skipped": 9554,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 15,
+        "templates_harmonized": 12683,
+        "templates_unmapped": 14565,
+        "media_embeds": 8035,
+        "max_page_bytes": 43656,
+        "spam_pages_skipped": 42,
+        "dangling_redirects_flagged": 85,
+        "top_unmapped_templates": [
+          [
+            "infobox ride",
+            8552
+          ],
+          [
+            "rcdb",
+            2772
+          ],
+          [
+            "infobox roller coaster",
+            2595
+          ],
+          [
+            "trains",
+            1962
+          ],
+          [
+            "external link",
+            1544
+          ],
+          [
+            "elementbox",
+            1370
+          ],
+          [
+            "flag",
+            742
+          ],
+          [
+            "infobox amusement park",
+            734
+          ]
+        ]
+      },
+      "language": "en",
+      "naiad_import_s": 13.26,
+      "total_s": 59.495,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "15458 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "coasterpedia.parquet",
+      "parquet_rows": 15458,
+      "parquet_bytes": 4288386
+    }
+  ],
+  "parquet_export": {
+    "total_rows": 66683,
+    "total_bytes": 40906500,
+    "shards": [
+      {
+        "file": "coasterpedia.parquet",
+        "bytes": 4288386,
+        "rows": 15458
+      },
+      {
+        "file": "fuerthwiki.parquet",
+        "bytes": 9422822,
+        "rows": 15407
+      },
+      {
+        "file": "severance-dw.parquet",
+        "bytes": 373287,
+        "rows": 355
+      },
+      {
+        "file": "ubuntu-fr-dw.parquet",
+        "bytes": 9838680,
+        "rows": 5897
+      },
+      {
+        "file": "wetzipedia.parquet",
+        "bytes": 1196123,
+        "rows": 2120
+      },
+      {
+        "file": "wikibrest.parquet",
+        "bytes": 5520401,
+        "rows": 7002
+      },
+      {
+        "file": "wikiskripta.parquet",
+        "bytes": 6786819,
+        "rows": 15490
+      },
+      {
+        "file": "zaanwiki-dw.parquet",
+        "bytes": 3479982,
+        "rows": 4954
+      }
+    ]
+  },
+  "naiad_db_zst": null,
+  "naiad_benchmark": {
+    "db_bytes": 191561728,
+    "pages": 66679,
+    "names": 167719,
+    "links": 446818,
+    "tags": 105498,
+    "redlink_names": 101330,
+    "bytes_per_page": 2872.9,
+    "dbstat_bytes": {
+      "revisions": 83169280,
+      "search_data": 64122880,
+      "sqlite_autoindex_names_1": 7696384,
+      "names": 6905856,
+      "links_page": 5726208,
+      "links": 5529600,
+      "pages": 3284992,
+      "tags": 3137536,
+      "tags_page": 3104768,
+      "sqlite_autoindex_pages_1": 3080192,
+      "revision_key": 1454080,
+      "revisions_page": 1114112,
+      "search_docsize": 987136,
+      "pages_name": 835584,
+      "search_idx": 237568,
+      "named_page": 200704,
+      "named": 196608,
+      "tagcounts": 188416,
+      "sqlite_schema": 20480,
+      "words_page": 4096,
+      "words": 4096,
+      "watchover": 4096,
+      "users": 4096,
+      "upload_sessions_author": 4096,
+      "upload_sessions": 4096,
+      "topics_page": 4096,
+      "topics": 4096,
+      "tasks": 4096,
+      "talk_wanted": 4096,
+      "talk_texts_note": 4096,
+      "talk_texts": 4096,
+      "talk_source": 4096,
+      "talk_langs": 4096,
+      "talk_helpers": 4096,
+      "tagtree_page": 4096,
+      "tagtree_child": 4096,
+      "tagtree": 4096,
+      "standing": 4096,
+      "sqlite_sequence": 4096,
+      "sqlite_autoindex_users_1": 4096,
+      "sqlite_autoindex_upload_sessions_1": 4096,
+      "sqlite_autoindex_sessions_1": 4096,
+      "sqlite_autoindex_live_rooms_1": 4096,
+      "sqlite_autoindex_image_crops_1": 4096,
+      "sqlite_autoindex_blob_files_1": 4096,
+      "sessions_expires": 4096,
+      "sessions": 4096,
+      "search_config": 4096,
+      "revisions_own": 4096,
+      "revisions_author": 4096,
+      "reports_open": 4096,
+      "reports": 4096,
+      "redirects_target": 4096,
+      "redirects": 4096,
+      "redirect_files": 4096,
+      "pages_deleted": 4096,
+      "notes_parent": 4096,
+      "notes_page": 4096,
+      "notes_open": 4096,
+      "notes_author": 4096,
+      "notes": 4096,
+      "note_targets": 4096,
+      "note_anchors_page": 4096,
+      "note_anchors": 4096,
+      "module_seen": 4096,
+      "moderators": 4096,
+      "mine_name": 4096,
+      "mine": 4096,
+      "live_rooms": 4096,
+      "live_discarded": 4096,
+      "listed_topic": 4096,
+      "listed_files": 4096,
+      "listed": 4096,
+      "joined": 4096,
+      "image_crops_page": 4096,
+      "image_crops_lookup": 4096,
+      "image_crops": 4096,
+      "heldvotes": 4096,
+      "held_state": 4096,
+      "held_open": 4096,
+      "held": 4096,
+      "editions": 4096,
+      "drafter": 4096,
+      "charters_mark": 4096,
+      "charters": 4096,
+      "blob_files_sha": 4096,
+      "blob_files_fold": 4096,
+      "blob_files_author_time": 4096,
+      "blob_files": 4096
+    },
+    "http_404_count": 0,
+    "http_errors": 0,
+    "http_error_samples": [],
+    "http_latency_ms": {
+      "page_html_p50": 2.82,
+      "page_html_p95": 6.73,
+      "page_raw_p50": 0.78,
+      "page_raw_p95": 1.08,
+      "page_brief_p50": 0.93,
+      "page_brief_p95": 2.0,
+      "search_p50": 8.87,
+      "search_p95": 16.32
+    }
+  }
+}

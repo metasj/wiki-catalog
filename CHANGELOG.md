@@ -4,6 +4,24 @@ All notable dataset builds, evaluator versions, schema changes, and importer upg
 
 ---
 
+## `2027-01-01` — Pipeline `v0.5.0` (Step B Waves B1 & B2: +19 Wikis / +140k Pages, Modular Multi-Pack `NPK2` & Truncated-XML Recovery)
+
+### Wave B1 — IA-Archived MediaWikis & DokuWikis (`data/step_b1_ia_manifest.json`, `data/step_b1_ia_benchmark.json`)
+- Imported **8 Tier 1 IA-archived wikis** (`3` DokuWikis + `5` multilingual/domain MediaWikis across `fr`, `nl`, `en`, `cs`, `de`): `ubuntu-fr-dw` (`5,897` pages), `zaanwiki-dw` (`4,954`), `severance-dw` (`355`), `wikiskripta` (`15,490`, Charles University Czech medical wiki recovered before mid-stream XML truncation), `fuerthwiki` (`15,407`), `wikibrest` (`7,002`), `wetzipedia` (`2,120`), and `coasterpedia` (`15,458`).
+- **Totals:** **`66,683` rows** (`40.91 MB` Zstd-6 Parquet, `613 B/page`), **`0` `left_out`**, **`0` HTTP 404s**, **`0` HTTP errors** (live Naiad serve: HTML p50 `2.82 ms`, `?raw` p50 `0.78 ms`, `?brief` p50 `0.93 ms`, FTS5 search p50 `8.87 ms`).
+- **Concordance & `NPK2` Cold Packs (`step_b1_ia`):** `46,525` unique topics (`5.43 MB` Parquet, `290` case-collisions resolved) + `112,906` `NPK2` entries across 8 shards (`61.9 MB`, `548 B/entry`, built in `4.46 s`).
+
+### Wave B2 — Newly Discovered Kiwix ZIMs (`data/step_b2_kiwix_manifest.json`, `data/step_b2_kiwix_benchmark.json`)
+- Imported **11 newly discovered Tier 1 Kiwix ZIMs** (`en`, `fr`, `it`, `eu`): `archlinux-zim` (ArchWiki, `12,000` pages), `proofwiki-zim` (ProofWiki, `15,000`), `consumerrights-zim` (`3,175`), `vikidia-en-zim` (`9,441`), `vikidia-fr-zim` (`15,000`), `vikidia-it-zim` (`10,000`), `vikidia-eu-zim` (`1,697`), `riichi-zim` (`1,318`), `zdoom-zim` (`4,584`), `scratch-fr-zim` (`675`), and `installgentoo-zim` (`561`).
+- **Totals:** **`73,451` rows** (`31.57 MB` Zstd-6 Parquet, `430 B/page`), **`0` `left_out`**, **`0` HTTP 404s**, **`0` HTTP errors** (live Naiad serve: HTML p50 `3.61 ms`, `?raw` p50 `0.91 ms`, `?brief` p50 `1.13 ms`, FTS5 search p50 `6.55 ms`).
+- **Concordance & `NPK2` Cold Packs (`step_b2_kiwix`):** `53,712` unique topics (`4.87 MB` Parquet, `1,130` multi-wiki topics, `2,012` case-collisions resolved) + `125,151` `NPK2` entries across 8 shards (`51.6 MB`, `413 B/entry`, built in `4.06 s`).
+
+### Importer & Hugging Face Multi-Pack Upgrades
+- **Importer resilience (`scripts/import_to_naiad.py`):** Added graceful `ET.ParseError` truncation recovery in `import_mediawiki_xml` (preserving all valid pages parsed before mid-stream WikiTeam EOF — immediately recovered `15,490` pages on `wikiskripta`), plus Czech (`#PŘESMĚRUJ`, `Soubor:`, `Obrázek:`, `náhled`), German (`Bild:`, `miniatur`, `hochkant`), and Dutch (`#DOORVERWIJZING`, `Categorie:`, `Bestand:`) prefixes.
+- **Modular Multi-Pack Publication on [`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias):** Now hosts **49 diverse Tier 1 wikis / `349,539` pages** across 3 independently mountable `NPK2` cold packs (`step_a_200k` + `step_b1_ia` + `step_b2_kiwix`), verified live over HTTP `Range` with [`metasj/naiad#58`](https://github.com/metasj/naiad/pull/58) (`cb055fd`) multi-pack Concordance merging.
+
+---
+
 ## `2027-01-01` — Dataset `v0.3.0` (Global Multi-Language & Multi-Engine Discovery Expansion)
 
 ### 4-Wave Global Discovery Pipeline ([`scripts/discover_global_wikis.py`](scripts/discover_global_wikis.py))

@@ -223,7 +223,7 @@ def convert_wikitext_to_naiad(
 
     # Detect redirect (multilingual, with dangling-redirect guard when valid_titles is supplied)
     m_redir = re.match(
-        r"^\s*#(?:REDIRECT|WEITERLEITUNG|REDIRECCI[ÓO]N|REDIRECTION|REDIRECIONAMENTO|RINVIA|PATRZ|TILV[ÍI]SUN|ПЕРЕНАПРАВЛЕНИЕ|重定向|DASWIRYA|ATH-SHEÒLADH)\s*:?\s*\[\[([^\]|#]+)",
+        r"^\s*#(?:REDIRECT|WEITERLEITUNG|REDIRECCI[ÓO]N|REDIRECTION|REDIRECIONAMENTO|RINVIA|PATRZ|TILV[ÍI]SUN|ПЕРЕНАПРАВЛЕНИЕ|重定向|DASWIRYA|ATH-SHEÒLADH|PŘESMĚRUJ|PRESMERUJ|DOORVERWIJZING)\s*:?\s*\[\[([^\]|#]+)",
         raw,
         re.I,
     )
@@ -481,7 +481,7 @@ def convert_wikitext_to_naiad(
             target_raw = str(wl.title).strip()
             tlow = target_raw.lower()
             if tlow.startswith((
-                "category:", "kategorie:", "catégorie:", "categoría:", "categoria:", "flocc:", "klass:",
+                "category:", "kategorie:", "categorie:", "catégorie:", "categoría:", "categoria:", "flocc:", "klass:",
                 "категория:", "分類:", "分类:", "kategoria:", "flokkur:", "jamii:", "roinn-seòrsa:",
                 "bólkur:", "kategorija:",
             )):
@@ -498,9 +498,9 @@ def convert_wikitext_to_naiad(
                 except ValueError:
                     pass
             elif tlow.startswith((
-                "file:", "image:", "biliþ:", "datei:", "fichier:", "archivo:", "ficheiro:", "imagem:",
+                "file:", "image:", "biliþ:", "datei:", "bild:", "fichier:", "archivo:", "ficheiro:", "imagem:",
                 "restren:", "файл:", "изображение:", "文件:", "圖像:", "图像:", "plik:", "mynd:",
-                "picha:", "faidhle:", "stampa:", "immagine:",
+                "picha:", "faidhle:", "stampa:", "immagine:", "soubor:", "obrázek:", "bestand:", "afbeelding:",
             )):
                 fname = target_raw.split(":", 1)[1].strip().replace(" ", "_")
                 opts = str(wl.text or "").split("|") if wl.text else []
@@ -511,9 +511,9 @@ def convert_wikitext_to_naiad(
                     os_ = o.strip()
                     if re.match(r"^\d+px$", os_, re.I):
                         width = os_[:-2]
-                    elif os_.lower() in ("left", "right"):
-                        align = os_.lower()
-                    elif os_.lower() not in ("thumb", "thumbnail", "frame", "frameless", "center", "none", "border", "vignette", "мини"):
+                    elif os_.lower() in ("left", "right", "links", "rechts", "vlevo", "vpravo"):
+                        align = "left" if os_.lower() in ("left", "links", "vlevo") else "right"
+                    elif os_.lower() not in ("thumb", "thumbnail", "frame", "frameless", "center", "none", "border", "vignette", "мини", "miniatur", "mini", "náhled", "hochkant"):
                         caption = os_
                 emb = f"![[{fname}" + (f"|{width}" if width else "") + (f"|{align}" if align else "") + "]]"
                 if caption:
@@ -688,84 +688,91 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
     latest_categories: dict[str, tuple[str, str, str]] = {}
 
     try:
-        context = ET.iterparse(stream, events=("end",))
-        for _, elem in context:
-            tag = elem.tag.rsplit("}", 1)[-1]
-            if tag != "page":
-                continue
-            stats["total_xml_pages"] += 1
-            title = ""
-            ns = 0
-            latest_rev = ("", "", "", "")  # (rev_id, timestamp, author, text)
-            best_key = ("", -1)
-            for child in elem:
-                ctag = child.tag.rsplit("}", 1)[-1]
-                if ctag == "title":
-                    title = child.text or ""
-                elif ctag == "ns":
-                    try:
-                        ns = int(child.text or 0)
-                    except ValueError:
-                        ns = 0
-                elif ctag == "revision":
-                    rid, rts, rauth, rtxt = "", "", "", ""
-                    for rc in child:
-                        rctag = rc.tag.rsplit("}", 1)[-1]
-                        if rctag == "id":
-                            rid = rc.text or ""
-                        elif rctag == "timestamp":
-                            rts = rc.text or ""
-                        elif rctag == "contributor":
-                            for cc in rc:
-                                if cc.tag.rsplit("}", 1)[-1] in ("username", "ip"):
-                                    rauth = cc.text or ""
-                        elif rctag == "text":
-                            rtxt = rc.text or ""
-                    try:
-                        rid_int = int(rid)
-                    except ValueError:
-                        rid_int = 0
-                    if (rts, rid_int) >= best_key:
-                        best_key = (rts, rid_int)
-                        latest_rev = (rid, rts, rauth, rtxt)
-            elem.clear()
+        try:
+            context = ET.iterparse(stream, events=("end",))
+            for _, elem in context:
+                tag = elem.tag.rsplit("}", 1)[-1]
+                if tag != "page":
+                    continue
+                stats["total_xml_pages"] += 1
+                title = ""
+                ns = 0
+                latest_rev = ("", "", "", "")  # (rev_id, timestamp, author, text)
+                best_key = ("", -1)
+                for child in elem:
+                    ctag = child.tag.rsplit("}", 1)[-1]
+                    if ctag == "title":
+                        title = child.text or ""
+                    elif ctag == "ns":
+                        try:
+                            ns = int(child.text or 0)
+                        except ValueError:
+                            ns = 0
+                    elif ctag == "revision":
+                        rid, rts, rauth, rtxt = "", "", "", ""
+                        for rc in child:
+                            rctag = rc.tag.rsplit("}", 1)[-1]
+                            if rctag == "id":
+                                rid = rc.text or ""
+                            elif rctag == "timestamp":
+                                rts = rc.text or ""
+                            elif rctag == "contributor":
+                                for cc in rc:
+                                    if cc.tag.rsplit("}", 1)[-1] in ("username", "ip"):
+                                        rauth = cc.text or ""
+                            elif rctag == "text":
+                                rtxt = rc.text or ""
+                        try:
+                            rid_int = int(rid)
+                        except ValueError:
+                            rid_int = 0
+                        if (rts, rid_int) >= best_key:
+                            best_key = (rts, rid_int)
+                            latest_rev = (rid, rts, rauth, rtxt)
+                elem.clear()
 
-            if ns == 10:
-                stats["templates_seen"] += 1
-                continue
-            if ns == 6:
-                stats["files_seen"] += 1
-                continue
-            if ns == 14:
-                cname = title.split(":", 1)[1] if ":" in title else title
-                clean_cat = _clean_tag_name(cname)
-                nt = f"t/{clean_cat}" if clean_cat else None
-                if nt and (nt in latest_categories or len(latest_categories) < 500):
-                    if nt in latest_categories:
-                        stats["duplicate_page_blocks_deduped"] += 1
-                    if nt not in latest_categories or latest_rev[1] >= latest_categories[nt][0]:
-                        latest_categories[nt] = (latest_rev[1], cname, latest_rev[3])
-                continue
-            if ns != 0:
-                stats["other_ns_skipped"] += 1
-                continue
+                if ns == 10:
+                    stats["templates_seen"] += 1
+                    continue
+                if ns == 6:
+                    stats["files_seen"] += 1
+                    continue
+                if ns == 14:
+                    cname = title.split(":", 1)[1] if ":" in title else title
+                    clean_cat = _clean_tag_name(cname)
+                    nt = f"t/{clean_cat}" if clean_cat else None
+                    if nt and (nt in latest_categories or len(latest_categories) < 500):
+                        if nt in latest_categories:
+                            stats["duplicate_page_blocks_deduped"] += 1
+                        if nt not in latest_categories or latest_rev[1] >= latest_categories[nt][0]:
+                            latest_categories[nt] = (latest_rev[1], cname, latest_rev[3])
+                    continue
+                if ns != 0:
+                    stats["other_ns_skipped"] += 1
+                    continue
 
-            nt = safe_naiad_title(subwiki, title)
-            if not nt:
-                stats["empty_or_invalid_title"] += 1
-                continue
+                nt = safe_naiad_title(subwiki, title)
+                if not nt:
+                    stats["empty_or_invalid_title"] += 1
+                    continue
 
-            try:
-                rid_int = int(latest_rev[0])
-            except ValueError:
-                rid_int = 0
-            if nt in latest_mainspace:
-                stats["duplicate_page_blocks_deduped"] += 1
-                prev = latest_mainspace[nt]
-                if (latest_rev[1], rid_int) >= (prev[0], prev[1]):
+                try:
+                    rid_int = int(latest_rev[0])
+                except ValueError:
+                    rid_int = 0
+                if nt in latest_mainspace:
+                    stats["duplicate_page_blocks_deduped"] += 1
+                    prev = latest_mainspace[nt]
+                    if (latest_rev[1], rid_int) >= (prev[0], prev[1]):
+                        latest_mainspace[nt] = (latest_rev[1], rid_int, latest_rev[0], latest_rev[2], title, latest_rev[3])
+                elif len(latest_mainspace) < max_pages:
                     latest_mainspace[nt] = (latest_rev[1], rid_int, latest_rev[0], latest_rev[2], title, latest_rev[3])
-            elif len(latest_mainspace) < max_pages:
-                latest_mainspace[nt] = (latest_rev[1], rid_int, latest_rev[0], latest_rev[2], title, latest_rev[3])
+        except ET.ParseError as pe:
+            if not latest_mainspace:
+                raise
+            stats["parse_errors"] += 1
+            stats["xml_truncated_recovered"] = str(pe)
+            print(f"    [warn] recovered {len(latest_mainspace):,} pages before XML truncation ({pe})", flush=True)
 
         # Write deduplicated global tag pages (`t/<Name>.md` -> Naiad `t:<Name>` per FORMAT.md ccad675)
         for nt, (_ts, cname, ctxt) in latest_categories.items():

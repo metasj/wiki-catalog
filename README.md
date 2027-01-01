@@ -42,7 +42,7 @@ See [`schema.sql`](schema.sql), [`CHANGELOG.md`](CHANGELOG.md), and [`data/catal
 
 ## Published Hugging Face Datasets (Newpedia / Living Wiki Library)
 
-- **[`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias)** — Tier 1 modern open wikis (Step A: 30 wikis / `208,930` pages across 5 archive formats & 15+ languages), published as per-wiki Parquet (`178 MB`), cross-wiki Concordance topic index (`17.2 MB`, `139,461` topics), HTTP `Range`-mountable Naiad `NPK2` cold packs (`271.6 MB`, 16 shards, `345,176` entries), subwiki charters, and an offline `.db.zst` vault (`558 MB`).
+- **[`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias)** — Tier 1 modern open wikis (**49 wikis / `349,539` pages** across 5 archive formats & 18+ languages), published as 3 modular, independently mountable packs (`step_a_200k`: 30 wikis / `209,405` rows / `273.4 MB` `NPK2`; `step_b1_ia`: 8 IA-archived MW & DokuWiki / `66,683` rows / `61.9 MB` `NPK2`; `step_b2_kiwix`: 11 Kiwix ZIMs / `73,451` rows / `51.6 MB` `NPK2`) with per-wiki Parquet (`250.8 MB`), Concordance topic indexes, subwiki charters, and live multi-pack HTTP `Range` support via [`metasj/naiad#58`](https://github.com/metasj/naiad/pull/58).
 - **[`newpedia/vintage-pedias`](https://huggingface.co/datasets/newpedia/vintage-pedias)** — Companion `CC0-1.0` dataset for historical public-domain encyclopedias.
 
 ## Quick Start
