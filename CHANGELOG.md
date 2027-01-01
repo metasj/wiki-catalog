@@ -6,20 +6,22 @@ All notable dataset builds, evaluator versions, schema changes, and importer upg
 
 ## `2026-12-31` — Pipeline `v0.4.0` (Step A: 30 Wikis / 209k Pages, Multiprocessing, Per-Wiki Parquet & Hugging Face Hub)
 
-### Step A Benchmark & Hugging Face Publication (`metasj/living-wiki-library`)
+### Step A Benchmark & Hugging Face Publication (`newpedia/modern-pedias`)
 - Scaled archive-first ingestion to **30 diverse Tier 1 wikis** (`data/step_a_manifest.json`, `data/step_a_benchmark.json`) across **all 5 archive formats** (`mediawiki_xml`, `dokuwiki_ia`, `kiwix_zim`, `hf_parquet`, `git_markdown`) and **15+ languages/scripts**.
 - **Totals (`naiad` `Light 0.1` `ccad675`):** **`208,930` live pages** (`6.18×` Pilot 2, `33.7×` Pilot 1), **`2,310,735` internal wikilinks**, **`330,543` global tag assignments**, **`0` `left_out`**, **`0` HTTP 404s**, **`0` HTTP errors**.
-- **Storage efficiency:**
+- **Published live to [`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias) (120 files, companion to [`newpedia/vintage-pedias`](https://huggingface.co/datasets/newpedia/vintage-pedias)):**
   - **Canonical per-wiki Parquet (`zstd-6`, 30 files):** **`178.32 MB`** (`852 B/page`, `209,405` rows) — **`4.5×` smaller** than SQLite.
+  - **Concordance Topic Index (`concordance/step_a_200k/`):** **`17.18 MB`** Parquet (`139,461` unique topics, `8,799` multi-wiki topics across 2–11 wikis, boilerplate & redirects filtered).
+  - **Naiad `NPK2` Cold Packs (`cold-packs/step_a_200k/`, built via `metasj/naiad` `feat/cold-packs` `6539145`):** **`271.6 MB`** across `16` shards (`345,176` entries incl. all `d:concordance/*` records, `787 B/entry`, built in `22.4 s`). Verified live HTTP `Range` reads straight off HF Hub (`~104–115 KB` transferred per cold CLI lookup for `d:concordance/qemu`, `esolangs/Brainfuck`, and `d:concordance/amsterdam`).
+  - **Subwiki Charters (`charters/step_a_200k/`):** `61` tiny `.md` files (30 `<slug>.md` charters with `kind: published`/`language:`, 30 `d/source/<slug>.md` manifests, and 1 `Modern_Pedias.md` `kind: view` charter) for Newpedia v.0 `hot.db`.
   - **Ready-to-serve Naiad SQLite `.db`:** **`801.49 MB`** (`3,836 B/page`; compressed `.db.zst` incl. 61 navigation pages: **`558.17 MB`**).
 - **Live `naiad serve` latencies at 209k pages:** HTML p50 **`2.23 ms`**, `?raw` p50 **`0.98 ms`**, `?brief` p50 **`1.72 ms`** (verified skipping `> [!infobox]` callouts), `/s/search` FTS5 p50 **`16.86 ms`** (p95 `24.25 ms`).
-- Staged dual artifacts (`178.32 MB` Parquet + `558.17 MB` `.db.zst` + catalog metadata) ready for `scripts/publish_hf.py` upload to `metasj/living-wiki-library` once a `repo.write` HF token is active.
 
 ### Pipeline Upgrades
 - **Multiprocessing & resumable waves (`scripts/import_to_naiad.py`):** Added 4-core `ProcessPoolExecutor` conversion for both MediaWiki XML (`~3.5×` speedup on `frwikivoyage`) and Kiwix ZIM HTML, atomic per-wiki `<slug>.parquet` output, `--resume`, `--slice`, `--cleanup-staging`, and `--zst-db-out`.
 - **Naiad `Light 0.1` (`ccad675`) compatibility:** Switched tag and source staging to exported folder paths (`t/<Name>.md`, `d/source/<slug>.md`), updated live benchmark endpoint to `/s/search`, and expanded localized `Category:`/`File:`/`#REDIRECT` prefixes for Icelandic, Swahili, Scottish Gaelic, Faroese, Maltese, Italian, and Polish.
-- **New utilities:** Added [`scripts/parquet_to_naiad.py`](scripts/parquet_to_naiad.py) (materialize a Naiad SQLite `.db` directly from HF Parquet shards with optional `--subwikis` filter), [`scripts/publish_hf.py`](scripts/publish_hf.py) (Hugging Face Hub publisher + Dataset Card generator, with `--concordance-dir` & `--cold-packs-dir` support for Step B / Concordance federation), and [`scripts/build_concordance_pack.py`](scripts/build_concordance_pack.py) (builds `concordance_index.parquet` + `d:concordance/<folded_topic>` `NPK1` cold-pack streams; Step A yields `139,461` unique topics / `8,799` multi-wiki topics in `17.18 MB` Parquet).
-- **Newpedia v.0 & Concordance Step B Coordination:** Added [`docs/NEWPEDIA_V0_CONCORDANCE_COORDINATION.md`](docs/NEWPEDIA_V0_CONCORDANCE_COORDINATION.md) aligning per-wiki Parquet + `NPK1` cold packs (`metasj/naiad` `feat/cold-packs`) + `mod_subwikis.go` (`all`) for on-the-fly multi-source view compilation with write-only-on-demand (`hot.db` Copy-on-Write + `derived_from:`), and added `language:` frontmatter to subwiki charters in `scripts/build_pilot_index.py`.
+- **New utilities:** Added [`scripts/parquet_to_naiad.py`](scripts/parquet_to_naiad.py) (materialize a Naiad SQLite `.db` directly from HF Parquet shards with optional `--subwikis` filter), [`scripts/publish_hf.py`](scripts/publish_hf.py) (Hugging Face Hub publisher + Dataset Card generator, with `--concordance-dir`, `--cold-packs-dir`, `--charters-dir`, and `--license` support), and [`scripts/build_concordance_pack.py`](scripts/build_concordance_pack.py) (builds `concordance_index.parquet` + `d:concordance/<folded_topic>` `NPK2` cold-pack streams).
+- **Newpedia v.0 & Concordance Step B Coordination:** Added [`docs/NEWPEDIA_V0_CONCORDANCE_COORDINATION.md`](docs/NEWPEDIA_V0_CONCORDANCE_COORDINATION.md) aligning per-wiki Parquet + `NPK2` cold packs (`metasj/naiad` `feat/cold-packs`) + `mod_subwikis.go` (`all`) for on-the-fly multi-source view compilation with write-only-on-demand (`hot.db` Copy-on-Write + `derived_from:`), and added `language:` frontmatter to subwiki charters in `scripts/build_pilot_index.py`.
 
 ---
 
