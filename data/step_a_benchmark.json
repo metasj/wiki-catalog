@@ -40,15 +40,15 @@
             4178
           ],
           [
-            "\u00edslenskt mannanafn",
+            "íslenskt mannanafn",
             3428
           ],
           [
-            "\u00fej\u00f3\u00f0skr\u00e1rheimild",
+            "þjóðskrárheimild",
             3392
           ],
           [
-            "\u00fej\u00f3\u00f0skr\u00e1rt\u00f6lfr\u00e6\u00f0i",
+            "þjóðskrártölfræði",
             2485
           ],
           [
@@ -60,7 +60,7 @@
             1434
           ],
           [
-            "v\u00edsindavefurinn",
+            "vísindavefurinn",
             929
           ]
         ]
@@ -257,11 +257,11 @@
         "spam_pages_skipped": 1,
         "top_unmapped_templates": [
           [
-            "smachd \u00f9ghdarrais",
+            "smachd ùghdarrais",
             2187
           ],
           [
-            "bliadhna-se\u00f2l",
+            "bliadhna-seòl",
             1920
           ],
           [
@@ -340,7 +340,7 @@
             2446
           ],
           [
-            "\u00e1rstal",
+            "árstal",
             1978
           ],
           [
@@ -352,7 +352,7 @@
             457
           ],
           [
-            "sv\u00f8r\u00edkistubbi",
+            "svøríkistubbi",
             419
           ],
           [
@@ -423,7 +423,7 @@
             1500
           ],
           [
-            "log\u0127ba futbol",
+            "logħba futbol",
             1052
           ],
           [
@@ -559,15 +559,15 @@
         "large_pages_fast_path": 2,
         "top_unmapped_templates": [
           [
-            "linkwz\u00f3r",
+            "linkwzór",
             13280
           ],
           [
-            "centrujwz\u00f3r",
+            "centrujwzór",
             8580
           ],
           [
-            "formu\u0142a",
+            "formuła",
             6094
           ],
           [
@@ -587,7 +587,7 @@
             1329
           ],
           [
-            "kompletno\u015b\u0107 kr\u00f3tka",
+            "kompletność krótka",
             1188
           ]
         ]
@@ -650,7 +650,7 @@
             853
           ],
           [
-            "\u7cb5\u62fc",
+            "粵拼",
             784
           ],
           [
@@ -876,7 +876,7 @@
             7609
           ],
           [
-            "unit\u00e9",
+            "unité",
             6755
           ],
           [
@@ -1477,7 +1477,7 @@
             2282
           ],
           [
-            "\u6ce8\u610f",
+            "注意",
             1804
           ],
           [
@@ -1689,7 +1689,7 @@
             4895
           ],
           [
-            "\u57fa\u672c\u8cc7\u6599",
+            "基本資料",
             792
           ],
           [
@@ -1701,11 +1701,11 @@
             394
           ],
           [
-            "\u570b\u5bb6\u7403",
+            "國家球",
             259
           ],
           [
-            "\u9ed1\u5e55",
+            "黑幕",
             195
           ],
           [
@@ -1754,11 +1754,11 @@
         "max_page_bytes": 119160,
         "top_unmapped_templates": [
           [
-            "\u0440\u0442\u0438\u0449\u0435\u0432\u043e \u0432 \u0442\u0435\u043c\u0430\u0445",
+            "ртищево в темах",
             719
           ],
           [
-            "\u043f\u0440\u0438\u043c\u0435\u0447\u0430\u043d\u0438\u044f",
+            "примечания",
             202
           ],
           [
@@ -1766,23 +1766,23 @@
             190
           ],
           [
-            "\u043f\u0435\u0440\u0441\u043e\u043d\u0430",
+            "персона",
             177
           ],
           [
-            "\u0431\u0438\u043e\u043b\u043e\u0433\u0438\u044f",
+            "биология",
             97
           ],
           [
-            "\u0444\u043b\u043e\u0440\u0430 \u0438 \u0444\u0430\u0443\u043d\u0430",
+            "флора и фауна",
             96
           ],
           [
-            "\u0430\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u0438\u0432\u043d\u0430\u044f \u0435\u0434\u0438\u043d\u0438\u0446\u0430",
+            "административная единица",
             86
           ],
           [
-            "\u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0430\u0442\u0434",
+            "история атд",
             79
           ]
         ]
@@ -1799,7 +1799,7 @@
       "parquet_bytes": 1610106
     },
     {
-      "slug": "openwrt-dw",
+      "slug": "openwrt",
       "name": "OpenWrt Wiki (DokuWiki Technical Docs .7z)",
       "archetype": "dokuwiki_ia_7z",
       "format": "dokuwiki_ia",
@@ -1822,12 +1822,12 @@
       "naiad_stdout": "5195 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "openwrt-dw.parquet",
+      "parquet_file": "openwrt.parquet",
       "parquet_rows": 5195,
       "parquet_bytes": 8872607
     },
     {
-      "slug": "bashhackers-dw",
+      "slug": "bashhackers",
       "name": "Bash Hackers Wiki (Rescued DokuWiki .7z)",
       "archetype": "dokuwiki_ia_7z",
       "format": "dokuwiki_ia",
@@ -1850,12 +1850,12 @@
       "naiad_stdout": "170 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "bashhackers-dw.parquet",
+      "parquet_file": "bashhackers.parquet",
       "parquet_rows": 170,
       "parquet_bytes": 237388
     },
     {
-      "slug": "vikidia-es-zim",
+      "slug": "vikidia-es",
       "name": "Spanish Vikidia Encyclopedia (Kiwix ZIM HTML)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -1880,12 +1880,12 @@
       "naiad_stdout": "10000 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "vikidia-es-zim.parquet",
+      "parquet_file": "vikidia-es.parquet",
       "parquet_rows": 10000,
       "parquet_bytes": 5637256
     },
     {
-      "slug": "ptwikivoyage-zim",
+      "slug": "ptwikivoyage",
       "name": "Portuguese Wikivoyage (Kiwix ZIM HTML)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -1910,7 +1910,7 @@
       "naiad_stdout": "4623 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "ptwikivoyage-zim.parquet",
+      "parquet_file": "ptwikivoyage.parquet",
       "parquet_rows": 4623,
       "parquet_bytes": 7843784
     },
@@ -1942,7 +1942,7 @@
       "parquet_bytes": 5638178
     },
     {
-      "slug": "tldr-git",
+      "slug": "tldr",
       "name": "tldr-pages CLI Wiki (Git Markdown Repo)",
       "archetype": "git_markdown_wiki",
       "format": "git_markdown",
@@ -1964,7 +1964,7 @@
       "naiad_stdout": "4998 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "tldr-git.parquet",
+      "parquet_file": "tldr.parquet",
       "parquet_rows": 4998,
       "parquet_bytes": 871705
     }

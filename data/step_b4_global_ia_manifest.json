@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "incubatorwiki",
+    "wiki_id": "incubator.wikimedia.org",
+    "name": "Wikimedia Incubator (255+ Minority & Endangered Languages)",
+    "archetype": "wikimedia_incubator_xml",
+    "format": "mediawiki_xml",
+    "language": "mul",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://incubator.wikimedia.org",
+    "url": "https://dumps.wikimedia.org/incubatorwiki/latest/incubatorwiki-latest-pages-articles.xml.bz2",
+    "filename": "incubatorwiki-latest-pages-articles.xml.bz2",
+    "max_pages": 20000
+  },
+  {
+    "slug": "muenchenwiki",
+    "wiki_id": "muenchenwiki.de",
+    "name": "München Wiki (German Civic Regiowiki .zst)",
+    "archetype": "independent_mediawiki_zst",
+    "format": "mediawiki_xml",
+    "language": "de",
+    "license": "GFDL-1.3",
+    "base_url": "https://www.muenchenwiki.de",
+    "url": "https://archive.org/download/wiki-www.muenchenwiki.de_w-20250415/www.muenchenwiki.de_w-20250415-history.xml.zst",
+    "filename": "www.muenchenwiki.de_w-20250415-history.xml.zst",
+    "max_pages": 15000
+  },
+  {
+    "slug": "cordobapedia",
+    "wiki_id": "cordobapedia.wikanda.es",
+    "name": "Cordobapedia (Spanish Civic Encyclopedia .7z)",
+    "archetype": "independent_mediawiki_7z",
+    "format": "mediawiki_xml",
+    "language": "es",
+    "license": "CC-BY-SA-3.0",
+    "base_url": "https://cordobapedia.wikanda.es",
+    "url": "https://archive.org/download/wiki-cordobapediawikandaes_w/cordobapediawikandaes_w-20140114-history.xml.7z",
+    "filename": "cordobapediawikandaes_w-20140114-history.xml.7z",
+    "max_pages": 15000
+  },
+  {
+    "slug": "lokalhistoriewiki",
+    "wiki_id": "lokalhistoriewiki.no",
+    "name": "Lokalhistoriewiki (Norwegian Local History Encyclopedia .7z)",
+    "archetype": "independent_mediawiki_7z",
+    "format": "mediawiki_xml",
+    "language": "nb",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://lokalhistoriewiki.no",
+    "url": "https://archive.org/download/wiki-lokalhistoriewikino/lokalhistoriewikino-20140312-history.xml.7z",
+    "filename": "lokalhistoriewikino-20140312-history.xml.7z",
+    "max_pages": 15000
+  },
+  {
+    "slug": "ruwikivoyage",
+    "wiki_id": "ru.wikivoyage.org",
+    "name": "Russian Wikivoyage (Wikimedia Travel Guide XML)",
+    "archetype": "wikimedia_official_xml",
+    "format": "mediawiki_xml",
+    "language": "ru",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://ru.wikivoyage.org",
+    "url": "https://dumps.wikimedia.org/ruwikivoyage/latest/ruwikivoyage-latest-pages-articles.xml.bz2",
+    "filename": "ruwikivoyage-latest-pages-articles.xml.bz2",
+    "max_pages": 12000
+  },
+  {
+    "slug": "jawikivoyage",
+    "wiki_id": "ja.wikivoyage.org",
+    "name": "Japanese Wikivoyage (Wikimedia Travel Guide XML)",
+    "archetype": "wikimedia_official_xml",
+    "format": "mediawiki_xml",
+    "language": "ja",
+    "license": "CC-BY-SA-4.0",
+    "base_url": "https://ja.wikivoyage.org",
+    "url": "https://dumps.wikimedia.org/jawikivoyage/latest/jawikivoyage-latest-pages-articles.xml.bz2",
+    "filename": "jawikivoyage-latest-pages-articles.xml.bz2",
+    "max_pages": 8000
+  },
+  {
+    "slug": "gwikifr",
+    "wiki_id": "gwiki.fr",
+    "name": "GWiki (French Community MediaWiki .7z)",
+    "archetype": "independent_mediawiki_7z",
+    "format": "mediawiki_xml",
+    "language": "fr",
+    "license": "CC-BY-SA-3.0",
+    "base_url": "https://gwiki.fr",
+    "url": "https://archive.org/download/wiki-gwikifr_w/gwikifr_w-20120606-history.xml.7z",
+    "filename": "gwikifr_w-20120606-history.xml.7z",
+    "max_pages": 10000
+  }
+]

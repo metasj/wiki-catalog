@@ -4,6 +4,29 @@ All notable dataset builds, evaluator versions, schema changes, and importer upg
 
 ---
 
+## `2027-01-02` — Pipeline `v0.6.0` (Canonical Format-Free Subwiki Slugs, Multi-Source Merging & Step B Waves B3–B4: 64 Wikis / 506k Pages)
+
+### Canonical Format-Free Subwiki Slugs & Multi-Source Merging
+- **Format-free subwiki identity (`scripts/import_to_naiad.py`, `scripts/build_concordance_pack.py`):** Added `canonical_subwiki_slug()` stripping archive-format suffixes (`-zim`, `-dw`, `-git`, `-xml`, `-ia`, `-hf`, `-parquet`, `-dokuwiki`, `-mediawiki`, `-kiwix`, `-dump`) so subwiki names reflect wiki identity rather than ingestion format. Added `_merge_parquet_rows()` to combine multiple archive sources sharing a `wiki_id` (preferring substantive, newer, richer pages) and `manual_review_conflicts.json` flagging when distinct `wiki_id`s collide on the same short slug. Added defensive format-suffix warnings in `scripts/build_concordance_pack.py`.
+- **Retroactive canonicalization across existing 3 packs:** Canonicalized all 19 previously suffixed subwikis across `step_a_200k` (`openwrt`, `bashhackers`, `vikidia-es`, `ptwikivoyage`, `tldr`), `step_b1_ia` (`ubuntu-fr`, `zaanwiki`, `severance`), and `step_b2_kiwix` (`archlinux`, `proofwiki`, `consumerrights`, `vikidia-en/fr/it/eu`, `riichi`, `zdoom`, `scratch-fr`, `installgentoo`), rebuilt all 3 Concordance indexes, `NPK2` cold packs, and charters, synced to HF, and deleted all stale suffixed files.
+
+### Wave B3 — Major Open Kiwix ZIMs & Stack Exchange Q&A (`data/step_b3_open_zims_manifest.json`, `data/step_b3_open_zims_benchmark.json`)
+- **Kiwix Stack Exchange ZIM fix (`scripts/import_to_naiad.py`):** Fixed `import_kiwix_zim` so Pass 1 prioritizes substantive non-redirect HTML articles (and strictly filters `questions/` on `kiwix_zim_qa` Stack Exchange ZIMs instead of letting alphabetical `a/<id>` short-URL redirects consume `max_pages`), while Pass 2 emits only resolved redirects targeting imported articles; also preserved `<pre>` code blocks and `<blockquote>` blocks in `html_to_naiad_md`.
+- Imported **8 Tier 1 Kiwix ZIMs** (`en`, `pt`, `ru`, `ca`): `citizendium` (`14,994` pages), `openstreetmap` (`14,998`), `dwarffortress` (`12,000`), `linguistics-se` (`10,000`, `16.22 MB` Parquet), `astronomy-se` (`9,998`, `14.44 MB` Parquet), `vikidia-pt` (`5,606`), `vikidia-ru` (`453`), and `vikidia-ca` (`784`).
+- **Totals:** **`68,841` pages** (`57.72 MB` Zstd-6 Parquet, `0` `left_out`, `0` HTTP 404s, HTML p50 `3.45 ms`, `?raw` p50 `0.94 ms`, FTS5 search p50 `13.02 ms`).
+- **Concordance & `NPK2` Cold Packs (`step_b3_open_zims`):** `59,339` unique topics (`7.06 MB` Parquet) + `127,514` `NPK2` entries across 8 shards (`85.46 MB`, `670 B/entry`, built in `11.37 s`).
+
+### Wave B4 — Global IA MediaWikis, Wikimedia Incubator & Multilingual Wikivoyage (`data/step_b4_global_ia_manifest.json`, `data/step_b4_global_ia_benchmark.json`)
+- Imported **7 Tier 1 global wikis** (`mul`, `de`, `es`, `nb`, `ru`, `ja`, `fr`): `incubatorwiki` (`20,498` pages across 255+ minority/endangered languages), `muenchenwiki` (`15,498`), `cordobapedia` (`14,999`), `lokalhistoriewiki` (`15,500`), `ruwikivoyage` (`8,721`), `jawikivoyage` (`3,131`), and `gwikifr` (`10,499`, recovered cleanly before XML truncation). (`wiki-wikiwebru` was replaced after its single IA datanode `dn904605` returned persistent HTTP 503.)
+- **Totals:** **`88,853` pages** (`45.75 MB` Zstd-6 Parquet, `0` `left_out`, `0` HTTP 404s, HTML p50 `3.31 ms`, `?raw` p50 `0.95 ms`, FTS5 search p50 `7.74 ms`).
+- **Concordance & `NPK2` Cold Packs (`step_b4_global_ia`):** `74,197` unique topics (`7.00 MB` Parquet) + `162,476` `NPK2` entries across 8 shards (`73.97 MB`, `455 B/entry`, built in `10.59 s`).
+
+### 5-Pack Hugging Face Federation (`newpedia/modern-pedias`) & Tooling
+- Added reusable [`scripts/generate_charters.py`](scripts/generate_charters.py) and [`scripts/update_hf_card.py`](scripts/update_hf_card.py) (plus `--skip-readme` in [`scripts/publish_hf.py`](scripts/publish_hf.py)) to publish unified multi-pack Dataset Cards exposing `all_tier1` plus all per-pack & `_concordance` configs.
+- **Live 5-Pack HTTP `Range` Verification (`metasj/naiad#58` `cb055fd`):** Mounted all **5 packs (`48` shards, `873,223` entries, `547.04 MB` `NPK2`, `64` wikis, `506,765` pages across `24` languages)** directly from Hugging Face Hub: `GET /Amsterdam` compiled **18 canonical subwikis across all 5 packs** with `0` format suffixes, `GET /QEMU` compiled `5` subwikis, direct `?raw` cold reads succeeded across all 5 packs (including `astronomy-se`, `citizendium`, `ruwikivoyage`, `jawikivoyage`), and hot SQLite writes remained **`0`**.
+
+---
+
 ## `2027-01-01` — Pipeline `v0.5.0` (Step B Waves B1 & B2: +19 Wikis / +140k Pages, Modular Multi-Pack `NPK2` & Truncated-XML Recovery)
 
 ### Wave B1 — IA-Archived MediaWikis & DokuWikis (`data/step_b1_ia_manifest.json`, `data/step_b1_ia_benchmark.json`)

@@ -1036,20 +1036,30 @@ def import_dokuwiki_ia(spec: dict, work_dir: Path, md_root: Path) -> dict:
     }
 
 
-def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict) -> str:
+def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict, src_path: str = "") -> str:
     soup = BeautifulSoup(html_str, "html.parser")
-    for bad in soup.select("script, style, nav, footer, .mw-editsection, .navbox, .metadata"):
+    for bad in soup.select("script, style, nav, footer, header, .mw-editsection, .navbox, .metadata"):
         bad.decompose()
-    lines = ["---", f"source: {spec['base_url']}/{urllib.parse.quote(title)}", f"license: {spec['license']}", "tags: [kiwix-zim]", "---", f"# {title}", ""]
+    src_u = f"{spec['base_url']}/{src_path.lstrip('/')}" if src_path else f"{spec['base_url']}/{urllib.parse.quote(title)}"
+    tag_name = "stack-exchange" if spec.get("archetype") == "kiwix_zim_qa" else "kiwix-zim"
+    lines = ["---", f"source: {src_u}", f"license: {spec['license']}", f"tags: [{tag_name}]", "---", f"# {title}", ""]
     body = soup.find("body") or soup
-    for el in body.find_all(["h1", "h2", "h3", "h4", "p", "ul", "ol", "table"], recursive=True):
-        if el.find_parent(["table", "ul", "ol"]):
+    for el in body.find_all(["h1", "h2", "h3", "h4", "p", "blockquote", "pre", "ul", "ol", "table"], recursive=True):
+        if el.find_parent(["table", "ul", "ol", "blockquote", "pre"]):
             continue
         if el.name in ("h1", "h2", "h3", "h4"):
             lvl = int(el.name[1])
             t = el.get_text(" ", strip=True)
             if t and t != title:
                 lines.append(f"\n{'#' * lvl} {t}\n")
+        elif el.name == "pre":
+            code = el.get_text("\n", strip=False).strip("\n")
+            if code:
+                lines.append(f"```\n{code}\n```\n")
+        elif el.name == "blockquote":
+            qt = el.get_text(" ", strip=True)
+            if qt:
+                lines.append("\n".join(f"> {ln}" for ln in qt.splitlines()) + "\n")
         elif el.name == "p":
             # Rewrite internal <a> to Naiad wikilinks
             for a in el.find_all("a", href=True):
@@ -1103,8 +1113,13 @@ def _zim_convert_chunk(args):
     md_root = Path(md_root_str)
     written = 0
     max_b = 0
-    for nt, title, html_str in batch:
-        md = html_to_naiad_md(subwiki, title, html_str, spec)
+    for item in batch:
+        if len(item) == 4:
+            nt, title, html_str, src_path = item
+        else:
+            nt, title, html_str = item
+            src_path = ""
+        md = html_to_naiad_md(subwiki, title, html_str, spec, src_path=src_path)
         mb = len(md.encode("utf-8"))
         if mb > max_b:
             max_b = mb
@@ -1137,9 +1152,10 @@ def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
     }
     max_pages = spec.get("max_pages", 2000)
     workers = max(1, int(spec.get("_workers", 1)))
+    is_qa = spec.get("archetype") == "kiwix_zim_qa"
     pending_redirects: list[tuple[str, str]] = []
     valid_titles: set[str] = set()
-    html_buf: list[tuple[str, str, str]] = []
+    html_buf: list[tuple[str, str, str, str]] = []
 
     def _flush_html_buf():
         if not html_buf:
@@ -1157,20 +1173,31 @@ def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
             stats["max_page_bytes"] = max(stats["max_page_bytes"], mb)
         html_buf.clear()
 
+    # Pass 1: prioritize substantive non-redirect HTML articles up to max_pages
+    # so short-URL redirect namespaces (e.g. Stack Exchange a/<id>, q/<id>) never starve real content.
     for idx in range(zim.all_entry_count):
-        if (stats["mainspace_written"] + len(html_buf) + len(pending_redirects)) >= max_pages:
+        if (stats["mainspace_written"] + len(html_buf)) >= max_pages:
             break
         entry = zim.get_entry_by_id(idx)
         path = entry.path
         if path.startswith(("_", "-", "I/", "M/", "X/")):
             stats["non_html_skipped"] += 1
             continue
-        if entry.is_redirect:
-            tgt = entry.get_redirect_entry().title or entry.get_redirect_entry().path
-            nt = safe_naiad_title(subwiki, entry.title or path)
-            nt_t = safe_naiad_title(subwiki, tgt)
-            if nt and nt_t:
-                pending_redirects.append((nt, nt_t))
+        if is_qa:
+            # Stack Exchange ZIMs store actual Q&A pages under questions/<id>/<slug>
+            if not path.startswith("questions/") or path in ("questions/", "questions/index.html"):
+                stats["non_html_skipped"] += 1
+                continue
+            if entry.is_redirect:
+                stats["non_html_skipped"] += 1
+                continue
+        elif entry.is_redirect:
+            if len(pending_redirects) < max_pages:
+                tgt = entry.get_redirect_entry().title or entry.get_redirect_entry().path
+                nt = safe_naiad_title(subwiki, entry.title or path)
+                nt_t = safe_naiad_title(subwiki, tgt)
+                if nt and nt_t:
+                    pending_redirects.append((nt, nt_t))
             continue
         item = entry.get_item()
         if not item.mimetype.startswith("text/html"):
@@ -1178,33 +1205,30 @@ def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
             continue
         title = entry.title or path
         nt = safe_naiad_title(subwiki, title)
-        if not nt:
+        if not nt or nt.lower() in valid_titles:
             continue
         html_str = bytes(item.content).decode("utf-8", errors="replace")
         valid_titles.add(nt.lower())
-        html_buf.append((nt, title, html_str))
+        html_buf.append((nt, title, html_str, path))
         if len(html_buf) >= 1200:
             _flush_html_buf()
 
     _flush_html_buf()
 
-    # Pass 2: resolve redirects against imported valid_titles so out-of-slice redirects never 404
+    # Pass 2: emit only resolved redirects pointing to imported mainspace pages (no broken-redirect flood)
     for nt, nt_t in pending_redirects:
-        out_p = md_root / (nt + ".md")
-        out_p.parent.mkdir(parents=True, exist_ok=True)
+        if nt.lower() in valid_titles:
+            continue
         if nt_t.lower() in valid_titles:
+            out_p = md_root / (nt + ".md")
+            out_p.parent.mkdir(parents=True, exist_ok=True)
             out_p.write_text(
                 f"---\nlicense: {spec['license']}\ntags: [redirect]\n---\nRedirect to [[{nt_t}]].\n",
                 encoding="utf-8",
             )
             stats["redirects_written"] += 1
+            valid_titles.add(nt.lower())
         else:
-            out_p.write_text(
-                f"---\nlicense: {spec['license']}\nquality: [broken-redirect]\n---\n"
-                f"> [!note] Unresolved Redirect\n"
-                f"> Original ZIM entry redirected to `[[{nt_t}]]`, which lies outside this imported slice.\n",
-                encoding="utf-8",
-            )
             stats["dangling_redirects_flagged"] += 1
 
     t_conv = time.perf_counter() - t_conv0
@@ -1466,10 +1490,57 @@ def _parse_fm_quick(md: str) -> dict:
     return fm
 
 
-def write_wiki_parquet(wiki_md: Path, spec: dict, parquet_dir: Path, row_group_size: int = 10_000) -> tuple[Path, int, int]:
+FORMAT_SUFFIX_RE = re.compile(
+    r"(?:-(?:zim|dw|git|xml|ia|hf|parquet|dokuwiki|mediawiki|kiwix|dump))+$",
+    re.I,
+)
+
+
+def canonical_subwiki_slug(slug: str) -> str:
+    """Strip ingestion-format suffixes (-zim, -dw, -git, etc.) so subwiki names reflect wiki identity."""
+    clean = FORMAT_SUFFIX_RE.sub("", (slug or "").strip()).strip("-_")
+    return clean or (slug or "").strip()
+
+
+def _is_redirect_md(md: str) -> bool:
+    head = md[:400].lower()
+    return "tags: [redirect]" in head or "redirect to [[" in head
+
+
+def _merge_parquet_rows(existing_p: Path, new_buf: dict[str, list]) -> pa.Table:
+    """Combine multiple archive sources for the same subwiki (preferring substantive, newer, richer pages)."""
+    old_tbl = pq.read_table(str(existing_p))
+    cols = [f.name for f in PARQUET_SCHEMA]
+    merged: dict[str, tuple[tuple[int, str, int], list]] = {}
+
+    def _ingest_dict(d: dict[str, list], n: int):
+        for i in range(n):
+            title = d["title"][i]
+            key = title.casefold()
+            md = d["markdown"][i]
+            rank = (0 if _is_redirect_md(md) else 1, str(d["source_date"][i] or ""), int(d["bytes"][i] or 0))
+            prev = merged.get(key)
+            if prev is None or rank > prev[0]:
+                merged[key] = (rank, [d[c][i] for c in cols])
+
+    old_d = old_tbl.to_pydict()
+    _ingest_dict(old_d, old_tbl.num_rows)
+    _ingest_dict(new_buf, len(new_buf["title"]))
+
+    out_buf: dict[str, list] = {c: [] for c in cols}
+    for key in sorted(merged.keys()):
+        row = merged[key][1]
+        for idx, c in enumerate(cols):
+            out_buf[c].append(row[idx])
+    return pa.table(out_buf, schema=PARQUET_SCHEMA)
+
+
+def write_wiki_parquet(
+    wiki_md: Path, spec: dict, parquet_dir: Path, row_group_size: int = 10_000, merge_existing: bool = False
+) -> tuple[Path, int, int]:
     """Atomically write all converted FORMAT.md pages for one wiki to `<parquet_dir>/<slug>.parquet`."""
     parquet_dir.mkdir(parents=True, exist_ok=True)
-    slug = spec["slug"]
+    slug = canonical_subwiki_slug(spec["slug"])
     final_p = parquet_dir / f"{slug}.parquet"
     tmp_p = parquet_dir / f".{slug}.parquet.tmp"
     if tmp_p.exists():
@@ -1481,6 +1552,40 @@ def write_wiki_parquet(wiki_md: Path, spec: dict, parquet_dir: Path, row_group_s
     default_lic = spec.get("license", "")
     buf: dict[str, list] = {f.name: [] for f in PARQUET_SCHEMA}
     total_rows = 0
+
+    def _collect_all() -> dict[str, list]:
+        all_buf: dict[str, list] = {f.name: [] for f in PARQUET_SCHEMA}
+        for fp in sorted(wiki_md.rglob("*.md")):
+            rel = fp.relative_to(wiki_md).as_posix()[:-3]
+            if rel.startswith("t/"):
+                title = "t:" + rel[2:]
+            elif rel.startswith("d/"):
+                title = "d:" + rel[2:]
+            else:
+                title = rel
+            md = fp.read_text(encoding="utf-8", errors="replace")
+            fm = _parse_fm_quick(md)
+            all_buf["wiki_id"].append(wiki_id)
+            all_buf["subwiki"].append(slug)
+            all_buf["title"].append(title)
+            all_buf["markdown"].append(md)
+            all_buf["license"].append(str(fm.get("license") or default_lic))
+            all_buf["language"].append(lang)
+            all_buf["archetype"].append(arch)
+            all_buf["source_url"].append(str(fm.get("source") or ""))
+            all_buf["source_rev"].append(str(fm.get("source_rev") or ""))
+            all_buf["source_date"].append(str(fm.get("source_date") or ""))
+            all_buf["tags"].append(fm.get("tags") if isinstance(fm.get("tags"), list) else [])
+            all_buf["quality"].append(fm.get("quality") if isinstance(fm.get("quality"), list) else [])
+            all_buf["bytes"].append(len(md.encode("utf-8")))
+        return all_buf
+
+    if merge_existing and final_p.exists():
+        merged_tbl = _merge_parquet_rows(final_p, _collect_all())
+        pq.write_table(merged_tbl, str(tmp_p), compression="zstd", compression_level=6, row_group_size=row_group_size)
+        tmp_p.rename(final_p)
+        return final_p, merged_tbl.num_rows, final_p.stat().st_size
+
     writer = pq.ParquetWriter(str(tmp_p), PARQUET_SCHEMA, compression="zstd", compression_level=6)
     try:
         def _flush():
@@ -1550,6 +1655,41 @@ def main():
     pq_dir = Path(args.parquet_dir) if args.parquet_dir else None
     report_p = Path(args.report_out)
 
+    # Normalize every subwiki slug to canonical format-free identity; combine matching wiki_ids or flag conflicts for manual review.
+    seen_slug_wid: dict[str, str] = {}
+    manual_review_conflicts: list[dict] = []
+    cleaned_manifest: list[dict] = []
+    for raw_spec in manifest:
+        s = dict(raw_spec)
+        orig_slug = s["slug"]
+        slug = canonical_subwiki_slug(orig_slug)
+        s["slug"] = slug
+        wid = (s.get("wiki_id") or urllib.parse.urlparse(s.get("base_url", "")).netloc or slug).lower()
+        if slug in seen_slug_wid:
+            if seen_slug_wid[slug] == wid:
+                s["_merge_existing"] = True
+                print(f"  [merge] combining additional source for subwiki '{slug}' ({wid})", flush=True)
+            else:
+                conflict = {
+                    "slug": slug,
+                    "existing_wiki_id": seen_slug_wid[slug],
+                    "conflicting_wiki_id": wid,
+                    "conflicting_name": s.get("name", ""),
+                    "conflicting_url": s.get("url", ""),
+                    "action": "flagged_for_manual_review",
+                }
+                manual_review_conflicts.append(conflict)
+                print(f"  [REVIEW CONFLICT] subwiki '{slug}' matches two distinct wiki_ids ({seen_slug_wid[slug]} vs {wid}) — flagged for manual review", flush=True)
+                continue
+        else:
+            seen_slug_wid[slug] = wid
+        cleaned_manifest.append(s)
+    manifest = cleaned_manifest
+    if manual_review_conflicts:
+        conflict_p = work_dir / "manual_review_conflicts.json"
+        work_dir.mkdir(parents=True, exist_ok=True)
+        conflict_p.write_text(json.dumps(manual_review_conflicts, indent=2, ensure_ascii=False), encoding="utf-8")
+
     prev_by_slug: dict[str, dict] = {}
     if args.resume:
         if report_p.exists():
@@ -1557,7 +1697,7 @@ def main():
                 old_rep = json.loads(report_p.read_text(encoding="utf-8"))
                 for w in old_rep.get("pilot_wikis", []):
                     if not w.get("error") and w.get("naiad_exit_code", 0) == 0 and w.get("naiad_stdout"):
-                        prev_by_slug[w["slug"]] = w
+                        prev_by_slug[canonical_subwiki_slug(w["slug"])] = w
             except Exception:
                 pass
     else:
@@ -1595,7 +1735,7 @@ def main():
     per_wiki_results = []
     for spec in manifest:
         slug = spec["slug"]
-        if args.resume and slug in prev_by_slug:
+        if args.resume and slug in prev_by_slug and not spec.get("_merge_existing"):
             if not pq_dir or (pq_dir / f"{slug}.parquet").exists():
                 per_wiki_results.append(prev_by_slug[slug])
                 continue
@@ -1654,7 +1794,9 @@ def main():
 
             pq_msg = ""
             if pq_dir is not None:
-                pq_path, pq_rows, pq_bytes = write_wiki_parquet(wiki_md, spec, pq_dir)
+                pq_path, pq_rows, pq_bytes = write_wiki_parquet(
+                    wiki_md, spec, pq_dir, merge_existing=bool(spec.get("_merge_existing"))
+                )
                 res["parquet_file"] = pq_path.name
                 res["parquet_rows"] = pq_rows
                 res["parquet_bytes"] = pq_bytes

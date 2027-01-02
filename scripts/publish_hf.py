@@ -172,7 +172,7 @@ Built and maintained by [`metasj/wiki-catalog`](https://github.com/metasj/wiki-c
 Each row represents one converted wiki page in Naiad `FORMAT.md` format:
 
 - `wiki_id` (`string`): Canonical upstream host/ID (e.g., `esolangs.org`, `is.wikipedia.org`).
-- `subwiki` (`string`): Short namespace prefix inside the unified vault (e.g., `esolangs`, `openwrt-dw`).
+- `subwiki` (`string`): Short namespace prefix inside the unified vault (e.g., `esolangs`, `openwrt`).
 - `title` (`string`): Full Naiad page title (`<subwiki>/<Title>` or `t:<Tag>`).
 - `markdown` (`large_string`): Complete `FORMAT.md` document including YAML frontmatter (`source`, `license`, `author`, `source_rev`, `source_date`, `tags`, `quality`), Obsidian `> [!infobox]` callouts, fenced code blocks, GFM tables, and scoped `[[wikilinks]]`.
 - `license` (`string`): Exact per-page SPDX license identifier (`CC0-1.0`, `MIT`, `CC-BY-SA-3.0`, `CC-BY-SA-4.0`, `GFDL-1.3`).
@@ -199,7 +199,7 @@ python3 scripts/parquet_to_naiad.py \\
   --parquet-dir ./data/tier1/{pack_name} \\
   --naiad-bin /path/to/naiad \\
   --db-out ./living_wiki.db \\
-  --subwikis esolangs,postmarketos,openwrt-dw
+  --subwikis esolangs,postmarketos,openwrt
 ```
 {cold_quickstart}{zst_section}
 ## Included Wikis ({len(wikis)} Sources)
@@ -228,6 +228,7 @@ def main():
     ap.add_argument("--catalog-dir", default="data", help="Local wiki-catalog data/ directory for metadata snapshots")
     ap.add_argument("--license", default="cc-by-sa-4.0", help="HF Dataset Card license frontmatter value")
     ap.add_argument("--private", action="store_true", help="Create repo as private if new")
+    ap.add_argument("--skip-readme", action="store_true", help="Skip overwriting README.md (use update_hf_card.py for multi-pack repos)")
     args = ap.parse_args()
 
     token = os.environ.get("HF_WRITE_TOKEN") or os.environ.get("HF_TOKEN")
@@ -252,24 +253,25 @@ def main():
     has_charters = bool(args.charters_dir and Path(args.charters_dir).exists())
 
     # 1. Upload Dataset Card README.md
-    readme_text = build_readme(
-        bench,
-        args.repo_id,
-        args.pack_name,
-        zst_rel,
-        concordance_stats=conc_stats,
-        cold_manifest=cold_manifest,
-        has_charters=has_charters,
-        license_id=args.license,
-    )
-    api.upload_file(
-        path_or_fileobj=readme_text.encode("utf-8"),
-        path_in_repo="README.md",
-        repo_id=args.repo_id,
-        repo_type="dataset",
-        commit_message=f"Update dataset card for {args.pack_name}",
-    )
-    print("Uploaded README.md", flush=True)
+    if not args.skip_readme:
+        readme_text = build_readme(
+            bench,
+            args.repo_id,
+            args.pack_name,
+            zst_rel,
+            concordance_stats=conc_stats,
+            cold_manifest=cold_manifest,
+            has_charters=has_charters,
+            license_id=args.license,
+        )
+        api.upload_file(
+            path_or_fileobj=readme_text.encode("utf-8"),
+            path_in_repo="README.md",
+            repo_id=args.repo_id,
+            repo_type="dataset",
+            commit_message=f"Update dataset card for {args.pack_name}",
+        )
+        print("Uploaded README.md", flush=True)
 
     # 2. Upload per-wiki Parquet files
     api.upload_folder(

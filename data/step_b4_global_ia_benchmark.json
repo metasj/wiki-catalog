@@ -1,0 +1,687 @@
+{
+  "generated_at": "2027-01-02T02:41:09Z",
+  "workers": 2,
+  "pilot_wikis": [
+    {
+      "slug": "incubatorwiki",
+      "name": "Wikimedia Incubator (255+ Minority & Endangered Languages)",
+      "archetype": "wikimedia_incubator_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/incubatorwiki/latest/incubatorwiki-latest-pages-articles.xml.bz2",
+      "download_bytes": 199438410,
+      "download_s": 57.428,
+      "extract_s": 0.0,
+      "convert_s": 277.295,
+      "stats": {
+        "total_xml_pages": 570632,
+        "duplicate_page_blocks_deduped": 5,
+        "mainspace_written": 17991,
+        "redirects_written": 2007,
+        "categories_written": 500,
+        "templates_seen": 47757,
+        "files_seen": 18,
+        "other_ns_skipped": 48259,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 1587,
+        "templates_harmonized": 289,
+        "templates_unmapped": 39890,
+        "media_embeds": 16286,
+        "max_page_bytes": 1783203,
+        "dangling_redirects_flagged": 164,
+        "vandalism_bombs_skipped": 1,
+        "large_pages_fast_path": 3,
+        "spam_pages_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "interwiki",
+            8400
+          ],
+          [
+            "wn/hu/forr\u00e1s",
+            763
+          ],
+          [
+            "wp/qug/commonscat",
+            605
+          ],
+          [
+            "test wiki",
+            574
+          ],
+          [
+            "wt/sc/top",
+            528
+          ],
+          [
+            "wn/hu/d\u00e1tum",
+            504
+          ],
+          [
+            "wt/sc/bottom",
+            480
+          ],
+          [
+            "wp/qug/taxobox",
+            480
+          ]
+        ]
+      },
+      "language": "mul",
+      "naiad_import_s": 21.891,
+      "total_s": 356.614,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "20498 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "incubatorwiki.parquet",
+      "parquet_rows": 20498,
+      "parquet_bytes": 8357788
+    },
+    {
+      "slug": "muenchenwiki",
+      "name": "M\u00fcnchen Wiki (German Civic Regiowiki .zst)",
+      "archetype": "independent_mediawiki_zst",
+      "format": "mediawiki_xml",
+      "license": "GFDL-1.3",
+      "archive_url": "https://archive.org/download/wiki-www.muenchenwiki.de_w-20250415/www.muenchenwiki.de_w-20250415-history.xml.zst",
+      "download_bytes": 27407600,
+      "download_s": 3.114,
+      "extract_s": 0.001,
+      "convert_s": 66.819,
+      "stats": {
+        "total_xml_pages": 157975,
+        "duplicate_page_blocks_deduped": 86558,
+        "mainspace_written": 12190,
+        "redirects_written": 2808,
+        "categories_written": 500,
+        "templates_seen": 1476,
+        "files_seen": 11790,
+        "other_ns_skipped": 6792,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 43,
+        "templates_harmonized": 6223,
+        "templates_unmapped": 19748,
+        "media_embeds": 6678,
+        "max_page_bytes": 104371,
+        "dangling_redirects_flagged": 254,
+        "spam_pages_skipped": 2,
+        "top_unmapped_templates": [
+          [
+            "infobox stra\u00dfe",
+            6115
+          ],
+          [
+            "lage",
+            6000
+          ],
+          [
+            "wl2",
+            2540
+          ],
+          [
+            "\u00f6pnv",
+            1806
+          ],
+          [
+            "wikipedia-artikel",
+            1570
+          ],
+          [
+            "adresse",
+            1392
+          ],
+          [
+            "website",
+            1181
+          ],
+          [
+            "chronik",
+            512
+          ]
+        ]
+      },
+      "language": "de",
+      "naiad_import_s": 17.256,
+      "total_s": 87.19,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "15498 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "muenchenwiki.parquet",
+      "parquet_rows": 15498,
+      "parquet_bytes": 6506706
+    },
+    {
+      "slug": "cordobapedia",
+      "name": "Cordobapedia (Spanish Civic Encyclopedia .7z)",
+      "archetype": "independent_mediawiki_7z",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-cordobapediawikandaes_w/cordobapediawikandaes_w-20140114-history.xml.7z",
+      "download_bytes": 14066464,
+      "download_s": 2.067,
+      "extract_s": 3.622,
+      "convert_s": 18.059,
+      "stats": {
+        "total_xml_pages": 38845,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 14618,
+        "redirects_written": 381,
+        "categories_written": 0,
+        "templates_seen": 0,
+        "files_seen": 0,
+        "other_ns_skipped": 0,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 7,
+        "templates_harmonized": 21,
+        "templates_unmapped": 16863,
+        "media_embeds": 322,
+        "max_page_bytes": 40191,
+        "dangling_redirects_flagged": 115,
+        "spam_pages_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "infoimagen",
+            7746
+          ],
+          [
+            "gfdl",
+            4572
+          ],
+          [
+            "pd",
+            1596
+          ],
+          [
+            "a\u00f1o",
+            755
+          ],
+          [
+            "cc-by-sa",
+            373
+          ],
+          [
+            "ateneogfdl",
+            360
+          ],
+          [
+            "na\u00f1o",
+            202
+          ],
+          [
+            "fa\u00f1o",
+            199
+          ]
+        ]
+      },
+      "language": "es",
+      "naiad_import_s": 8.741,
+      "total_s": 32.489,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "14999 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "cordobapedia.parquet",
+      "parquet_rows": 14999,
+      "parquet_bytes": 1655853
+    },
+    {
+      "slug": "lokalhistoriewiki",
+      "name": "Lokalhistoriewiki (Norwegian Local History Encyclopedia .7z)",
+      "archetype": "independent_mediawiki_7z",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://archive.org/download/wiki-lokalhistoriewikino/lokalhistoriewikino-20140312-history.xml.7z",
+      "download_bytes": 41015709,
+      "download_s": 3.167,
+      "extract_s": 30.274,
+      "convert_s": 84.411,
+      "stats": {
+        "total_xml_pages": 89467,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 12465,
+        "redirects_written": 2535,
+        "categories_written": 500,
+        "templates_seen": 2001,
+        "files_seen": 35946,
+        "other_ns_skipped": 16049,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 31,
+        "templates_harmonized": 2589,
+        "templates_unmapped": 17193,
+        "media_embeds": 2487,
+        "max_page_bytes": 407503,
+        "dangling_redirects_flagged": 454,
+        "large_pages_fast_path": 1,
+        "top_unmapped_templates": [
+          [
+            "thumb h\u00f8yre",
+            2977
+          ],
+          [
+            "thumb",
+            1418
+          ],
+          [
+            "f1",
+            1206
+          ],
+          [
+            "byline",
+            1167
+          ],
+          [
+            "artikkelkoord",
+            1128
+          ],
+          [
+            "folketelling person",
+            775
+          ],
+          [
+            "\u00e5rstall",
+            545
+          ],
+          [
+            "sitat",
+            542
+          ]
+        ]
+      },
+      "language": "nb",
+      "naiad_import_s": 22.179,
+      "total_s": 140.031,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "15500 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "lokalhistoriewiki.parquet",
+      "parquet_rows": 15500,
+      "parquet_bytes": 9022369
+    },
+    {
+      "slug": "ruwikivoyage",
+      "name": "Russian Wikivoyage (Wikimedia Travel Guide XML)",
+      "archetype": "wikimedia_official_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/ruwikivoyage/latest/ruwikivoyage-latest-pages-articles.xml.bz2",
+      "download_bytes": 31305038,
+      "download_s": 7.314,
+      "extract_s": 0.0,
+      "convert_s": 213.302,
+      "stats": {
+        "total_xml_pages": 28372,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 7251,
+        "redirects_written": 970,
+        "categories_written": 500,
+        "templates_seen": 708,
+        "files_seen": 18316,
+        "other_ns_skipped": 619,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 64,
+        "templates_harmonized": 49001,
+        "templates_unmapped": 311254,
+        "media_embeds": 10060,
+        "max_page_bytes": 284795,
+        "dangling_redirects_flagged": 13,
+        "top_unmapped_templates": [
+          [
+            "monument",
+            231799
+          ],
+          [
+            "listing",
+            48972
+          ],
+          [
+            "natural monument",
+            20364
+          ],
+          [
+            "monument-duplicate",
+            9856
+          ],
+          [
+            "monument by",
+            7990
+          ],
+          [
+            "footer",
+            7235
+          ],
+          [
+            "monument kz",
+            5228
+          ],
+          [
+            "pagebanner",
+            3412
+          ]
+        ]
+      },
+      "language": "ru",
+      "naiad_import_s": 18.793,
+      "total_s": 239.409,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "8721 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "ruwikivoyage.parquet",
+      "parquet_rows": 8721,
+      "parquet_bytes": 15151331
+    },
+    {
+      "slug": "jawikivoyage",
+      "name": "Japanese Wikivoyage (Wikimedia Travel Guide XML)",
+      "archetype": "wikimedia_official_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/jawikivoyage/latest/jawikivoyage-latest-pages-articles.xml.bz2",
+      "download_bytes": 6583862,
+      "download_s": 1.8,
+      "extract_s": 0.0,
+      "convert_s": 30.787,
+      "stats": {
+        "total_xml_pages": 5336,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 2548,
+        "redirects_written": 83,
+        "categories_written": 500,
+        "templates_seen": 1045,
+        "files_seen": 0,
+        "other_ns_skipped": 854,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 76,
+        "templates_harmonized": 3000,
+        "templates_unmapped": 37952,
+        "media_embeds": 2018,
+        "max_page_bytes": 104029,
+        "dangling_redirects_flagged": 10,
+        "top_unmapped_templates": [
+          [
+            "vcard",
+            11859
+          ],
+          [
+            "marker",
+            4857
+          ],
+          [
+            "mapshape",
+            2298
+          ],
+          [
+            "pagebanner",
+            1887
+          ],
+          [
+            "ispartof",
+            1671
+          ],
+          [
+            "status",
+            1543
+          ],
+          [
+            "mapframe",
+            1371
+          ],
+          [
+            "geo",
+            1206
+          ]
+        ]
+      },
+      "language": "ja",
+      "naiad_import_s": 5.939,
+      "total_s": 38.526,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "3131 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "jawikivoyage.parquet",
+      "parquet_rows": 3131,
+      "parquet_bytes": 2527888
+    },
+    {
+      "slug": "gwikifr",
+      "name": "GWiki (French Community MediaWiki .7z)",
+      "archetype": "independent_mediawiki_7z",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://archive.org/download/wiki-gwikifr_w/gwikifr_w-20120606-history.xml.7z",
+      "download_bytes": 5759892,
+      "download_s": 1.554,
+      "extract_s": 0.581,
+      "convert_s": 23.71,
+      "stats": {
+        "total_xml_pages": 45350,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 9632,
+        "redirects_written": 367,
+        "categories_written": 500,
+        "templates_seen": 529,
+        "files_seen": 19453,
+        "other_ns_skipped": 6869,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 1,
+        "pages_with_raw_html": 959,
+        "templates_harmonized": 7866,
+        "templates_unmapped": 26478,
+        "media_embeds": 1329,
+        "max_page_bytes": 36883,
+        "xml_truncated_recovered": "mismatched tag: line 1504300, column 2",
+        "dangling_redirects_flagged": 73,
+        "spam_pages_skipped": 1,
+        "top_unmapped_templates": [
+          [
+            "infobox pnj",
+            2743
+          ],
+          [
+            "gwbbcode",
+            2136
+          ],
+          [
+            "localisation",
+            2090
+          ],
+          [
+            "infobox arme",
+            1462
+          ],
+          [
+            "en construction",
+            1381
+          ],
+          [
+            "infobox comp\u00e9tence",
+            1307
+          ],
+          [
+            "drop",
+            1302
+          ],
+          [
+            "liste simple collectionneur (objet propos\u00e9)",
+            1097
+          ]
+        ]
+      },
+      "language": "fr",
+      "naiad_import_s": 10.686,
+      "total_s": 36.531,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "10499 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "gwikifr.parquet",
+      "parquet_rows": 10499,
+      "parquet_bytes": 2523511
+    }
+  ],
+  "parquet_export": {
+    "total_rows": 88846,
+    "total_bytes": 45745446,
+    "shards": [
+      {
+        "file": "cordobapedia.parquet",
+        "bytes": 1655853,
+        "rows": 14999
+      },
+      {
+        "file": "gwikifr.parquet",
+        "bytes": 2523511,
+        "rows": 10499
+      },
+      {
+        "file": "incubatorwiki.parquet",
+        "bytes": 8357788,
+        "rows": 20498
+      },
+      {
+        "file": "jawikivoyage.parquet",
+        "bytes": 2527888,
+        "rows": 3131
+      },
+      {
+        "file": "lokalhistoriewiki.parquet",
+        "bytes": 9022369,
+        "rows": 15500
+      },
+      {
+        "file": "muenchenwiki.parquet",
+        "bytes": 6506706,
+        "rows": 15498
+      },
+      {
+        "file": "ruwikivoyage.parquet",
+        "bytes": 15151331,
+        "rows": 8721
+      }
+    ]
+  },
+  "naiad_db_zst": null,
+  "naiad_benchmark": {
+    "db_bytes": 228978688,
+    "pages": 88853,
+    "names": 317600,
+    "links": 628765,
+    "tags": 93492,
+    "redlink_names": 229314,
+    "bytes_per_page": 2577.1,
+    "dbstat_bytes": {
+      "revisions": 92483584,
+      "search_data": 68952064,
+      "sqlite_autoindex_names_1": 15241216,
+      "names": 13619200,
+      "links_page": 8327168,
+      "links": 8155136,
+      "pages": 4976640,
+      "sqlite_autoindex_pages_1": 4608000,
+      "tags": 2523136,
+      "tags_page": 2498560,
+      "revision_key": 1929216,
+      "revisions_page": 1519616,
+      "search_docsize": 1314816,
+      "pages_name": 1150976,
+      "tagcounts": 344064,
+      "search_idx": 319488,
+      "named_page": 122880,
+      "named": 122880,
+      "sqlite_schema": 20480,
+      "words_page": 4096,
+      "words": 4096,
+      "watchover": 4096,
+      "users": 4096,
+      "upload_sessions_author": 4096,
+      "upload_sessions": 4096,
+      "topics_page": 4096,
+      "topics": 4096,
+      "tasks": 4096,
+      "talk_wanted": 4096,
+      "talk_texts_note": 4096,
+      "talk_texts": 4096,
+      "talk_source": 4096,
+      "talk_langs": 4096,
+      "talk_helpers": 4096,
+      "tagtree_page": 4096,
+      "tagtree_child": 4096,
+      "tagtree": 4096,
+      "standing": 4096,
+      "sqlite_sequence": 4096,
+      "sqlite_autoindex_users_1": 4096,
+      "sqlite_autoindex_upload_sessions_1": 4096,
+      "sqlite_autoindex_sessions_1": 4096,
+      "sqlite_autoindex_live_rooms_1": 4096,
+      "sqlite_autoindex_image_crops_1": 4096,
+      "sqlite_autoindex_blob_files_1": 4096,
+      "sessions_expires": 4096,
+      "sessions": 4096,
+      "search_config": 4096,
+      "revisions_own": 4096,
+      "revisions_author": 4096,
+      "reports_open": 4096,
+      "reports": 4096,
+      "redirects_target": 4096,
+      "redirects": 4096,
+      "redirect_files": 4096,
+      "pages_deleted": 4096,
+      "notes_parent": 4096,
+      "notes_page": 4096,
+      "notes_open": 4096,
+      "notes_author": 4096,
+      "notes": 4096,
+      "note_targets": 4096,
+      "note_anchors_page": 4096,
+      "note_anchors": 4096,
+      "module_seen": 4096,
+      "moderators": 4096,
+      "mine_name": 4096,
+      "mine": 4096,
+      "live_rooms": 4096,
+      "live_discarded": 4096,
+      "listed_topic": 4096,
+      "listed_files": 4096,
+      "listed": 4096,
+      "joined": 4096,
+      "image_crops_page": 4096,
+      "image_crops_lookup": 4096,
+      "image_crops": 4096,
+      "heldvotes": 4096,
+      "held_state": 4096,
+      "held_open": 4096,
+      "held": 4096,
+      "editions": 4096,
+      "drafter": 4096,
+      "charters_mark": 4096,
+      "charters": 4096,
+      "blob_files_sha": 4096,
+      "blob_files_fold": 4096,
+      "blob_files_author_time": 4096,
+      "blob_files": 4096
+    },
+    "http_404_count": 0,
+    "http_errors": 0,
+    "http_error_samples": [],
+    "http_latency_ms": {
+      "page_html_p50": 3.31,
+      "page_html_p95": 7.63,
+      "page_raw_p50": 0.95,
+      "page_raw_p95": 1.29,
+      "page_brief_p50": 1.21,
+      "page_brief_p95": 2.79,
+      "search_p50": 7.74,
+      "search_p95": 14.4
+    }
+  }
+}

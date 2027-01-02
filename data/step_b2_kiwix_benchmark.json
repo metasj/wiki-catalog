@@ -3,7 +3,7 @@
   "workers": 4,
   "pilot_wikis": [
     {
-      "slug": "archlinux-zim",
+      "slug": "archlinux",
       "name": "ArchWiki (English Linux Documentation Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -28,12 +28,12 @@
       "naiad_stdout": "12000 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "archlinux-zim.parquet",
+      "parquet_file": "archlinux.parquet",
       "parquet_rows": 12000,
       "parquet_bytes": 8892318
     },
     {
-      "slug": "proofwiki-zim",
+      "slug": "proofwiki",
       "name": "ProofWiki (Mathematical Proofs Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -58,12 +58,12 @@
       "naiad_stdout": "15000 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "proofwiki-zim.parquet",
+      "parquet_file": "proofwiki.parquet",
       "parquet_rows": 15000,
       "parquet_bytes": 2850944
     },
     {
-      "slug": "consumerrights-zim",
+      "slug": "consumerrights",
       "name": "Consumer Rights Wiki (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -88,12 +88,12 @@
       "naiad_stdout": "3175 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "consumerrights-zim.parquet",
+      "parquet_file": "consumerrights.parquet",
       "parquet_rows": 3175,
       "parquet_bytes": 3681582
     },
     {
-      "slug": "vikidia-en-zim",
+      "slug": "vikidia-en",
       "name": "English Vikidia Encyclopedia (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -118,12 +118,12 @@
       "naiad_stdout": "9441 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "vikidia-en-zim.parquet",
+      "parquet_file": "vikidia-en.parquet",
       "parquet_rows": 9441,
       "parquet_bytes": 3369970
     },
     {
-      "slug": "vikidia-fr-zim",
+      "slug": "vikidia-fr",
       "name": "French Vikidia Encyclopedia (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -148,12 +148,12 @@
       "naiad_stdout": "15000 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "vikidia-fr-zim.parquet",
+      "parquet_file": "vikidia-fr.parquet",
       "parquet_rows": 15000,
       "parquet_bytes": 6701836
     },
     {
-      "slug": "vikidia-it-zim",
+      "slug": "vikidia-it",
       "name": "Italian Vikidia Encyclopedia (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -178,12 +178,12 @@
       "naiad_stdout": "10000 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "vikidia-it-zim.parquet",
+      "parquet_file": "vikidia-it.parquet",
       "parquet_rows": 10000,
       "parquet_bytes": 2244014
     },
     {
-      "slug": "vikidia-eu-zim",
+      "slug": "vikidia-eu",
       "name": "Basque Vikidia Encyclopedia (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -208,12 +208,12 @@
       "naiad_stdout": "1697 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "vikidia-eu-zim.parquet",
+      "parquet_file": "vikidia-eu.parquet",
       "parquet_rows": 1697,
       "parquet_bytes": 987226
     },
     {
-      "slug": "riichi-zim",
+      "slug": "riichi",
       "name": "Riichi Mahjong Wiki (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -238,12 +238,12 @@
       "naiad_stdout": "1318 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "riichi-zim.parquet",
+      "parquet_file": "riichi.parquet",
       "parquet_rows": 1318,
       "parquet_bytes": 626073
     },
     {
-      "slug": "zdoom-zim",
+      "slug": "zdoom",
       "name": "ZDoom Engine Wiki (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -268,12 +268,12 @@
       "naiad_stdout": "4584 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "zdoom-zim.parquet",
+      "parquet_file": "zdoom.parquet",
       "parquet_rows": 4584,
       "parquet_bytes": 1365633
     },
     {
-      "slug": "scratch-fr-zim",
+      "slug": "scratch-fr",
       "name": "French Scratch Wiki (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -298,12 +298,12 @@
       "naiad_stdout": "675 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "scratch-fr-zim.parquet",
+      "parquet_file": "scratch-fr.parquet",
       "parquet_rows": 675,
       "parquet_bytes": 208183
     },
     {
-      "slug": "installgentoo-zim",
+      "slug": "installgentoo",
       "name": "InstallGentoo Wiki (Kiwix ZIM)",
       "archetype": "kiwix_zim_html",
       "format": "kiwix_zim",
@@ -328,7 +328,7 @@
       "naiad_stdout": "561 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "installgentoo-zim.parquet",
+      "parquet_file": "installgentoo.parquet",
       "parquet_rows": 561,
       "parquet_bytes": 638373
     }

@@ -1,6 +1,6 @@
 [
   {
-    "slug": "ubuntu-fr-dw",
+    "slug": "ubuntu-fr",
     "wiki_id": "doc.ubuntu-fr.org",
     "name": "Ubuntu-fr Documentation Wiki (French DokuWiki .7z)",
     "archetype": "dokuwiki_ia_7z",
@@ -13,7 +13,7 @@
     "max_pages": 10000
   },
   {
-    "slug": "zaanwiki-dw",
+    "slug": "zaanwiki",
     "wiki_id": "zaanwiki.nl",
     "name": "Zaanwiki (Dutch Regional Encyclopedia DokuWiki .7z)",
     "archetype": "dokuwiki_ia_7z",
@@ -26,7 +26,7 @@
     "max_pages": 10000
   },
   {
-    "slug": "severance-dw",
+    "slug": "severance",
     "wiki_id": "severance.wiki",
     "name": "Severance Wiki (English DokuWiki .7z)",
     "archetype": "dokuwiki_ia_7z",

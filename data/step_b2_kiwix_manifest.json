@@ -1,6 +1,6 @@
 [
   {
-    "slug": "archlinux-zim",
+    "slug": "archlinux",
     "wiki_id": "wiki.archlinux.org",
     "name": "ArchWiki (English Linux Documentation Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -13,7 +13,7 @@
     "max_pages": 12000
   },
   {
-    "slug": "proofwiki-zim",
+    "slug": "proofwiki",
     "wiki_id": "proofwiki.org",
     "name": "ProofWiki (Mathematical Proofs Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -26,7 +26,7 @@
     "max_pages": 15000
   },
   {
-    "slug": "consumerrights-zim",
+    "slug": "consumerrights",
     "wiki_id": "consumerrights.wiki",
     "name": "Consumer Rights Wiki (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -39,7 +39,7 @@
     "max_pages": 5000
   },
   {
-    "slug": "vikidia-en-zim",
+    "slug": "vikidia-en",
     "wiki_id": "en.vikidia.org",
     "name": "English Vikidia Encyclopedia (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -52,7 +52,7 @@
     "max_pages": 10000
   },
   {
-    "slug": "vikidia-fr-zim",
+    "slug": "vikidia-fr",
     "wiki_id": "fr.vikidia.org",
     "name": "French Vikidia Encyclopedia (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -65,7 +65,7 @@
     "max_pages": 15000
   },
   {
-    "slug": "vikidia-it-zim",
+    "slug": "vikidia-it",
     "wiki_id": "it.vikidia.org",
     "name": "Italian Vikidia Encyclopedia (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -78,7 +78,7 @@
     "max_pages": 10000
   },
   {
-    "slug": "vikidia-eu-zim",
+    "slug": "vikidia-eu",
     "wiki_id": "eu.vikidia.org",
     "name": "Basque Vikidia Encyclopedia (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -91,7 +91,7 @@
     "max_pages": 8000
   },
   {
-    "slug": "riichi-zim",
+    "slug": "riichi",
     "wiki_id": "riichi.wiki",
     "name": "Riichi Mahjong Wiki (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -104,7 +104,7 @@
     "max_pages": 3000
   },
   {
-    "slug": "zdoom-zim",
+    "slug": "zdoom",
     "wiki_id": "zdoom.org/wiki",
     "name": "ZDoom Engine Wiki (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -117,7 +117,7 @@
     "max_pages": 8000
   },
   {
-    "slug": "scratch-fr-zim",
+    "slug": "scratch-fr",
     "wiki_id": "fr.scratch-wiki.info",
     "name": "French Scratch Wiki (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",
@@ -130,7 +130,7 @@
     "max_pages": 3000
   },
   {
-    "slug": "installgentoo-zim",
+    "slug": "installgentoo",
     "wiki_id": "wiki.installgentoo.com",
     "name": "InstallGentoo Wiki (Kiwix ZIM)",
     "archetype": "kiwix_zim_html",

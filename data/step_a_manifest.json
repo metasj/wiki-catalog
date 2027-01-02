@@ -312,7 +312,7 @@
     "max_pages": 3000
   },
   {
-    "slug": "openwrt-dw",
+    "slug": "openwrt",
     "wiki_id": "openwrt.org",
     "name": "OpenWrt Wiki (DokuWiki Technical Docs .7z)",
     "archetype": "dokuwiki_ia_7z",
@@ -322,11 +322,14 @@
     "base_url": "https://openwrt.org",
     "url": "https://archive.org/download/wiki-openwrt.org-20230923/openwrt.org-20230923-pages.7z",
     "filename": "openwrt.org-20230923-pages.7z",
-    "include_prefixes": ["docs/", "toh/"],
+    "include_prefixes": [
+      "docs/",
+      "toh/"
+    ],
     "max_pages": 8000
   },
   {
-    "slug": "bashhackers-dw",
+    "slug": "bashhackers",
     "wiki_id": "wiki.bash-hackers.org",
     "name": "Bash Hackers Wiki (Rescued DokuWiki .7z)",
     "archetype": "dokuwiki_ia_7z",
@@ -339,7 +342,7 @@
     "max_pages": 2000
   },
   {
-    "slug": "vikidia-es-zim",
+    "slug": "vikidia-es",
     "wiki_id": "es.vikidia.org",
     "name": "Spanish Vikidia Encyclopedia (Kiwix ZIM HTML)",
     "archetype": "kiwix_zim_html",
@@ -352,7 +355,7 @@
     "max_pages": 10000
   },
   {
-    "slug": "ptwikivoyage-zim",
+    "slug": "ptwikivoyage",
     "wiki_id": "pt.wikivoyage.org",
     "name": "Portuguese Wikivoyage (Kiwix ZIM HTML)",
     "archetype": "kiwix_zim_html",
@@ -379,7 +382,7 @@
     "max_pages": 3000
   },
   {
-    "slug": "tldr-git",
+    "slug": "tldr",
     "wiki_id": "tldr.sh",
     "name": "tldr-pages CLI Wiki (Git Markdown Repo)",
     "archetype": "git_markdown_wiki",

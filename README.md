@@ -36,13 +36,15 @@ See [`schema.sql`](schema.sql), [`CHANGELOG.md`](CHANGELOG.md), and [`data/catal
     - `scripts/build_concordance_pack.py` — Builds cross-wiki `concordance_index.parquet` and `d:concordance/<folded_topic>` streams for `naiad cold build` (`NPK2`).
     - `scripts/parquet_to_naiad.py` — Materializes a local Naiad SQLite `.db` directly from any subset of per-wiki Parquet shards (`--subwikis`).
     - `scripts/publish_hf.py` — Publishes per-wiki Parquet, Concordance index, `NPK2` cold packs, subwiki charters, `.db.zst`, catalog metadata, and Dataset Card to Hugging Face Hub.
+    - `scripts/generate_charters.py` — Generates canonical `<slug>.md` (`kind: published`) subwiki charters and `d/source/<slug>.md` provenance cards from wave manifests/benchmarks.
+    - `scripts/update_hf_card.py` — Builds and uploads the unified multi-pack Hugging Face Dataset Card (`README.md`) across all published Tier 1 packs.
     - `scripts/build_pilot_index.py` — Generates browseable `index`, `<slug>` charters (`kind: published`, `title:`, `language:`), and `<slug>/Contents` navigation pages.
     - `scripts/build_pilot_browser.py` — Builds standalone interactive HTML inspection browsers from live `naiad serve` renders.
     - `scripts/naiad_size_benchmark.py` — Per-archetype Naiad SQLite storage sizing benchmark.
 
 ## Published Hugging Face Datasets (Newpedia / Living Wiki Library)
 
-- **[`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias)** — Tier 1 modern open wikis (**49 wikis / `349,539` pages** across 5 archive formats & 18+ languages), published as 3 modular, independently mountable packs (`step_a_200k`: 30 wikis / `209,405` rows / `273.4 MB` `NPK2`; `step_b1_ia`: 8 IA-archived MW & DokuWiki / `66,683` rows / `61.9 MB` `NPK2`; `step_b2_kiwix`: 11 Kiwix ZIMs / `73,451` rows / `51.6 MB` `NPK2`) with per-wiki Parquet (`250.8 MB`), Concordance topic indexes, subwiki charters, and live multi-pack HTTP `Range` support via [`metasj/naiad#58`](https://github.com/metasj/naiad/pull/58).
+- **[`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias)** — Tier 1 modern open wikis (**64 wikis / `506,765` pages** across 5 archive formats & **24 languages**, canonical format-free subwiki slugs), published as **5 modular, independently mountable packs** (`step_a_200k`: 30 wikis / `208,930` pages; `step_b1_ia`: 8 IA-archived MW & DokuWiki / `66,679` pages; `step_b2_kiwix`: 11 Kiwix ZIMs / `73,462` pages; `step_b3_open_zims`: 8 Kiwix ZIMs & Stack Exchange Q&A / `68,841` pages; `step_b4_global_ia`: 7 global IA MediaWikis, Wikimedia Incubator & ru/ja Wikivoyage / `88,853` pages) with per-wiki Parquet (`354.26 MB`), Concordance topic indexes, `48` `NPK2` cold-pack shards (`547.04 MB`, `873,223` entries), subwiki charters, and live 5-pack HTTP `Range` support via [`metasj/naiad#58`](https://github.com/metasj/naiad/pull/58).
 - **[`newpedia/vintage-pedias`](https://huggingface.co/datasets/newpedia/vintage-pedias)** — Companion `CC0-1.0` dataset for historical public-domain encyclopedias.
 
 ## Quick Start

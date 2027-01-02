@@ -66,6 +66,10 @@ _REDIRECT_RE = re.compile(
     re.IGNORECASE,
 )
 _FM_SPLIT_RE = re.compile(r"^---\n(.*?)\n---\n?", re.DOTALL)
+_FORMAT_SUFFIX_RE = re.compile(
+    r"(?:-(?:zim|dw|git|xml|ia|hf|parquet|dokuwiki|mediawiki|kiwix|dump))+$",
+    re.I,
+)
 
 
 def fold_title(s: str) -> str:
@@ -136,8 +140,12 @@ def main():
     cold_fh = gzip.open(out / "cold_pages.jsonl.gz", "wt", encoding="utf-8", compresslevel=6) if args.emit_cold_pages else None
     global_meta_seen: set[str] = set()
     case_collisions_resolved = 0
+    warned_suffixes: set[str] = set()
     try:
         for fp in files:
+            if _FORMAT_SUFFIX_RE.search(fp.stem) and fp.stem not in warned_suffixes:
+                warned_suffixes.add(fp.stem)
+                print(f"[warn] Parquet file '{fp.name}' has a format suffix; expected canonical subwiki slug.", flush=True)
             tbl = pq.read_table(
                 fp,
                 columns=["subwiki", "title", "markdown", "license", "language", "source_date", "bytes"],
@@ -177,6 +185,9 @@ def main():
                     skipped_meta += 1
                     continue
                 subwiki = cols["subwiki"][i]
+                if _FORMAT_SUFFIX_RE.search(subwiki) and subwiki not in warned_suffixes:
+                    warned_suffixes.add(subwiki)
+                    print(f"[warn] subwiki '{subwiki}' has a format suffix; expected canonical slug.", flush=True)
                 bare = title.split("/", 1)[1]
                 key = fold_title(bare)
                 if not key or key in BOILERPLATE_TITLES:

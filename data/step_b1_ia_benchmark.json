@@ -3,7 +3,7 @@
   "workers": 4,
   "pilot_wikis": [
     {
-      "slug": "ubuntu-fr-dw",
+      "slug": "ubuntu-fr",
       "name": "Ubuntu-fr Documentation Wiki (French DokuWiki .7z)",
       "archetype": "dokuwiki_ia_7z",
       "format": "dokuwiki_ia",
@@ -26,12 +26,12 @@
       "naiad_stdout": "5897 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "ubuntu-fr-dw.parquet",
+      "parquet_file": "ubuntu-fr.parquet",
       "parquet_rows": 5897,
       "parquet_bytes": 9838680
     },
     {
-      "slug": "zaanwiki-dw",
+      "slug": "zaanwiki",
       "name": "Zaanwiki (Dutch Regional Encyclopedia DokuWiki .7z)",
       "archetype": "dokuwiki_ia_7z",
       "format": "dokuwiki_ia",
@@ -54,12 +54,12 @@
       "naiad_stdout": "4954 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "zaanwiki-dw.parquet",
+      "parquet_file": "zaanwiki.parquet",
       "parquet_rows": 4954,
       "parquet_bytes": 3479982
     },
     {
-      "slug": "severance-dw",
+      "slug": "severance",
       "name": "Severance Wiki (English DokuWiki .7z)",
       "archetype": "dokuwiki_ia_7z",
       "format": "dokuwiki_ia",
@@ -82,7 +82,7 @@
       "naiad_stdout": "355 pages",
       "naiad_left_out_count": 0,
       "naiad_left_out_samples": [],
-      "parquet_file": "severance-dw.parquet",
+      "parquet_file": "severance.parquet",
       "parquet_rows": 355,
       "parquet_bytes": 373287
     },
@@ -130,11 +130,11 @@
             979
           ],
           [
-            "edituj \u010dl\u00e1nek",
+            "edituj článek",
             524
           ],
           [
-            "zkontrolov\u00e1no",
+            "zkontrolováno",
             460
           ],
           [
@@ -164,7 +164,7 @@
     },
     {
       "slug": "fuerthwiki",
-      "name": "F\u00fcrthWiki (German Civic Regiowiki MediaWiki .zst)",
+      "name": "FürthWiki (German Civic Regiowiki MediaWiki .zst)",
       "archetype": "independent_mediawiki_zst",
       "format": "mediawiki_xml",
       "license": "CC-BY-SA-3.0",
@@ -201,11 +201,11 @@
             2970
           ],
           [
-            "bilder dieses geb\u00e4udes",
+            "bilder dieses gebäudes",
             2744
           ],
           [
-            "geb\u00e4ude",
+            "gebäude",
             2542
           ],
           [
@@ -217,7 +217,7 @@
             982
           ],
           [
-            "stra\u00dfe",
+            "straße",
             889
           ],
           [
@@ -272,11 +272,11 @@
             671
           ],
           [
-            "cadre portail/ent\u00eate",
+            "cadre portail/entête",
             547
           ],
           [
-            "cadre portail/d\u00e9but",
+            "cadre portail/début",
             536
           ],
           [
