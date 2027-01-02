@@ -93,6 +93,39 @@ def format_bare_wikilink(
     return f"[[{bare}{sep}{lbl}]]"
 
 
+def _default_article_template(spec: dict) -> str:
+    """Return Naiad FORMAT.md `article:` URL template for d/source/<slug> (empty if non-derivable)."""
+    base = (spec.get("base_url") or "").rstrip("/")
+    if not base:
+        return ""
+    fmt = spec.get("format", "")
+    arch = spec.get("archetype", "")
+    if arch == "kiwix_zim_qa" or fmt == "hf_parquet":
+        # Stack Exchange URLs contain numeric question IDs; HF datasets have arbitrary URLs.
+        return ""
+    if fmt == "mediawiki_xml":
+        return f"{base}/wiki/{{}}"
+    return f"{base}/{{}}"
+
+
+def _derive_source_url(spec: dict, full_title: str) -> str:
+    """Deterministically reconstruct upstream source URL from d/source/<slug> `article:` template."""
+    tmpl = _default_article_template(spec)
+    if not tmpl or "/" not in full_title or full_title.startswith(("t:", "d:")):
+        return ""
+    bare = full_title.split("/", 1)[1]
+    if spec.get("format") == "mediawiki_xml":
+        return tmpl.replace("{}", urllib.parse.quote(bare.replace(" ", "_"), safe="/:"))
+    return tmpl.replace("{}", urllib.parse.quote(bare, safe="/:"))
+
+
+def _render_slim_fm(lines: list[str]) -> str:
+    """Render YAML frontmatter block only if at least one per-page override field is present."""
+    if not lines:
+        return ""
+    return "---\n" + "\n".join(lines) + "\n---\n"
+
+
 def download_file(url: str, dest: Path) -> tuple[float, int]:
     t0 = time.perf_counter()
     if dest.exists() and dest.stat().st_size > 0:
@@ -249,27 +282,29 @@ def convert_wikitext_to_naiad(
         is_dangling = bool(valid_titles is not None and (not target or target.lower() not in valid_titles))
         if is_dangling:
             stats["dangling_redirects_flagged"] = stats.get("dangling_redirects_flagged", 0) + 1
-            fm = [
-                "---",
-                f"source: {meta.get('source_url', '')}",
-                f"license: {meta.get('license', 'CC-BY-SA-4.0')}",
-                f"source_rev: {meta.get('rev_id', '')}",
-                "quality: [broken-redirect]",
-                "---",
-                f"> [!note] Unresolved Redirect",
-                f"> Original wiki redirected to `[[{target or m_redir.group(1)}]]`, which is absent from this archived dump.\n",
-            ]
-            return "\n".join(fm), False
-        fm = [
-            "---",
-            f"source: {meta.get('source_url', '')}",
-            f"license: {meta.get('license', 'CC-BY-SA-4.0')}",
-            f"source_rev: {meta.get('rev_id', '')}",
-            "tags: [redirect]",
-            "---",
-            f"Redirect to [[{target or m_redir.group(1)}]].\n",
-        ]
-        return "\n".join(fm), True
+            fm_lines = []
+            if meta.get("full_frontmatter"):
+                if meta.get("source_url"):
+                    fm_lines.append(f"source: {meta['source_url']}")
+                fm_lines.append(f"license: {meta.get('license', 'CC-BY-SA-4.0')}")
+            if meta.get("rev_id"):
+                fm_lines.append(f"source_rev: {meta['rev_id']}")
+            fm_lines.append("quality: [broken-redirect]")
+            return (
+                _render_slim_fm(fm_lines)
+                + f"> [!note] Unresolved Redirect\n"
+                + f"> Original wiki redirected to `[[{target or m_redir.group(1)}]]`, which is absent from this archived dump.\n",
+                False,
+            )
+        fm_lines = []
+        if meta.get("full_frontmatter"):
+            if meta.get("source_url"):
+                fm_lines.append(f"source: {meta['source_url']}")
+            fm_lines.append(f"license: {meta.get('license', 'CC-BY-SA-4.0')}")
+        if meta.get("rev_id"):
+            fm_lines.append(f"source_rev: {meta['rev_id']}")
+        fm_lines.append("tags: [redirect]")
+        return _render_slim_fm(fm_lines) + f"Redirect to [[{target or m_redir.group(1)}]].\n", True
 
     # Track raw HTML presence before cleaning
     if re.search(r"<(?:div|span|table|font|center|style|script)\b", raw, re.I):
@@ -619,26 +654,31 @@ def convert_wikitext_to_naiad(
     tags = list(dict.fromkeys(tags))[:100]
     quality_flags = list(dict.fromkeys(quality_flags))[:20]
 
-    # Assemble Naiad FORMAT.md document
-    out = ["---"]
-    if meta.get("source_url"):
-        out.append(f"source: {meta['source_url']}")
-    out.append(f"license: {meta.get('license', 'CC-BY-SA-4.0')}")
+    # Assemble Naiad FORMAT.md document (slim frontmatter by default: inherit source/license from d/source/<slug>)
+    fm_lines: list[str] = []
+    if meta.get("full_frontmatter"):
+        if meta.get("source_url"):
+            fm_lines.append(f"source: {meta['source_url']}")
+        fm_lines.append(f"license: {meta.get('license', 'CC-BY-SA-4.0')}")
     if meta.get("author"):
-        out.append(f"author: {meta['author']}")
+        fm_lines.append(f"author: {meta['author']}")
     if meta.get("rev_id"):
-        out.append(f"source_rev: {meta['rev_id']}")
+        fm_lines.append(f"source_rev: {meta['rev_id']}")
     if meta.get("rev_date"):
-        out.append(f"source_date: {meta['rev_date']}")
+        fm_lines.append(f"source_date: {meta['rev_date']}")
     if tags:
-        out.append("tags:")
+        fm_lines.append("tags:")
         for tg in tags:
-            out.append(f"  - {tg}")
+            fm_lines.append(f"  - {tg}")
     if quality_flags:
-        out.append("quality:")
+        fm_lines.append("quality:")
         for qf in quality_flags:
-            out.append(f"  - {qf}")
-    out.append("---")
+            fm_lines.append(f"  - {qf}")
+    out: list[str] = []
+    if fm_lines:
+        out.append("---")
+        out.extend(fm_lines)
+        out.append("---")
     if infobox_blocks:
         out.append("\n\n".join(infobox_blocks))
         out.append("")
@@ -798,10 +838,12 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
             print(f"    [warn] recovered {len(latest_mainspace):,} pages before XML truncation ({pe})", flush=True)
 
         # Write deduplicated global tag pages (`t/<Name>.md` -> Naiad `t:<Name>` per FORMAT.md ccad675)
+        full_fm = bool(spec.get("_full_frontmatter"))
         for nt, (_ts, cname, ctxt) in latest_categories.items():
             out_p = md_root / (nt + ".md")
             out_p.parent.mkdir(parents=True, exist_ok=True)
-            out_p.write_text(f"---\nlicense: {spec['license']}\n---\n# {cname}\n\n{ctxt[:1000]}\n", encoding="utf-8")
+            fm_hdr = f"---\nlicense: {spec['license']}\n---\n" if full_fm else ""
+            out_p.write_text(f"{fm_hdr}# {cname}\n\n{ctxt[:1000]}\n", encoding="utf-8")
             stats["categories_written"] += 1
 
         # Build set of valid non-spam imported targets for dangling-redirect detection
@@ -816,7 +858,7 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
         if workers > 1 and len(items_list) >= 200:
             chunk_sz = max(100, min(400, len(items_list) // (workers * 4) + 1))
             chunks = [
-                (subwiki, spec["base_url"], spec["license"], valid_titles, str(md_root), items_list[i : i + chunk_sz])
+                (subwiki, spec["base_url"], spec["license"], valid_titles, str(md_root), items_list[i : i + chunk_sz], full_fm)
                 for i in range(0, len(items_list), chunk_sz)
             ]
             with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -829,7 +871,7 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
                     tpl_counter.update(c_tpl)
         else:
             c_stats, c_tpl = _mw_convert_chunk(
-                (subwiki, spec["base_url"], spec["license"], valid_titles, str(md_root), items_list)
+                (subwiki, spec["base_url"], spec["license"], valid_titles, str(md_root), items_list, full_fm)
             )
             for k, v in c_stats.items():
                 if k == "max_page_bytes":
@@ -847,9 +889,8 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
                 extra_fh.close()
             except Exception:
                 pass
-
     t_conv = time.perf_counter() - t_conv0
-    stats["top_unmapped_templates"] = tpl_counter.most_common(8)
+    stats["top_unmapped_templates"] = tpl_counter.most_common(12)
     return {
         "slug": subwiki, "name": spec["name"], "archetype": spec["archetype"],
         "format": spec["format"], "license": spec["license"], "archive_url": spec["url"],
@@ -861,7 +902,11 @@ def import_mediawiki_xml(spec: dict, work_dir: Path, md_root: Path) -> dict:
 
 def _mw_convert_chunk(args):
     """Top-level worker for parallel MediaWiki conversion + direct disk write."""
-    subwiki, base_url, license_spdx, valid_titles, md_root_str, items = args
+    if len(args) == 7:
+        subwiki, base_url, license_spdx, valid_titles, md_root_str, items, full_fm = args
+    else:
+        subwiki, base_url, license_spdx, valid_titles, md_root_str, items = args
+        full_fm = False
     md_root = Path(md_root_str)
     base_clean = base_url.rstrip("/") + "/wiki/"
     lstats = {
@@ -877,6 +922,7 @@ def _mw_convert_chunk(args):
             "rev_id": rid,
             "rev_date": rts,
             "author": rauth,
+            "full_frontmatter": full_fm,
         }
         md, is_redir = convert_wikitext_to_naiad(subwiki, title, rtxt, meta, lstats, ltpl, valid_titles=valid_titles)
         if not md:
@@ -989,7 +1035,12 @@ def convert_dokuwiki_to_naiad(subwiki: str, rel_page: str, txt: str, spec: dict)
     for idx, cblock in enumerate(dw_codes):
         body = body.replace(f"@@DWCODE_{idx}@@", cblock)
     body = re.sub(r"\n{3,}", "\n\n", body)
-    return f"---\nsource: {spec['base_url']}/{rel_page}\nlicense: {spec['license']}\ntags: [dokuwiki]\n---\n{body.strip()}\n"
+    fm_lines = []
+    if spec.get("_full_frontmatter"):
+        fm_lines.append(f"source: {spec['base_url']}/{rel_page}")
+        fm_lines.append(f"license: {spec['license']}")
+    fm_lines.append("tags: [dokuwiki]")
+    return _render_slim_fm(fm_lines) + f"{body.strip()}\n"
 
 
 def import_dokuwiki_ia(spec: dict, work_dir: Path, md_root: Path) -> dict:
@@ -1066,9 +1117,16 @@ def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict, src_pa
         ".catlinks, #catlinks, .ambox, .mbox-text, .stub, .noprint, .mw-jump-link, .printfooter"
     ):
         bad.decompose()
+    is_qa = spec.get("archetype") == "kiwix_zim_qa"
     src_u = f"{spec['base_url']}/{src_path.lstrip('/')}" if src_path else f"{spec['base_url']}/{urllib.parse.quote(title)}"
-    tag_name = "stack-exchange" if spec.get("archetype") == "kiwix_zim_qa" else "kiwix-zim"
-    lines = ["---", f"source: {src_u}", f"license: {spec['license']}", f"tags: [{tag_name}]", "---", f"# {title}", ""]
+    tag_name = "stack-exchange" if is_qa else "kiwix-zim"
+    fm_lines = []
+    if is_qa or spec.get("_full_frontmatter"):
+        fm_lines.append(f"source: {src_u}")
+    if spec.get("_full_frontmatter"):
+        fm_lines.append(f"license: {spec['license']}")
+    fm_lines.append(f"tags: [{tag_name}]")
+    lines = [_render_slim_fm(fm_lines).rstrip("\n"), f"# {title}", ""]
     body = soup.find("body") or soup
     for el in body.find_all(["h1", "h2", "h3", "h4", "p", "blockquote", "pre", "ul", "ol", "table"], recursive=True):
         if el.find_parent(["table", "ul", "ol", "blockquote", "pre"]):
@@ -1253,8 +1311,10 @@ def import_kiwix_zim(spec: dict, work_dir: Path, md_root: Path) -> dict:
         if nt_t.lower() in valid_titles:
             out_p = md_root / (nt + ".md")
             out_p.parent.mkdir(parents=True, exist_ok=True)
+            fm_lines = [f"license: {spec['license']}"] if spec.get("_full_frontmatter") else []
+            fm_lines.append("tags: [redirect]")
             out_p.write_text(
-                f"---\nlicense: {spec['license']}\ntags: [redirect]\n---\nRedirect to [[{nt_t}]].\n",
+                _render_slim_fm(fm_lines) + f"Redirect to [[{nt_t}]].\n",
                 encoding="utf-8",
             )
             stats["redirects_written"] += 1
@@ -1318,7 +1378,13 @@ def import_hf_parquet(spec: dict, work_dir: Path, md_root: Path) -> dict:
         tags_list = [spec.get("dialect", "dataset")]
         if isinstance(r.get("tags"), list):
             tags_list.extend(_clean_tag_name(str(t)) for t in r["tags"][:20] if _clean_tag_name(str(t)))
-        md = f"---\nsource: {src_u}\nlicense: {spec['license']}\ntags: [{', '.join(dict.fromkeys(tags_list))}]\n---\n# {title}\n\n{text}\n"
+        fm_lines = []
+        if r.get("url") or spec.get("_full_frontmatter"):
+            fm_lines.append(f"source: {src_u}")
+        if spec.get("_full_frontmatter"):
+            fm_lines.append(f"license: {spec['license']}")
+        fm_lines.append(f"tags: [{', '.join(dict.fromkeys(tags_list))}]")
+        md = _render_slim_fm(fm_lines) + f"# {title}\n\n{text}\n"
         stats["max_page_bytes"] = max(stats["max_page_bytes"], len(md.encode("utf-8")))
         out_p = md_root / (nt + ".md")
         out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -1368,7 +1434,12 @@ def import_git_markdown(spec: dict, work_dir: Path, md_root: Path) -> dict:
             if grp:
                 tags_list.append(grp)
         src_rel = fp.relative_to(repo_dir).as_posix()
-        md = f"---\nsource: {spec['base_url']}/{src_rel}\nlicense: {spec['license']}\ntags: [{', '.join(dict.fromkeys(tags_list))}]\n---\n{raw.strip()}\n"
+        fm_lines = []
+        if spec.get("_full_frontmatter"):
+            fm_lines.append(f"source: {spec['base_url']}/{src_rel}")
+            fm_lines.append(f"license: {spec['license']}")
+        fm_lines.append(f"tags: [{', '.join(dict.fromkeys(tags_list))}]")
+        md = _render_slim_fm(fm_lines) + f"{raw.strip()}\n"
         stats["max_page_bytes"] = max(stats["max_page_bytes"], len(md.encode("utf-8")))
         out_p = md_root / (nt + ".md")
         out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -1526,11 +1597,58 @@ FORMAT_SUFFIX_RE = re.compile(
     re.I,
 )
 
+# Multilingual wiki families mapped to single-level `<family>-<lang>` slugs for clean lexical sorting
+# while preserving single-level Naiad subwiki scoping (so bare `[[Hola]]` maps inside `wikipedia-es/`).
+_WMF_DOMAIN_FAMILIES = {
+    "wikipedia.org": "wikipedia",
+    "wiktionary.org": "wiktionary",
+    "wikibooks.org": "wikibooks",
+    "wikiquote.org": "wikiquote",
+    "wikisource.org": "wikisource",
+    "wikinews.org": "wikinews",
+    "wikiversity.org": "wikiversity",
+    "wikivoyage.org": "wikivoyage",
+    "vikidia.org": "vikidia",
+}
+_WMF_SLUG_RE = re.compile(
+    r"^([a-z]{2,3}(?:_[a-z]{2,4})?)(wikivoyage|wikibooks|wiktionary|wikiversity|wikiquote|wikisource|wikinews)$",
+    re.I,
+)
 
-def canonical_subwiki_slug(slug: str) -> str:
-    """Strip ingestion-format suffixes (-zim, -dw, -git, etc.) so subwiki names reflect wiki identity."""
+
+def canonical_subwiki_slug(slug: str, wiki_id: str = "", language: str = "") -> str:
+    """Return canonical single-level subwiki slug:
+    1. Strip ingestion-format suffixes (`-zim`, `-dw`, `-git`, etc.).
+    2. Normalize language editions of multilingual families to `FAMILY-LANG`
+       (e.g. `eswiki` -> `wikipedia-es`, `dewikivoyage` -> `wikivoyage-de`, `archlinuxcn` -> `archlinux-zh`).
+    """
     clean = FORMAT_SUFFIX_RE.sub("", (slug or "").strip()).strip("-_")
-    return clean or (slug or "").strip()
+    clean = clean or (slug or "").strip()
+    low = clean.lower()
+    wid = (wiki_id or "").strip().lower()
+
+    # Special known multilingual aliases
+    if low == "archlinuxcn" or wid == "wiki.archlinuxcn.org":
+        return "archlinux-zh"
+
+    # Domain-driven FAMILY-LANG detection (authoritative when wiki_id is known)
+    if wid and "." in wid:
+        sub, dom = wid.split(".", 1)
+        fam = _WMF_DOMAIN_FAMILIES.get(dom)
+        if fam and sub not in ("www", "meta", "commons", "incubator", "species", "mediawiki"):
+            lang_part = sub.replace("_", "-")
+            return f"{fam}-{lang_part}"
+
+    # Fallback slug-driven detection for Wikimedia sister projects (`eswikivoyage` -> `wikivoyage-es`)
+    m_sis = _WMF_SLUG_RE.match(low)
+    if m_sis:
+        return f"{m_sis.group(2)}-{m_sis.group(1).replace('_', '-')}"
+
+    # Explicit `<lang>wiki` only when matching the declared ISO language code (never touches `muenchenwiki`, etc.)
+    if language and low == f"{language.lower().replace('-', '_')}wiki":
+        return f"wikipedia-{language.lower()}"
+
+    return clean
 
 
 def _is_redirect_md(md: str) -> bool:
@@ -1571,14 +1689,14 @@ def write_wiki_parquet(
 ) -> tuple[Path, int, int]:
     """Atomically write all converted FORMAT.md pages for one wiki to `<parquet_dir>/<slug>.parquet`."""
     parquet_dir.mkdir(parents=True, exist_ok=True)
-    slug = canonical_subwiki_slug(spec["slug"])
+    wiki_id = spec.get("wiki_id") or urllib.parse.urlparse(spec["base_url"]).netloc or spec["slug"]
+    lang = spec.get("language", "")
+    slug = canonical_subwiki_slug(spec["slug"], wiki_id=wiki_id, language=lang)
     final_p = parquet_dir / f"{slug}.parquet"
     tmp_p = parquet_dir / f".{slug}.parquet.tmp"
     if tmp_p.exists():
         tmp_p.unlink()
 
-    wiki_id = spec.get("wiki_id") or urllib.parse.urlparse(spec["base_url"]).netloc or slug
-    lang = spec.get("language", "")
     arch = spec.get("archetype", "")
     default_lic = spec.get("license", "")
     buf: dict[str, list] = {f.name: [] for f in PARQUET_SCHEMA}
@@ -1603,7 +1721,7 @@ def write_wiki_parquet(
             all_buf["license"].append(str(fm.get("license") or default_lic))
             all_buf["language"].append(lang)
             all_buf["archetype"].append(arch)
-            all_buf["source_url"].append(str(fm.get("source") or ""))
+            all_buf["source_url"].append(str(fm.get("source") or _derive_source_url(spec, title)))
             all_buf["source_rev"].append(str(fm.get("source_rev") or ""))
             all_buf["source_date"].append(str(fm.get("source_date") or ""))
             all_buf["tags"].append(fm.get("tags") if isinstance(fm.get("tags"), list) else [])
@@ -1645,7 +1763,7 @@ def write_wiki_parquet(
             buf["license"].append(str(fm.get("license") or default_lic))
             buf["language"].append(lang)
             buf["archetype"].append(arch)
-            buf["source_url"].append(str(fm.get("source") or ""))
+            buf["source_url"].append(str(fm.get("source") or _derive_source_url(spec, title)))
             buf["source_rev"].append(str(fm.get("source_rev") or ""))
             buf["source_date"].append(str(fm.get("source_date") or ""))
             buf["tags"].append(fm.get("tags") if isinstance(fm.get("tags"), list) else [])
@@ -1675,6 +1793,7 @@ def main():
     ap.add_argument("--resume", action="store_true", help="Keep existing DB/report/Parquet files and skip already-completed wikis")
     ap.add_argument("--slice", default="", help="Optional START:END index slice of manifest to process in this wave")
     ap.add_argument("--skip-benchmark", action="store_true", help="Skip live HTTP benchmark & .db.zst compression (for intermediate waves)")
+    ap.add_argument("--full-frontmatter", action="store_true", help="Emit verbose per-page source/license frontmatter instead of slim frontmatter")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
@@ -1686,16 +1805,18 @@ def main():
     pq_dir = Path(args.parquet_dir) if args.parquet_dir else None
     report_p = Path(args.report_out)
 
-    # Normalize every subwiki slug to canonical format-free identity; combine matching wiki_ids or flag conflicts for manual review.
+    # Normalize every subwiki slug to canonical single-level FAMILY-LANG format-free identity;
+    # combine matching wiki_ids or flag conflicts for manual review.
     seen_slug_wid: dict[str, str] = {}
     manual_review_conflicts: list[dict] = []
     cleaned_manifest: list[dict] = []
     for raw_spec in manifest:
         s = dict(raw_spec)
+        s["_full_frontmatter"] = bool(args.full_frontmatter)
         orig_slug = s["slug"]
-        slug = canonical_subwiki_slug(orig_slug)
+        wid = (s.get("wiki_id") or urllib.parse.urlparse(s.get("base_url", "")).netloc or orig_slug).lower()
+        slug = canonical_subwiki_slug(orig_slug, wiki_id=wid, language=s.get("language", ""))
         s["slug"] = slug
-        wid = (s.get("wiki_id") or urllib.parse.urlparse(s.get("base_url", "")).netloc or slug).lower()
         if slug in seen_slug_wid:
             if seen_slug_wid[slug] == wid:
                 s["_merge_existing"] = True

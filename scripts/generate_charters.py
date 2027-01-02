@@ -57,10 +57,19 @@ def main():
         )
         (out / f"{slug}.md").write_text(charter, encoding="utf-8")
 
+        if fmt == "mediawiki_xml":
+            article_tmpl = f"{base_url.rstrip('/')}/wiki/{{}}"
+        elif entry.get("archetype") == "kiwix_zim_qa" or fmt == "hf_parquet":
+            article_tmpl = ""
+        else:
+            article_tmpl = f"{base_url.rstrip('/')}/{{}}"
+        article_line = f"article: {article_tmpl}\n" if article_tmpl else ""
+
         source_card = (
             f"---\n"
             f"title: {name}\n"
             f"source: {base_url}\n"
+            f"{article_line}"
             f"license: {lic}\n"
             f"language: {lang}\n"
             f"tags: [source, tier-1, {fmt}]\n"

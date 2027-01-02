@@ -22,6 +22,7 @@ See [`schema.sql`](schema.sql), [`CHANGELOG.md`](CHANGELOG.md), and [`data/catal
 - `schema.sql` — Shared SQLite + FTS5 schema (`wikis`, `wikis_default`, `wikis_suppressed_longlist`, `wikis_fts`).
 - `CHANGELOG.md` — Versioned dataset & evaluator changelog (tracks `risk_noise_eval_v*` runs, global discovery expansions, and pipeline milestones).
 - `docs/NEWPEDIA_V0_CONCORDANCE_COORDINATION.md` — Architecture & interface contract uniting Living Wiki Library (Step A → Step B Concordance org), Naiad `NPK2` cold packs / `subwikis`, and Newpedia v.0 on-the-fly view compilation.
+- `docs/RFC_BILLION_ARTICLE_REVIEW.md` — Request for Independent Review covering the 582k-article baseline, 10× scaling plan (`6M–10M`), single-level `FAMILY-LANG` + parallel-translation roadmap, and 1B-article bottlenecks.
 - `data/` — Default-listed compressed JSONL snapshots (`tier1.jsonl.gz`, `tier2.jsonl.gz`, `tier3.jsonl.gz`), URL-free deduplication longlist (`suppressed_longlist.jsonl.gz`), summary telemetry (`catalog_summary.json`), 4-wave global discovery feeds (`data/discovery/pass*.json.gz`), 9-farm crosscheck (`crosscheck_9_farms.json`), live engagement probe (`probe_sample.json`), ShoutWiki sweep (`shoutwiki_siteinfo_sweep.json`), and pilot/Step A manifests & benchmarks (`pilot_10_*`, `pilot_10_5x_*`, `step_a_*`).
 - `scripts/`
   - **Catalog, Global Discovery, Risk+Noise Evaluation & Auditing (engine-agnostic):**
