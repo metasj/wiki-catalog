@@ -75,6 +75,24 @@ def safe_naiad_title(subwiki: str, raw_title: str) -> str | None:
     return full
 
 
+def format_bare_wikilink(
+    subwiki: str, raw_target: str, label: str | None = None, escape_pipe: bool = False
+) -> str | None:
+    """Format a same-subwiki wikilink using Naiad FORMAT.md bare syntax `[[Title]]` / `[[Title|Label]]`.
+    Naiad's `mod_subwikis.go` (`subwikiLeads`) resolves bare links inside `<subwiki>/<Page>` natively,
+    saving ~5% raw corpus bytes over redundant `[[<subwiki>/Title|Title]]`."""
+    nt = safe_naiad_title(subwiki, raw_target)
+    if not nt:
+        return None
+    prefix = f"{subwiki}/"
+    bare = nt[len(prefix):] if nt.startswith(prefix) else nt
+    lbl = (label or "").strip()
+    if not lbl or lbl == bare:
+        return f"[[{bare}]]"
+    sep = "\\|" if escape_pipe else "|"
+    return f"[[{bare}{sep}{lbl}]]"
+
+
 def download_file(url: str, dest: Path) -> tuple[float, int]:
     t0 = time.perf_counter()
     if dest.exists() and dest.stat().st_size > 0:
@@ -177,12 +195,11 @@ def convert_mw_table(block: str, subwiki: str) -> str:
                     cell,
                     flags=re.I,
                 )
-                # Convert internal wikilinks inside cells cleanly to display label or scoped link
+                # Convert internal wikilinks inside cells cleanly to bare Naiad wikilinks
                 def _cell_wl(m):
                     tgt = m.group(1).strip().split("#", 1)[0]
                     lbl = (m.group(2) or tgt).strip()
-                    nt = safe_naiad_title(subwiki, tgt)
-                    return f"[[{nt}\\|{lbl}]]" if nt else lbl
+                    return format_bare_wikilink(subwiki, tgt, lbl, escape_pipe=True) or lbl
                 cell = re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", _cell_wl, cell)
                 cell = re.sub(r"<[^>]+>", " ", cell)
                 cell = re.sub(r"\s+", " ", cell).strip()
@@ -302,10 +319,10 @@ def convert_wikitext_to_naiad(
                 continue
             cap = parts[1].strip() if len(parts) > 1 else ""
             if cap:
-                # Scope internal [[Target|Label]] links inside gallery captions
+                # Use bare Naiad wikilinks inside gallery captions
                 cap = re.sub(
                     r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]",
-                    lambda lm: f"[[{safe_naiad_title(subwiki, lm.group(1).split('#',1)[0]) or lm.group(1)}|{lm.group(2) or lm.group(1)}]]",
+                    lambda lm: format_bare_wikilink(subwiki, lm.group(1).split("#", 1)[0], lm.group(2) or lm.group(1)) or (lm.group(2) or lm.group(1)),
                     cap,
                 )
             g_lines.append(f"![[{fname}]]" + (f"\n_{cap}_" if cap else ""))
@@ -442,7 +459,7 @@ def convert_wikitext_to_naiad(
                 stats["templates_harmonized"] += 1
             elif tlow in ("main", "see also", "further", "article détaillé", "loupe"):
                 targets = [str(p.value).strip() for p in tpl.params if str(p.value).strip()]
-                repl = f"> *{tname.capitalize()}:* " + ", ".join(f"[[{safe_naiad_title(subwiki, x) or x}|{x}]]" for x in targets[:5]) + "\n"
+                repl = f"> *{tname.capitalize()}:* " + ", ".join(format_bare_wikilink(subwiki, x, x) or x for x in targets[:5]) + "\n"
                 try:
                     code.replace(tpl, repl)
                 except ValueError:
@@ -538,11 +555,17 @@ def convert_wikitext_to_naiad(
                         pass
             else:
                 base_target = target_raw.split("#", 1)[0]
-                nt = safe_naiad_title(subwiki, base_target)
-                lbl = str(wl.text).strip() if wl.text else target_raw
-                if nt:
+                if "{{PAGENAME}}" in base_target or "{{FULLPAGENAME}}" in base_target:
                     try:
-                        code.replace(wl, f"[[{nt}|{lbl}]]" if lbl != nt else f"[[{nt}]]")
+                        code.remove(wl)
+                    except ValueError:
+                        pass
+                    continue
+                lbl = str(wl.text).strip() if wl.text else target_raw
+                wl_out = format_bare_wikilink(subwiki, base_target, lbl)
+                if wl_out:
+                    try:
+                        code.replace(wl, wl_out)
                     except ValueError:
                         pass
 
@@ -1038,7 +1061,10 @@ def import_dokuwiki_ia(spec: dict, work_dir: Path, md_root: Path) -> dict:
 
 def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict, src_path: str = "") -> str:
     soup = BeautifulSoup(html_str, "html.parser")
-    for bad in soup.select("script, style, nav, footer, header, .mw-editsection, .navbox, .metadata"):
+    for bad in soup.select(
+        "script, style, nav, footer, header, .mw-editsection, .navbox, .metadata, "
+        ".catlinks, #catlinks, .ambox, .mbox-text, .stub, .noprint, .mw-jump-link, .printfooter"
+    ):
         bad.decompose()
     src_u = f"{spec['base_url']}/{src_path.lstrip('/')}" if src_path else f"{spec['base_url']}/{urllib.parse.quote(title)}"
     tag_name = "stack-exchange" if spec.get("archetype") == "kiwix_zim_qa" else "kiwix-zim"
@@ -1050,6 +1076,11 @@ def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict, src_pa
         if el.name in ("h1", "h2", "h3", "h4"):
             lvl = int(el.name[1])
             t = el.get_text(" ", strip=True)
+            # Deduplicate Stack Exchange ZIM answer-count headings like "1 answers 1" -> "1 Answer"
+            m_ans = re.fullmatch(r"(\d+)\s+answers?\s+\1", t, re.I)
+            if m_ans:
+                n_a = int(m_ans.group(1))
+                t = f"{n_a} {'Answer' if n_a == 1 else 'Answers'}"
             if t and t != title:
                 lines.append(f"\n{'#' * lvl} {t}\n")
         elif el.name == "pre":
@@ -1061,17 +1092,17 @@ def html_to_naiad_md(subwiki: str, title: str, html_str: str, spec: dict, src_pa
             if qt:
                 lines.append("\n".join(f"> {ln}" for ln in qt.splitlines()) + "\n")
         elif el.name == "p":
-            # Rewrite internal <a> to Naiad wikilinks
+            # Rewrite internal <a> to bare Naiad wikilinks (FORMAT.md line 42)
             for a in el.find_all("a", href=True):
                 href = a["href"]
                 txt = a.get_text(strip=True)
                 if not href.startswith(("http://", "https://", "#", "mailto:")):
                     target = urllib.parse.unquote(href.split("#")[0].lstrip("./"))
-                    nt = safe_naiad_title(subwiki, target)
-                    if nt and txt:
-                        a.replace_with(f"[[{nt}|{txt}]]")
+                    wl = format_bare_wikilink(subwiki, target, txt)
+                    if wl and txt:
+                        a.replace_with(wl)
             pt = el.get_text(" ", strip=True)
-            if pt:
+            if pt and not pt.startswith(("Add your text below this box.", "The metadata subpage is missing.")):
                 lines.append(pt + "\n")
         elif el.name in ("ul", "ol"):
             for li in el.find_all("li", recursive=False):

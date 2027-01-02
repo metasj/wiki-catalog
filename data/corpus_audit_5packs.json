@@ -1,0 +1,2770 @@
+{
+  "elapsed_s": 153.42,
+  "totals": {
+    "packs": 5,
+    "wikis": 64,
+    "rows": 507225,
+    "raw_bytes": 1290079186,
+    "pq_bytes": 354183235,
+    "raw_b_per_row": 2543.4,
+    "pq_b_per_row": 698.3
+  },
+  "per_pack": {
+    "step_a_200k": {
+      "wikis": 30,
+      "rows": 209405,
+      "raw_bytes": 645197131,
+      "pq_bytes": 178311360,
+      "compression_ratio": 0.2764
+    },
+    "step_b1_ia": {
+      "wikis": 8,
+      "rows": 66683,
+      "raw_bytes": 142561897,
+      "pq_bytes": 40894221,
+      "compression_ratio": 0.2869
+    },
+    "step_b2_kiwix": {
+      "wikis": 11,
+      "rows": 73451,
+      "raw_bytes": 121710259,
+      "pq_bytes": 31509610,
+      "compression_ratio": 0.2589
+    },
+    "step_b3_open_zims": {
+      "wikis": 8,
+      "rows": 68840,
+      "raw_bytes": 207083080,
+      "pq_bytes": 57722598,
+      "compression_ratio": 0.2787
+    },
+    "step_b4_global_ia": {
+      "wikis": 7,
+      "rows": 88846,
+      "raw_bytes": 173526819,
+      "pq_bytes": 45745446,
+      "compression_ratio": 0.2636
+    }
+  },
+  "page_types": {
+    "article_ge_500B": {
+      "count": 274715,
+      "count_pct": 54.16,
+      "raw_bytes": 1225491889,
+      "bytes_pct": 94.99
+    },
+    "stub_lt_500B": {
+      "count": 119485,
+      "count_pct": 23.56,
+      "raw_bytes": 46318401,
+      "bytes_pct": 3.59
+    },
+    "redirect": {
+      "count": 87250,
+      "count_pct": 17.2,
+      "raw_bytes": 13345423,
+      "bytes_pct": 1.03
+    },
+    "broken_redirect": {
+      "count": 12237,
+      "count_pct": 2.41,
+      "raw_bytes": 3066954,
+      "bytes_pct": 0.24
+    },
+    "meta_tag_page": {
+      "count": 13538,
+      "count_pct": 2.67,
+      "raw_bytes": 1856519,
+      "bytes_pct": 0.14
+    }
+  },
+  "length_distribution": [
+    {
+      "bucket": "<250 B",
+      "count": 135361,
+      "count_pct": 26.69,
+      "raw_bytes": 21389322,
+      "bytes_pct": 1.66
+    },
+    {
+      "bucket": "250-500 B",
+      "count": 64120,
+      "count_pct": 12.64,
+      "raw_bytes": 23169524,
+      "bytes_pct": 1.8
+    },
+    {
+      "bucket": "500 B-1 KB",
+      "count": 87143,
+      "count_pct": 17.18,
+      "raw_bytes": 64221250,
+      "bytes_pct": 4.98
+    },
+    {
+      "bucket": "1-2 KB",
+      "count": 78581,
+      "count_pct": 15.49,
+      "raw_bytes": 111650715,
+      "bytes_pct": 8.65
+    },
+    {
+      "bucket": "2-5 KB",
+      "count": 82768,
+      "count_pct": 16.32,
+      "raw_bytes": 261808581,
+      "bytes_pct": 20.29
+    },
+    {
+      "bucket": "5-15 KB",
+      "count": 46633,
+      "count_pct": 9.19,
+      "raw_bytes": 376823293,
+      "bytes_pct": 29.21
+    },
+    {
+      "bucket": "15-50 KB",
+      "count": 10929,
+      "count_pct": 2.15,
+      "raw_bytes": 272698372,
+      "bytes_pct": 21.14
+    },
+    {
+      "bucket": "50-150 KB",
+      "count": 1548,
+      "count_pct": 0.31,
+      "raw_bytes": 117386532,
+      "bytes_pct": 9.1
+    },
+    {
+      "bucket": ">150 KB",
+      "count": 142,
+      "count_pct": 0.03,
+      "raw_bytes": 40931597,
+      "bytes_pct": 3.17
+    }
+  ],
+  "concentration": {
+    "top_0.1pct_articles": {
+      "count": 507,
+      "min_bytes_in_tier": 90758,
+      "bytes_share_pct": 6.38
+    },
+    "top_1pct_articles": {
+      "count": 5072,
+      "min_bytes_in_tier": 27438,
+      "bytes_share_pct": 21.84
+    },
+    "top_5pct_articles": {
+      "count": 25361,
+      "min_bytes_in_tier": 9280,
+      "bytes_share_pct": 44.83
+    },
+    "top_10pct_articles": {
+      "count": 50722,
+      "min_bytes_in_tier": 5696,
+      "bytes_share_pct": 59.09
+    },
+    "top_20pct_articles": {
+      "count": 101445,
+      "min_bytes_in_tier": 2980,
+      "bytes_share_pct": 75.21
+    },
+    "top_50pct_articles": {
+      "count": 253612,
+      "min_bytes_in_tier": 787,
+      "bytes_share_pct": 93.83
+    }
+  },
+  "top_mega_articles": [
+    {
+      "bytes": 1783203,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/bo/བེ་རི་འཇིགས་མེད། དགའ་ལྡན་ཁྲི་པ།"
+    },
+    {
+      "bytes": 1522816,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/字音表(上)"
+    },
+    {
+      "bytes": 1522801,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/字音表"
+    },
+    {
+      "bytes": 1448819,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/bo/བེ་རི་འཇིགས་མེད། ཞི་རྒྱ་ཆེན་མོ།"
+    },
+    {
+      "bytes": 1380670,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/2019冠狀病毒病香港疫情病例列表"
+    },
+    {
+      "bytes": 1289272,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/中国大陆网络用语列表"
+    },
+    {
+      "bytes": 768347,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/字音表(下)"
+    },
+    {
+      "bytes": 706595,
+      "pack": "step_a_200k",
+      "subwiki": "plwikibooks",
+      "title": "plwikibooks/Silnia"
+    },
+    {
+      "bytes": 700779,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/漢國治世"
+    },
+    {
+      "bytes": 559299,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/bo/བེ་རི་འཇིགས་མེད་ཀྱི་སྙན་རྩོམ་དེབ་ཕྲེང་དང་པོ།"
+    },
+    {
+      "bytes": 558977,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/bo/ཟུངས་ཁྲག"
+    },
+    {
+      "bytes": 520887,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/ps/توحید او شرک"
+    },
+    {
+      "bytes": 492363,
+      "pack": "step_a_200k",
+      "subwiki": "swwiki",
+      "title": "swwiki/Orodha ya Watakatifu Wakristo"
+    },
+    {
+      "bytes": 442624,
+      "pack": "step_a_200k",
+      "subwiki": "postmarketos",
+      "title": "postmarketos/ODYS Thor 10 +3G (odys-sofia3gr)"
+    },
+    {
+      "bytes": 411306,
+      "pack": "step_b1_ia",
+      "subwiki": "ubuntu-fr",
+      "title": "ubuntu-fr/dell g3 3500"
+    },
+    {
+      "bytes": 407503,
+      "pack": "step_b4_global_ia",
+      "subwiki": "lokalhistoriewiki",
+      "title": "lokalhistoriewiki/Gater og veier i Oslo kommune"
+    },
+    {
+      "bytes": 402182,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/bo/བེ་རི་འཇིགས་མེད་ཀྱི་སྙན་རྩོམ་དེབ་ཕྲེང་གསུམ་པ།"
+    },
+    {
+      "bytes": 394094,
+      "pack": "step_a_200k",
+      "subwiki": "itwikivoyage",
+      "title": "itwikivoyage/Giappone"
+    },
+    {
+      "bytes": 393500,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/bo/བེ་རི་འཇིགས་མེད་ཀྱི་སྙན་རྩོམ་དེབ་ཕྲེང་གཉིས་པ།"
+    },
+    {
+      "bytes": 393383,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wb/bo/གངས་ལྷ་སྒེག་མོའི་སྤྱན་ཆབ"
+    },
+    {
+      "bytes": 339478,
+      "pack": "step_a_200k",
+      "subwiki": "itwikivoyage",
+      "title": "itwikivoyage/Cina"
+    },
+    {
+      "bytes": 327069,
+      "pack": "step_a_200k",
+      "subwiki": "frwikivoyage",
+      "title": "frwikivoyage/Japon"
+    },
+    {
+      "bytes": 321830,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/愛·回家之開心速遞集數列表及故事系列"
+    },
+    {
+      "bytes": 321757,
+      "pack": "step_a_200k",
+      "subwiki": "frwikivoyage",
+      "title": "frwikivoyage/États-Unis"
+    },
+    {
+      "bytes": 310041,
+      "pack": "step_a_200k",
+      "subwiki": "plwikibooks",
+      "title": "plwikibooks/Ciąg Fibonacciego/Potęgi dziesiątki"
+    },
+    {
+      "bytes": 309219,
+      "pack": "step_a_200k",
+      "subwiki": "postmarketos",
+      "title": "postmarketos/Volla Phone 22 (volla-mimameid)/Hacking"
+    },
+    {
+      "bytes": 302323,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/漢族先世史"
+    },
+    {
+      "bytes": 299255,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/反漢主義"
+    },
+    {
+      "bytes": 297766,
+      "pack": "step_a_200k",
+      "subwiki": "zhwikiversity",
+      "title": "zhwikiversity/愛·回家之開心速遞角色列表"
+    },
+    {
+      "bytes": 294353,
+      "pack": "step_a_200k",
+      "subwiki": "plwikibooks",
+      "title": "plwikibooks/AutoIt/Funkcje interfejsu GDI+"
+    },
+    {
+      "bytes": 290597,
+      "pack": "step_a_200k",
+      "subwiki": "itwikivoyage",
+      "title": "itwikivoyage/Regno Unito"
+    },
+    {
+      "bytes": 284795,
+      "pack": "step_b4_global_ia",
+      "subwiki": "ruwikivoyage",
+      "title": "ruwikivoyage/Псков"
+    },
+    {
+      "bytes": 277026,
+      "pack": "step_a_200k",
+      "subwiki": "musicbrainz",
+      "title": "musicbrainz/Latvian Artists"
+    },
+    {
+      "bytes": 275692,
+      "pack": "step_b4_global_ia",
+      "subwiki": "incubatorwiki",
+      "title": "incubatorwiki/Wt/ht/Index:Français/c"
+    },
+    {
+      "bytes": 266900,
+      "pack": "step_b1_ia",
+      "subwiki": "fuerthwiki",
+      "title": "fuerthwiki/COVID-19-Pandemie in Fürth"
+    }
+  ],
+  "multilingual_families": {
+    "vikidia": {
+      "n_subwikis": 8,
+      "subwikis": [
+        "vikidia-ca",
+        "vikidia-en",
+        "vikidia-es",
+        "vikidia-eu",
+        "vikidia-fr",
+        "vikidia-it",
+        "vikidia-pt",
+        "vikidia-ru"
+      ],
+      "languages": [
+        "ca",
+        "en",
+        "es",
+        "eu",
+        "fr",
+        "it",
+        "pt",
+        "ru"
+      ],
+      "rows": 52981,
+      "raw_bytes": 69850040,
+      "pq_bytes": 20394115
+    },
+    "wikipedia": {
+      "n_subwikis": 7,
+      "subwikis": [
+        "fowiki",
+        "gdwiki",
+        "iswiki",
+        "kwwiki",
+        "mtwiki",
+        "scowiki",
+        "swwiki"
+      ],
+      "languages": [
+        "fo",
+        "gd",
+        "is",
+        "kw",
+        "mt",
+        "sco",
+        "sw"
+      ],
+      "rows": 110476,
+      "raw_bytes": 257557509,
+      "pq_bytes": 76156597
+    },
+    "wikivoyage": {
+      "n_subwikis": 5,
+      "subwikis": [
+        "frwikivoyage",
+        "itwikivoyage",
+        "jawikivoyage",
+        "ptwikivoyage",
+        "ruwikivoyage"
+      ],
+      "languages": [
+        "fr",
+        "it",
+        "ja",
+        "pt",
+        "ru"
+      ],
+      "rows": 28475,
+      "raw_bytes": 162699728,
+      "pq_bytes": 47397228
+    },
+    "archlinux": {
+      "n_subwikis": 2,
+      "subwikis": [
+        "archlinux",
+        "archlinuxcn"
+      ],
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "rows": 14527,
+      "raw_bytes": 41955908,
+      "pq_bytes": 11731831
+    },
+    "stackexchange": {
+      "n_subwikis": 2,
+      "subwikis": [
+        "astronomy-se",
+        "linguistics-se"
+      ],
+      "languages": [
+        "en"
+      ],
+      "rows": 20000,
+      "raw_bytes": 90973788,
+      "pq_bytes": 30659936
+    }
+  },
+  "structural_overhead": {
+    "frontmatter_bytes": 80797456,
+    "frontmatter_pct_of_raw": 6.26,
+    "frontmatter_fields": {
+      "source": 31524968,
+      "license": 10927618,
+      "source_date": 8259416,
+      "source_rev": 5915824,
+      "tags": 5295413,
+      "author": 4780954,
+      "quality": 360720
+    },
+    "wikilinks_total": 4244537,
+    "redundant_subwiki_prefix_bytes": 37463409,
+    "redundant_pipe_text_bytes": 27586790,
+    "redundant_wikilink_total_bytes": 65050199,
+    "redundant_wikilink_pct_of_raw": 5.04,
+    "url_bytes": 22693500,
+    "url_pct_of_raw": 1.76,
+    "table_bytes": 109183674,
+    "table_pct_of_raw": 8.46,
+    "code_block_bytes": 24106060,
+    "code_block_pct_of_raw": 1.87,
+    "callout_bytes": 47639961,
+    "callout_pct_of_raw": 3.69,
+    "callout_kinds": {
+      "infobox": {
+        "count": 63171,
+        "bytes": 47630060
+      },
+      "navbox": {
+        "count": 380,
+        "bytes": 9543
+      },
+      "[[icons_eyes.png": {
+        "count": 1,
+        "bytes": 358
+      }
+    }
+  },
+  "section_breakdown": {
+    "lead_bytes": 314933871,
+    "lead_pct_of_body": 26.04,
+    "buckets": {
+      "substantive_other": {
+        "sections": 1227432,
+        "bytes": 809974365,
+        "pct_of_body": 66.98
+      },
+      "travel_listings_boilerplate": {
+        "sections": 77457,
+        "bytes": 29893866,
+        "pct_of_body": 2.47
+      },
+      "references_notes": {
+        "sections": 102141,
+        "bytes": 26024774,
+        "pct_of_body": 2.15
+      },
+      "see_also": {
+        "sections": 29039,
+        "bytes": 7251983,
+        "pct_of_body": 0.6
+      },
+      "external_links": {
+        "sections": 25886,
+        "bytes": 5716945,
+        "pct_of_body": 0.47
+      },
+      "navigation_index_meta": {
+        "sections": 4842,
+        "bytes": 3852905,
+        "pct_of_body": 0.32
+      },
+      "further_reading_biblio": {
+        "sections": 5508,
+        "bytes": 2570781,
+        "pct_of_body": 0.21
+      },
+      "gallery_media": {
+        "sections": 3660,
+        "bytes": 1690005,
+        "pct_of_body": 0.14
+      }
+    },
+    "top_30_headings_by_bytes": [
+      {
+        "heading": "1 answers 1",
+        "sections": 8407,
+        "bytes": 17415754,
+        "pct_of_body": 1.44
+      },
+      {
+        "heading": "2 answers 2",
+        "sections": 4564,
+        "bytes": 16297383,
+        "pct_of_body": 1.35
+      },
+      {
+        "heading": "references",
+        "sections": 54503,
+        "bytes": 15733453,
+        "pct_of_body": 1.3
+      },
+      {
+        "heading": "dataentry",
+        "sections": 2178,
+        "bytes": 15731229,
+        "pct_of_body": 1.3
+      },
+      {
+        "heading": "dreifing á íslandi",
+        "sections": 2485,
+        "bytes": 10295401,
+        "pct_of_body": 0.85
+      },
+      {
+        "heading": "3 answers 3",
+        "sections": 1648,
+        "bytes": 8702881,
+        "pct_of_body": 0.72
+      },
+      {
+        "heading": "proof",
+        "sections": 4789,
+        "bytes": 5944965,
+        "pct_of_body": 0.49
+      },
+      {
+        "heading": "достопримечательности",
+        "sections": 3238,
+        "bytes": 5425722,
+        "pct_of_body": 0.45
+      },
+      {
+        "heading": "oem bootlog",
+        "sections": 388,
+        "bytes": 4916855,
+        "pct_of_body": 0.41
+      },
+      {
+        "heading": "4 answers 4",
+        "sections": 581,
+        "bytes": 4253081,
+        "pct_of_body": 0.35
+      },
+      {
+        "heading": "openwrt bootlog",
+        "sections": 362,
+        "bytes": 4029274,
+        "pct_of_body": 0.33
+      },
+      {
+        "heading": "history",
+        "sections": 4531,
+        "bytes": 3769228,
+        "pct_of_body": 0.31
+      },
+      {
+        "heading": "понять",
+        "sections": 3273,
+        "bytes": 3526497,
+        "pct_of_body": 0.29
+      },
+      {
+        "heading": "storja",
+        "sections": 1275,
+        "bytes": 3521556,
+        "pct_of_body": 0.29
+      },
+      {
+        "heading": "cenni storici",
+        "sections": 1277,
+        "bytes": 2511765,
+        "pct_of_body": 0.21
+      },
+      {
+        "heading": "sources",
+        "sections": 9334,
+        "bytes": 2365775,
+        "pct_of_body": 0.2
+      },
+      {
+        "heading": "atburðir",
+        "sections": 419,
+        "bytes": 2323678,
+        "pct_of_body": 0.19
+      },
+      {
+        "heading": "чем заняться",
+        "sections": 3180,
+        "bytes": 2257083,
+        "pct_of_body": 0.19
+      },
+      {
+        "heading": "voir",
+        "sections": 2753,
+        "bytes": 2139918,
+        "pct_of_body": 0.18
+      },
+      {
+        "heading": "siehe auch",
+        "sections": 9547,
+        "bytes": 2111232,
+        "pct_of_body": 0.17
+      },
+      {
+        "heading": "окрестности",
+        "sections": 825,
+        "bytes": 2048270,
+        "pct_of_body": 0.17
+      },
+      {
+        "heading": "история",
+        "sections": 576,
+        "bytes": 2043443,
+        "pct_of_body": 0.17
+      },
+      {
+        "heading": "5 answers 5",
+        "sections": 227,
+        "bytes": 2033393,
+        "pct_of_body": 0.17
+      },
+      {
+        "heading": "referencias",
+        "sections": 3594,
+        "bytes": 2025586,
+        "pct_of_body": 0.17
+      },
+      {
+        "heading": "geschichte",
+        "sections": 902,
+        "bytes": 1880052,
+        "pct_of_body": 0.16
+      },
+      {
+        "heading": "на поезде",
+        "sections": 951,
+        "bytes": 1770002,
+        "pct_of_body": 0.15
+      },
+      {
+        "heading": "siti ta' wirt dinji",
+        "sections": 111,
+        "bytes": 1761731,
+        "pct_of_body": 0.15
+      },
+      {
+        "heading": "fædd",
+        "sections": 711,
+        "bytes": 1674511,
+        "pct_of_body": 0.14
+      },
+      {
+        "heading": "historia",
+        "sections": 1060,
+        "bytes": 1638938,
+        "pct_of_body": 0.14
+      },
+      {
+        "heading": "еда",
+        "sections": 3279,
+        "bytes": 1635177,
+        "pct_of_body": 0.14
+      }
+    ]
+  },
+  "duplication": {
+    "exact_dup_cross_subwiki_count": 0,
+    "exact_dup_cross_subwiki_bytes": 0,
+    "exact_dup_within_subwiki_count": 268,
+    "exact_dup_within_subwiki_bytes": 1976764,
+    "top_cross_exact_pairs": [],
+    "exact_dup_samples": [],
+    "top_cross_paragraph_pairs_ge200B": [
+      {
+        "pair": "archlinux <-> archlinuxcn",
+        "shared_paragraphs": 112,
+        "shared_bytes": 33212
+      },
+      {
+        "pair": "incubatorwiki <-> swwiki",
+        "shared_paragraphs": 13,
+        "shared_bytes": 8812
+      },
+      {
+        "pair": "bashhackers <-> severance",
+        "shared_paragraphs": 12,
+        "shared_bytes": 2998
+      },
+      {
+        "pair": "fowiki <-> iswiki",
+        "shared_paragraphs": 6,
+        "shared_bytes": 2075
+      },
+      {
+        "pair": "fowiki <-> gdwiki",
+        "shared_paragraphs": 3,
+        "shared_bytes": 843
+      },
+      {
+        "pair": "fowiki <-> swwiki",
+        "shared_paragraphs": 3,
+        "shared_bytes": 1206
+      },
+      {
+        "pair": "kwwiki <-> swwiki",
+        "shared_paragraphs": 2,
+        "shared_bytes": 1053
+      },
+      {
+        "pair": "iswiki <-> kwwiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 2090
+      },
+      {
+        "pair": "iswiki <-> mtwiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 2090
+      },
+      {
+        "pair": "fowiki <-> mtwiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 227
+      },
+      {
+        "pair": "kwwiki <-> mtwiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 1329
+      },
+      {
+        "pair": "frwikivoyage <-> ptwikivoyage",
+        "shared_paragraphs": 1,
+        "shared_bytes": 372
+      },
+      {
+        "pair": "gdwiki <-> scowiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 552
+      },
+      {
+        "pair": "mtwiki <-> scowiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 325
+      },
+      {
+        "pair": "gdwiki <-> swwiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 1474
+      },
+      {
+        "pair": "scowiki <-> swwiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 276
+      },
+      {
+        "pair": "bashhackers <-> ubuntu-fr",
+        "shared_paragraphs": 1,
+        "shared_bytes": 330
+      },
+      {
+        "pair": "bashhackers <-> zaanwiki",
+        "shared_paragraphs": 1,
+        "shared_bytes": 330
+      },
+      {
+        "pair": "vikidia-es <-> vikidia-eu",
+        "shared_paragraphs": 1,
+        "shared_bytes": 216
+      },
+      {
+        "pair": "vikidia-en <-> vikidia-fr",
+        "shared_paragraphs": 1,
+        "shared_bytes": 516
+      }
+    ]
+  },
+  "template_transclusion": {
+    "tiers": {
+      "ge5_ge100B": {
+        "unique_templates": 3522,
+        "cross_wiki_templates": 2,
+        "total_occurrences": 56901,
+        "gross_bytes": 13555813,
+        "net_raw_bytes_saved": 11082826,
+        "net_raw_pct_of_corpus": 0.86
+      },
+      "ge10_ge120B": {
+        "unique_templates": 988,
+        "cross_wiki_templates": 0,
+        "total_occurrences": 31925,
+        "gross_bytes": 8987368,
+        "net_raw_bytes_saved": 7784371,
+        "net_raw_pct_of_corpus": 0.6
+      },
+      "ge20_ge150B": {
+        "unique_templates": 269,
+        "cross_wiki_templates": 0,
+        "total_occurrences": 17206,
+        "gross_bytes": 5420796,
+        "net_raw_bytes_saved": 4850948,
+        "net_raw_pct_of_corpus": 0.38
+      },
+      "ge100_ge100B": {
+        "unique_templates": 69,
+        "cross_wiki_templates": 0,
+        "total_occurrences": 17592,
+        "gross_bytes": 3889986,
+        "net_raw_bytes_saved": 3379367,
+        "net_raw_pct_of_corpus": 0.26
+      },
+      "ge5_ge500B": {
+        "unique_templates": 286,
+        "cross_wiki_templates": 0,
+        "total_occurrences": 4196,
+        "gross_bytes": 4084731,
+        "net_raw_bytes_saved": 3681979,
+        "net_raw_pct_of_corpus": 0.29
+      }
+    },
+    "top_30_repeated_blocks": [
+      {
+        "net_saved_bytes": 298374,
+        "count": 599,
+        "block_bytes": 527,
+        "subwikis": [
+          "cordobapedia"
+        ],
+        "n_subwikis": 1,
+        "snippet": "[[cordobapedia/Almeriapedia:{{PAGENAME}}|Almeriapedia:{{PAGENAME}}]] [[cordobapedia/Cadizpedia:{{PAGENAME}}|Cadizpedia:{{PAGENAME}}]] [[cordobapedia/Granadapedi"
+      },
+      {
+        "net_saved_bytes": 224356,
+        "count": 129,
+        "block_bytes": 1781,
+        "subwikis": [
+          "openstreetmap"
+        ],
+        "n_subwikis": 1,
+        "snippet": "- - Straßennamen sind vorhanden. D.h. die Karte kann verwendet werden, um eine Adresse zu finden. - Schlüssel: l - - Hausnummern sind vorhanden. - Schlüssel: h "
+      },
+      {
+        "net_saved_bytes": 206052,
+        "count": 116,
+        "block_bytes": 1820,
+        "subwikis": [
+          "swwiki"
+        ],
+        "n_subwikis": 1,
+        "snippet": "- [[swwiki/Watakatifu wa Agano la Kale|Watakatifu wa Agano la Kale]] - [[swwiki/Orodha ya Watakatifu Wakristo|Orodha ya Watakatifu Wakristo]] - [[swwiki/Orodha "
+      },
+      {
+        "net_saved_bytes": 151524,
+        "count": 129,
+        "block_bytes": 1212,
+        "subwikis": [
+          "openstreetmap"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| Hintergrundfarbe | Bedeutung | Verwendung für Navigation | Aufforderung an alle Nutzer | Wert | | --- | --- | --- | --- | --- | |  | Die Karte bedarf Überprüf"
+      },
+      {
+        "net_saved_bytes": 131981,
+        "count": 1672,
+        "block_bytes": 107,
+        "subwikis": [
+          "vikidia-es"
+        ],
+        "n_subwikis": 1,
+        "snippet": "- Vikidia:Páginas con tamaños de imagen que contienen px adicionales - Vikidia:Artículos sin referencias"
+      },
+      {
+        "net_saved_bytes": 123628,
+        "count": 378,
+        "block_bytes": 356,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "### Photos /* =====>>>>> Standard size for photos: add ?400 to the medialink                                */ /* When uploading photos, **name them** intellige"
+      },
+      {
+        "net_saved_bytes": 94706,
+        "count": 832,
+        "block_bytes": 142,
+        "subwikis": [
+          "vikidia-es"
+        ],
+        "n_subwikis": 1,
+        "snippet": "- Vikidia:Páginas con tamaños de imagen que contienen px adicionales - Vikidia:Artículos sin referencias - Vikidia:Artículos para ilustrar"
+      },
+      {
+        "net_saved_bytes": 92402,
+        "count": 91,
+        "block_bytes": 1055,
+        "subwikis": [
+          "citizendium"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| The metadata subpage is missing. You can start it via filling in this form or by following the instructions that come up |  |  |  | | --- | --- | --- | --- | "
+      },
+      {
+        "net_saved_bytes": 91276,
+        "count": 405,
+        "block_bytes": 254,
+        "subwikis": [
+          "consumerrights"
+        ],
+        "n_subwikis": 1,
+        "snippet": "An article may be flagged as a stub when it is missing major elements needed to make it useful to a reader. You can help by adding missing sections, verifiable "
+      },
+      {
+        "net_saved_bytes": 88748,
+        "count": 275,
+        "block_bytes": 352,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "### Network interfaces The default network configuration is: | Interface Name | Description | Default configuration | | --- | --- | --- | | br-lan | EXAMPLE LAN"
+      },
+      {
+        "net_saved_bytes": 86744,
+        "count": 13,
+        "block_bytes": 7259,
+        "subwikis": [
+          "swwiki"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| [[swwiki/Orodha ya Ndege wa Afrika ya Mashariki nr. 2\\|Accipitridae]] | [[swwiki/Orodha ya Ndege wa Afrika ya Mashariki nr. 3\\|Charadriidae]] | [[swwiki/Orodh"
+      },
+      {
+        "net_saved_bytes": 86632,
+        "count": 15,
+        "block_bytes": 6218,
+        "subwikis": [
+          "vikidia-fr"
+        ],
+        "n_subwikis": 1,
+        "snippet": "- Pierre (33-67) - Lin (67-76) - Anaclet ou Clet (76-88) - Clément (88-97) - Évariste (97-105) - Alexandre I er (105-115) - Sixte I er (115-125) - Télesphore (1"
+      },
+      {
+        "net_saved_bytes": 80858,
+        "count": 664,
+        "block_bytes": 150,
+        "subwikis": [
+          "gdwiki"
+        ],
+        "n_subwikis": 1,
+        "snippet": "## References [^1]: Enwau Lleoedd; Canolfan Bedwyr; a' tarraing air 20-04-2014 [^2]: Office for National Statistics, Wales; a' tarraing air 18-04-2014"
+      },
+      {
+        "net_saved_bytes": 75628,
+        "count": 197,
+        "block_bytes": 414,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "Numbers 0-3 are Ports 1-4 as labeled on the unit, number 4 is the Internet (WAN) on the unit, 5 is the internal connection to the router itself. Don't be fooled"
+      },
+      {
+        "net_saved_bytes": 74528,
+        "count": 219,
+        "block_bytes": 370,
+        "subwikis": [
+          "ubuntu-fr"
+        ],
+        "n_subwikis": 1,
+        "snippet": "## Désinstallation Pour supprimer cette application, il suffit de [[ubuntu-fr/tutoriel/comment supprimer un paquet|supprimer son paquet]]. Selon la méthode choi"
+      },
+      {
+        "net_saved_bytes": 73628,
+        "count": 559,
+        "block_bytes": 160,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "### Serial -> [[openwrt/docs/techref/hardware/port.serial|docs:techref:hardware:port.serial]] general information about the serial port, serial port cable, etc."
+      },
+      {
+        "net_saved_bytes": 73410,
+        "count": 147,
+        "block_bytes": 531,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "FIXME ## Getting started with a new Device Page 1. This is an empty template that suggests the information that should be present on a well-constructed Device P"
+      },
+      {
+        "net_saved_bytes": 72916,
+        "count": 195,
+        "block_bytes": 404,
+        "subwikis": [
+          "consumerrights"
+        ],
+        "n_subwikis": 1,
+        "snippet": "Articles must provide verifiable, credible evidence for their claims and avoid relying on forum posts, personal blogs, or other unverifiable sources. You can he"
+      },
+      {
+        "net_saved_bytes": 68131,
+        "count": 750,
+        "block_bytes": 119,
+        "subwikis": [
+          "consumerrights"
+        ],
+        "n_subwikis": 1,
+        "snippet": "Add your text below this box. Once this section is complete, delete this box by clicking on it and pressing backspace ."
+      },
+      {
+        "net_saved_bytes": 63824,
+        "count": 314,
+        "block_bytes": 232,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "### Buttons -> [[openwrt/docs/guide-user/hardware/hardware.button|docs:guide-user:hardware:hardware.button]] on howto use and configure the hardware button(s). "
+      },
+      {
+        "net_saved_bytes": 63822,
+        "count": 51,
+        "block_bytes": 1305,
+        "subwikis": [
+          "openstreetmap"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| □ ... - pokud není konkrétní objekt / prvek =* aktuálně ve stavu používání , vyberte některou z možností □ proposed: =*  | □ ... | - pokud není konkrétní obje"
+      },
+      {
+        "net_saved_bytes": 63628,
+        "count": 147,
+        "block_bytes": 464,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "## Keep the articles modular - Please include only model specific information, omit bla,bla and put everything generic into separate articles - If you have no t"
+      },
+      {
+        "net_saved_bytes": 62630,
+        "count": 178,
+        "block_bytes": 382,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| Bootloader tftp server IPv4 address | FILL-IN | | --- | --- | | Bootloader MAC address (special) | FILL-IN | | Firmware tftp image | [[openwrt/downloads | Lat"
+      },
+      {
+        "net_saved_bytes": 58093,
+        "count": 24,
+        "block_bytes": 2555,
+        "subwikis": [
+          "vikidia-fr"
+        ],
+        "n_subwikis": 1,
+        "snippet": "- Les maladies du sang et troubles affectant la circulation sanguine : Accident vasculaire cérébral Arythmie Maladie cardio-vasculaire Diabète Goutte (maladie) "
+      },
+      {
+        "net_saved_bytes": 56857,
+        "count": 368,
+        "block_bytes": 183,
+        "subwikis": [
+          "openstreetmap"
+        ],
+        "n_subwikis": 1,
+        "snippet": "- Pages unavailable in Spanish - Pages unavailable in French - Pages unavailable in Italian - Pages unavailable in Dutch - Pages unavailable in Russian - Pages "
+      },
+      {
+        "net_saved_bytes": 55313,
+        "count": 474,
+        "block_bytes": 145,
+        "subwikis": [
+          "openwrt"
+        ],
+        "n_subwikis": 1,
+        "snippet": "### JTAG -> [[openwrt/docs/techref/hardware/port.jtag|docs:techref:hardware:port.jtag]] general information about the JTAG port, JTAG cable, etc."
+      },
+      {
+        "net_saved_bytes": 54840,
+        "count": 44,
+        "block_bytes": 1304,
+        "subwikis": [
+          "vikidia-en"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| Timeline of Presidents of the United States (see also: History of the United States - White House ) |  | Timeline of Presidents of the United States (see also"
+      },
+      {
+        "net_saved_bytes": 52244,
+        "count": 12,
+        "block_bytes": 4780,
+        "subwikis": [
+          "openstreetmap"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| ■ bridge = * - kolejové těleso / silnice / cesta je vedená po mostní konstrukci * = no ... ne (výchozí hodnota, není pot | ■ bridge = * | - kolejové těleso / "
+      },
+      {
+        "net_saved_bytes": 50596,
+        "count": 29,
+        "block_bytes": 1836,
+        "subwikis": [
+          "openstreetmap"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| Código | Significado | 0 | 1 | 2 | 3 | 4 | | --- | --- | --- | --- | --- | --- | --- | | c | O traçado dos caminhos da rota está mapeado em detalhes? | Verifi"
+      },
+      {
+        "net_saved_bytes": 50377,
+        "count": 18,
+        "block_bytes": 2993,
+        "subwikis": [
+          "openstreetmap"
+        ],
+        "n_subwikis": 1,
+        "snippet": "| Pokud se na trati jedná o přepravu osob, je vhodné doplnit informace o specifické přístupnosti a možnosti přepravy ... | Pokud se na trati jedná o přepravu os"
+      }
+    ]
+  },
+  "empirical_zstd_experiment_1pct_sample": {
+    "sample_pages": 4935,
+    "orig_raw_bytes": 13936017,
+    "orig_zstd6_bytes": 4440416,
+    "slim_fm_and_bare_links_raw_bytes": 12869524,
+    "slim_fm_and_bare_links_zstd6_bytes": 4298123,
+    "raw_reduction_pct": 7.65,
+    "zstd6_reduction_pct": 3.2,
+    "plus_template_transclusion_raw_bytes": 12806995,
+    "plus_template_transclusion_zstd6_bytes": 4285104,
+    "plus_tpl_raw_reduction_pct": 8.1,
+    "plus_tpl_zstd6_reduction_pct": 3.5
+  },
+  "per_wiki_top15_by_raw_bytes": [
+    {
+      "slug": "mtwiki",
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "mt",
+      "rows": 10499,
+      "raw_bytes": 69097628,
+      "pq_bytes": 21793833,
+      "raw_b_per_row": 6581.4,
+      "pq_b_per_row": 2075.8,
+      "types": {
+        "stub_lt_500B": 2009,
+        "article_ge_500B": 7312,
+        "redirect": 671,
+        "broken_redirect": 7,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "openwrt",
+      "pack": "step_a_200k",
+      "family": "openwrt",
+      "language": "en",
+      "rows": 5195,
+      "raw_bytes": 64944501,
+      "pq_bytes": 8872005,
+      "raw_b_per_row": 12501.3,
+      "pq_b_per_row": 1707.8,
+      "types": {
+        "article_ge_500B": 4449,
+        "stub_lt_500B": 746
+      }
+    },
+    {
+      "slug": "ruwikivoyage",
+      "pack": "step_b4_global_ia",
+      "family": "wikivoyage",
+      "language": "ru",
+      "rows": 8721,
+      "raw_bytes": 59749562,
+      "pq_bytes": 15151331,
+      "raw_b_per_row": 6851.2,
+      "pq_b_per_row": 1737.3,
+      "types": {
+        "broken_redirect": 13,
+        "redirect": 970,
+        "article_ge_500B": 3996,
+        "stub_lt_500B": 3242,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "iswiki",
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "is",
+      "rows": 20500,
+      "raw_bytes": 57033917,
+      "pq_bytes": 15064886,
+      "raw_b_per_row": 2782.1,
+      "pq_b_per_row": 734.9,
+      "types": {
+        "redirect": 5374,
+        "broken_redirect": 520,
+        "article_ge_500B": 11806,
+        "stub_lt_500B": 2300,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "plwikibooks",
+      "pack": "step_a_200k",
+      "family": "wikibooks",
+      "language": "pl",
+      "rows": 10475,
+      "raw_bytes": 47742783,
+      "pq_bytes": 10856357,
+      "raw_b_per_row": 4557.8,
+      "pq_b_per_row": 1036.4,
+      "types": {
+        "redirect": 1776,
+        "article_ge_500B": 6830,
+        "stub_lt_500B": 1358,
+        "broken_redirect": 11,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "linguistics-se",
+      "pack": "step_b3_open_zims",
+      "family": "stackexchange",
+      "language": "en",
+      "rows": 10000,
+      "raw_bytes": 47585198,
+      "pq_bytes": 16219332,
+      "raw_b_per_row": 4758.5,
+      "pq_b_per_row": 1621.9,
+      "types": {
+        "article_ge_500B": 9893,
+        "stub_lt_500B": 107
+      }
+    },
+    {
+      "slug": "openstreetmap",
+      "pack": "step_b3_open_zims",
+      "family": "openstreetmap",
+      "language": "en",
+      "rows": 14998,
+      "raw_bytes": 46909400,
+      "pq_bytes": 11320805,
+      "raw_b_per_row": 3127.7,
+      "pq_b_per_row": 754.8,
+      "types": {
+        "article_ge_500B": 9476,
+        "broken_redirect": 1402,
+        "stub_lt_500B": 1608,
+        "redirect": 2512
+      }
+    },
+    {
+      "slug": "scowiki",
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "sco",
+      "rows": 18481,
+      "raw_bytes": 45837145,
+      "pq_bytes": 14203861,
+      "raw_b_per_row": 2480.2,
+      "pq_b_per_row": 768.6,
+      "types": {
+        "redirect": 3791,
+        "article_ge_500B": 12896,
+        "stub_lt_500B": 1250,
+        "broken_redirect": 44,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "astronomy-se",
+      "pack": "step_b3_open_zims",
+      "family": "stackexchange",
+      "language": "en",
+      "rows": 10000,
+      "raw_bytes": 43388590,
+      "pq_bytes": 14440604,
+      "raw_b_per_row": 4338.9,
+      "pq_b_per_row": 1444.1,
+      "types": {
+        "article_ge_500B": 9917,
+        "stub_lt_500B": 83
+      }
+    },
+    {
+      "slug": "swwiki",
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "sw",
+      "rows": 20500,
+      "raw_bytes": 37736041,
+      "pq_bytes": 10591152,
+      "raw_b_per_row": 1840.8,
+      "pq_b_per_row": 516.6,
+      "types": {
+        "redirect": 4663,
+        "article_ge_500B": 10880,
+        "stub_lt_500B": 4234,
+        "broken_redirect": 223,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "zhwikiversity",
+      "pack": "step_a_200k",
+      "family": "wikiversity",
+      "language": "zh",
+      "rows": 4781,
+      "raw_bytes": 35707643,
+      "pq_bytes": 10526911,
+      "raw_b_per_row": 7468.7,
+      "pq_b_per_row": 2201.8,
+      "types": {
+        "meta_tag_page": 500,
+        "article_ge_500B": 3251,
+        "broken_redirect": 91,
+        "redirect": 561,
+        "stub_lt_500B": 378
+      }
+    },
+    {
+      "slug": "itwikivoyage",
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "it",
+      "rows": 6500,
+      "raw_bytes": 35593606,
+      "pq_bytes": 11007711,
+      "raw_b_per_row": 5475.9,
+      "pq_b_per_row": 1693.5,
+      "types": {
+        "article_ge_500B": 3899,
+        "redirect": 1060,
+        "broken_redirect": 63,
+        "stub_lt_500B": 978,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "dwarffortress",
+      "pack": "step_b3_open_zims",
+      "family": "dwarffortress",
+      "language": "en",
+      "rows": 12000,
+      "raw_bytes": 35436644,
+      "pq_bytes": 6728126,
+      "raw_b_per_row": 2953.1,
+      "pq_b_per_row": 560.7,
+      "types": {
+        "redirect": 2251,
+        "broken_redirect": 236,
+        "stub_lt_500B": 1799,
+        "article_ge_500B": 7714
+      }
+    },
+    {
+      "slug": "ubuntu-fr",
+      "pack": "step_b1_ia",
+      "family": "ubuntu-fr",
+      "language": "fr",
+      "rows": 5897,
+      "raw_bytes": 35048180,
+      "pq_bytes": 9829616,
+      "raw_b_per_row": 5943.4,
+      "pq_b_per_row": 1666.9,
+      "types": {
+        "article_ge_500B": 5022,
+        "stub_lt_500B": 872,
+        "redirect": 3
+      }
+    },
+    {
+      "slug": "frwikivoyage",
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "fr",
+      "rows": 5500,
+      "raw_bytes": 34330146,
+      "pq_bytes": 10869305,
+      "raw_b_per_row": 6241.8,
+      "pq_b_per_row": 1976.2,
+      "types": {
+        "article_ge_500B": 3732,
+        "redirect": 987,
+        "stub_lt_500B": 267,
+        "broken_redirect": 14,
+        "meta_tag_page": 500
+      }
+    }
+  ],
+  "per_wiki_top15_by_bytes_per_row": [
+    {
+      "slug": "openwrt",
+      "pack": "step_a_200k",
+      "family": "openwrt",
+      "language": "en",
+      "rows": 5195,
+      "raw_bytes": 64944501,
+      "pq_bytes": 8872005,
+      "raw_b_per_row": 12501.3,
+      "pq_b_per_row": 1707.8,
+      "types": {
+        "article_ge_500B": 4449,
+        "stub_lt_500B": 746
+      }
+    },
+    {
+      "slug": "scp",
+      "pack": "step_a_200k",
+      "family": "scp",
+      "language": "en",
+      "rows": 2311,
+      "raw_bytes": 17476290,
+      "pq_bytes": 5638178,
+      "raw_b_per_row": 7562.2,
+      "pq_b_per_row": 2439.7,
+      "types": {
+        "article_ge_500B": 2311
+      }
+    },
+    {
+      "slug": "zhwikiversity",
+      "pack": "step_a_200k",
+      "family": "wikiversity",
+      "language": "zh",
+      "rows": 4781,
+      "raw_bytes": 35707643,
+      "pq_bytes": 10526911,
+      "raw_b_per_row": 7468.7,
+      "pq_b_per_row": 2201.8,
+      "types": {
+        "meta_tag_page": 500,
+        "article_ge_500B": 3251,
+        "broken_redirect": 91,
+        "redirect": 561,
+        "stub_lt_500B": 378
+      }
+    },
+    {
+      "slug": "ruwikivoyage",
+      "pack": "step_b4_global_ia",
+      "family": "wikivoyage",
+      "language": "ru",
+      "rows": 8721,
+      "raw_bytes": 59749562,
+      "pq_bytes": 15151331,
+      "raw_b_per_row": 6851.2,
+      "pq_b_per_row": 1737.3,
+      "types": {
+        "broken_redirect": 13,
+        "redirect": 970,
+        "article_ge_500B": 3996,
+        "stub_lt_500B": 3242,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "mtwiki",
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "mt",
+      "rows": 10499,
+      "raw_bytes": 69097628,
+      "pq_bytes": 21793833,
+      "raw_b_per_row": 6581.4,
+      "pq_b_per_row": 2075.8,
+      "types": {
+        "stub_lt_500B": 2009,
+        "article_ge_500B": 7312,
+        "redirect": 671,
+        "broken_redirect": 7,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "frwikivoyage",
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "fr",
+      "rows": 5500,
+      "raw_bytes": 34330146,
+      "pq_bytes": 10869305,
+      "raw_b_per_row": 6241.8,
+      "pq_b_per_row": 1976.2,
+      "types": {
+        "article_ge_500B": 3732,
+        "redirect": 987,
+        "stub_lt_500B": 267,
+        "broken_redirect": 14,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "rtishchevo",
+      "pack": "step_a_200k",
+      "family": "rtishchevo",
+      "language": "ru",
+      "rows": 1215,
+      "raw_bytes": 7472011,
+      "pq_bytes": 1610106,
+      "raw_b_per_row": 6149.8,
+      "pq_b_per_row": 1325.2,
+      "types": {
+        "article_ge_500B": 733,
+        "redirect": 132,
+        "stub_lt_500B": 4,
+        "meta_tag_page": 346
+      }
+    },
+    {
+      "slug": "ubuntu-fr",
+      "pack": "step_b1_ia",
+      "family": "ubuntu-fr",
+      "language": "fr",
+      "rows": 5897,
+      "raw_bytes": 35048180,
+      "pq_bytes": 9829616,
+      "raw_b_per_row": 5943.4,
+      "pq_b_per_row": 1666.9,
+      "types": {
+        "article_ge_500B": 5022,
+        "stub_lt_500B": 872,
+        "redirect": 3
+      }
+    },
+    {
+      "slug": "itwikivoyage",
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "it",
+      "rows": 6500,
+      "raw_bytes": 35593606,
+      "pq_bytes": 11007711,
+      "raw_b_per_row": 5475.9,
+      "pq_b_per_row": 1693.5,
+      "types": {
+        "article_ge_500B": 3899,
+        "redirect": 1060,
+        "broken_redirect": 63,
+        "stub_lt_500B": 978,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "ptwikivoyage",
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "pt",
+      "rows": 4623,
+      "raw_bytes": 24324521,
+      "pq_bytes": 7840993,
+      "raw_b_per_row": 5261.6,
+      "pq_b_per_row": 1696.1,
+      "types": {
+        "article_ge_500B": 2292,
+        "redirect": 512,
+        "stub_lt_500B": 1819
+      }
+    },
+    {
+      "slug": "linguistics-se",
+      "pack": "step_b3_open_zims",
+      "family": "stackexchange",
+      "language": "en",
+      "rows": 10000,
+      "raw_bytes": 47585198,
+      "pq_bytes": 16219332,
+      "raw_b_per_row": 4758.5,
+      "pq_b_per_row": 1621.9,
+      "types": {
+        "article_ge_500B": 9893,
+        "stub_lt_500B": 107
+      }
+    },
+    {
+      "slug": "bashhackers",
+      "pack": "step_a_200k",
+      "family": "bashhackers",
+      "language": "en",
+      "rows": 170,
+      "raw_bytes": 776705,
+      "pq_bytes": 237230,
+      "raw_b_per_row": 4568.9,
+      "pq_b_per_row": 1395.5,
+      "types": {
+        "article_ge_500B": 126,
+        "stub_lt_500B": 44
+      }
+    },
+    {
+      "slug": "plwikibooks",
+      "pack": "step_a_200k",
+      "family": "wikibooks",
+      "language": "pl",
+      "rows": 10475,
+      "raw_bytes": 47742783,
+      "pq_bytes": 10856357,
+      "raw_b_per_row": 4557.8,
+      "pq_b_per_row": 1036.4,
+      "types": {
+        "redirect": 1776,
+        "article_ge_500B": 6830,
+        "stub_lt_500B": 1358,
+        "broken_redirect": 11,
+        "meta_tag_page": 500
+      }
+    },
+    {
+      "slug": "microformats",
+      "pack": "step_a_200k",
+      "family": "microformats",
+      "language": "en",
+      "rows": 3380,
+      "raw_bytes": 15114685,
+      "pq_bytes": 3694892,
+      "raw_b_per_row": 4471.8,
+      "pq_b_per_row": 1093.2,
+      "types": {
+        "stub_lt_500B": 271,
+        "redirect": 961,
+        "article_ge_500B": 2108,
+        "broken_redirect": 32,
+        "meta_tag_page": 8
+      }
+    },
+    {
+      "slug": "osdev",
+      "pack": "step_a_200k",
+      "family": "osdev",
+      "language": "en",
+      "rows": 1304,
+      "raw_bytes": 5789129,
+      "pq_bytes": 1799760,
+      "raw_b_per_row": 4439.5,
+      "pq_b_per_row": 1380.2,
+      "types": {
+        "article_ge_500B": 713,
+        "redirect": 335,
+        "stub_lt_500B": 35,
+        "broken_redirect": 25,
+        "meta_tag_page": 196
+      }
+    }
+  ],
+  "per_wiki_all": {
+    "alpinelinux": {
+      "pack": "step_a_200k",
+      "family": "alpinelinux",
+      "language": "en",
+      "rows": 1137,
+      "raw_bytes": 3625161,
+      "pq_bytes": 1075123,
+      "raw_b_per_row": 3188.4,
+      "pq_b_per_row": 945.6,
+      "types": {
+        "redirect": 259,
+        "article_ge_500B": 701,
+        "stub_lt_500B": 75,
+        "broken_redirect": 22,
+        "meta_tag_page": 80
+      }
+    },
+    "archlinuxcn": {
+      "pack": "step_a_200k",
+      "family": "archlinux",
+      "language": "zh",
+      "rows": 2527,
+      "raw_bytes": 8280279,
+      "pq_bytes": 2847761,
+      "raw_b_per_row": 3276.7,
+      "pq_b_per_row": 1126.9,
+      "types": {
+        "redirect": 1034,
+        "article_ge_500B": 916,
+        "broken_redirect": 66,
+        "stub_lt_500B": 11,
+        "meta_tag_page": 500
+      }
+    },
+    "bashhackers": {
+      "pack": "step_a_200k",
+      "family": "bashhackers",
+      "language": "en",
+      "rows": 170,
+      "raw_bytes": 776705,
+      "pq_bytes": 237230,
+      "raw_b_per_row": 4568.9,
+      "pq_b_per_row": 1395.5,
+      "types": {
+        "article_ge_500B": 126,
+        "stub_lt_500B": 44
+      }
+    },
+    "cookieclicker": {
+      "pack": "step_a_200k",
+      "family": "cookieclicker",
+      "language": "en",
+      "rows": 1059,
+      "raw_bytes": 958504,
+      "pq_bytes": 288672,
+      "raw_b_per_row": 905.1,
+      "pq_b_per_row": 272.6,
+      "types": {
+        "redirect": 869,
+        "article_ge_500B": 105,
+        "broken_redirect": 6,
+        "stub_lt_500B": 1,
+        "meta_tag_page": 78
+      }
+    },
+    "esolangs": {
+      "pack": "step_a_200k",
+      "family": "esolangs",
+      "language": "en",
+      "rows": 8566,
+      "raw_bytes": 29648747,
+      "pq_bytes": 8678782,
+      "raw_b_per_row": 3461.2,
+      "pq_b_per_row": 1013.2,
+      "types": {
+        "redirect": 967,
+        "article_ge_500B": 6574,
+        "stub_lt_500B": 840,
+        "broken_redirect": 34,
+        "meta_tag_page": 151
+      }
+    },
+    "fowiki": {
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "fo",
+      "rows": 15498,
+      "raw_bytes": 22111138,
+      "pq_bytes": 6761811,
+      "raw_b_per_row": 1426.7,
+      "pq_b_per_row": 436.3,
+      "types": {
+        "article_ge_500B": 6681,
+        "stub_lt_500B": 3983,
+        "redirect": 4308,
+        "broken_redirect": 26,
+        "meta_tag_page": 500
+      }
+    },
+    "frwikivoyage": {
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "fr",
+      "rows": 5500,
+      "raw_bytes": 34330146,
+      "pq_bytes": 10869305,
+      "raw_b_per_row": 6241.8,
+      "pq_b_per_row": 1976.2,
+      "types": {
+        "article_ge_500B": 3732,
+        "redirect": 987,
+        "stub_lt_500B": 267,
+        "broken_redirect": 14,
+        "meta_tag_page": 500
+      }
+    },
+    "gdwiki": {
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "gd",
+      "rows": 16499,
+      "raw_bytes": 16565652,
+      "pq_bytes": 4722752,
+      "raw_b_per_row": 1004.0,
+      "pq_b_per_row": 286.2,
+      "types": {
+        "redirect": 5424,
+        "article_ge_500B": 6676,
+        "stub_lt_500B": 3852,
+        "broken_redirect": 47,
+        "meta_tag_page": 500
+      }
+    },
+    "iswiki": {
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "is",
+      "rows": 20500,
+      "raw_bytes": 57033917,
+      "pq_bytes": 15064886,
+      "raw_b_per_row": 2782.1,
+      "pq_b_per_row": 734.9,
+      "types": {
+        "redirect": 5374,
+        "broken_redirect": 520,
+        "article_ge_500B": 11806,
+        "stub_lt_500B": 2300,
+        "meta_tag_page": 500
+      }
+    },
+    "itwikivoyage": {
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "it",
+      "rows": 6500,
+      "raw_bytes": 35593606,
+      "pq_bytes": 11007711,
+      "raw_b_per_row": 5475.9,
+      "pq_b_per_row": 1693.5,
+      "types": {
+        "article_ge_500B": 3899,
+        "redirect": 1060,
+        "broken_redirect": 63,
+        "stub_lt_500B": 978,
+        "meta_tag_page": 500
+      }
+    },
+    "kwwiki": {
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "kw",
+      "rows": 8499,
+      "raw_bytes": 9175988,
+      "pq_bytes": 3018302,
+      "raw_b_per_row": 1079.7,
+      "pq_b_per_row": 355.1,
+      "types": {
+        "stub_lt_500B": 3720,
+        "article_ge_500B": 3377,
+        "redirect": 897,
+        "broken_redirect": 5,
+        "meta_tag_page": 500
+      }
+    },
+    "lostmedia": {
+      "pack": "step_a_200k",
+      "family": "lostmedia",
+      "language": "en",
+      "rows": 5722,
+      "raw_bytes": 9361443,
+      "pq_bytes": 3196361,
+      "raw_b_per_row": 1636.0,
+      "pq_b_per_row": 558.6,
+      "types": {
+        "article_ge_500B": 2989,
+        "redirect": 1311,
+        "broken_redirect": 81,
+        "stub_lt_500B": 1195,
+        "meta_tag_page": 146
+      }
+    },
+    "microformats": {
+      "pack": "step_a_200k",
+      "family": "microformats",
+      "language": "en",
+      "rows": 3380,
+      "raw_bytes": 15114685,
+      "pq_bytes": 3694892,
+      "raw_b_per_row": 4471.8,
+      "pq_b_per_row": 1093.2,
+      "types": {
+        "stub_lt_500B": 271,
+        "redirect": 961,
+        "article_ge_500B": 2108,
+        "broken_redirect": 32,
+        "meta_tag_page": 8
+      }
+    },
+    "mtwiki": {
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "mt",
+      "rows": 10499,
+      "raw_bytes": 69097628,
+      "pq_bytes": 21793833,
+      "raw_b_per_row": 6581.4,
+      "pq_b_per_row": 2075.8,
+      "types": {
+        "stub_lt_500B": 2009,
+        "article_ge_500B": 7312,
+        "redirect": 671,
+        "broken_redirect": 7,
+        "meta_tag_page": 500
+      }
+    },
+    "musicbrainz": {
+      "pack": "step_a_200k",
+      "family": "musicbrainz",
+      "language": "en",
+      "rows": 4442,
+      "raw_bytes": 5021405,
+      "pq_bytes": 1387570,
+      "raw_b_per_row": 1130.4,
+      "pq_b_per_row": 312.4,
+      "types": {
+        "article_ge_500B": 595,
+        "redirect": 1645,
+        "broken_redirect": 1978,
+        "stub_lt_500B": 74,
+        "meta_tag_page": 150
+      }
+    },
+    "nixos": {
+      "pack": "step_a_200k",
+      "family": "nixos",
+      "language": "en",
+      "rows": 1216,
+      "raw_bytes": 3967206,
+      "pq_bytes": 1100574,
+      "raw_b_per_row": 3262.5,
+      "pq_b_per_row": 905.1,
+      "types": {
+        "redirect": 179,
+        "article_ge_500B": 836,
+        "stub_lt_500B": 105,
+        "broken_redirect": 9,
+        "meta_tag_page": 87
+      }
+    },
+    "openwrt": {
+      "pack": "step_a_200k",
+      "family": "openwrt",
+      "language": "en",
+      "rows": 5195,
+      "raw_bytes": 64944501,
+      "pq_bytes": 8872005,
+      "raw_b_per_row": 12501.3,
+      "pq_b_per_row": 1707.8,
+      "types": {
+        "article_ge_500B": 4449,
+        "stub_lt_500B": 746
+      }
+    },
+    "osdev": {
+      "pack": "step_a_200k",
+      "family": "osdev",
+      "language": "en",
+      "rows": 1304,
+      "raw_bytes": 5789129,
+      "pq_bytes": 1799760,
+      "raw_b_per_row": 4439.5,
+      "pq_b_per_row": 1380.2,
+      "types": {
+        "article_ge_500B": 713,
+        "redirect": 335,
+        "stub_lt_500B": 35,
+        "broken_redirect": 25,
+        "meta_tag_page": 196
+      }
+    },
+    "plwikibooks": {
+      "pack": "step_a_200k",
+      "family": "wikibooks",
+      "language": "pl",
+      "rows": 10475,
+      "raw_bytes": 47742783,
+      "pq_bytes": 10856357,
+      "raw_b_per_row": 4557.8,
+      "pq_b_per_row": 1036.4,
+      "types": {
+        "redirect": 1776,
+        "article_ge_500B": 6830,
+        "stub_lt_500B": 1358,
+        "broken_redirect": 11,
+        "meta_tag_page": 500
+      }
+    },
+    "postmarketos": {
+      "pack": "step_a_200k",
+      "family": "postmarketos",
+      "language": "en",
+      "rows": 3452,
+      "raw_bytes": 7930497,
+      "pq_bytes": 2038061,
+      "raw_b_per_row": 2297.4,
+      "pq_b_per_row": 590.4,
+      "types": {
+        "article_ge_500B": 1718,
+        "redirect": 1149,
+        "broken_redirect": 103,
+        "stub_lt_500B": 66,
+        "meta_tag_page": 416
+      }
+    },
+    "ptwikivoyage": {
+      "pack": "step_a_200k",
+      "family": "wikivoyage",
+      "language": "pt",
+      "rows": 4623,
+      "raw_bytes": 24324521,
+      "pq_bytes": 7840993,
+      "raw_b_per_row": 5261.6,
+      "pq_b_per_row": 1696.1,
+      "types": {
+        "article_ge_500B": 2292,
+        "redirect": 512,
+        "stub_lt_500B": 1819
+      }
+    },
+    "rtishchevo": {
+      "pack": "step_a_200k",
+      "family": "rtishchevo",
+      "language": "ru",
+      "rows": 1215,
+      "raw_bytes": 7472011,
+      "pq_bytes": 1610106,
+      "raw_b_per_row": 6149.8,
+      "pq_b_per_row": 1325.2,
+      "types": {
+        "article_ge_500B": 733,
+        "redirect": 132,
+        "stub_lt_500B": 4,
+        "meta_tag_page": 346
+      }
+    },
+    "scowiki": {
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "sco",
+      "rows": 18481,
+      "raw_bytes": 45837145,
+      "pq_bytes": 14203861,
+      "raw_b_per_row": 2480.2,
+      "pq_b_per_row": 768.6,
+      "types": {
+        "redirect": 3791,
+        "article_ge_500B": 12896,
+        "stub_lt_500B": 1250,
+        "broken_redirect": 44,
+        "meta_tag_page": 500
+      }
+    },
+    "scp": {
+      "pack": "step_a_200k",
+      "family": "scp",
+      "language": "en",
+      "rows": 2311,
+      "raw_bytes": 17476290,
+      "pq_bytes": 5638178,
+      "raw_b_per_row": 7562.2,
+      "pq_b_per_row": 2439.7,
+      "types": {
+        "article_ge_500B": 2311
+      }
+    },
+    "swwiki": {
+      "pack": "step_a_200k",
+      "family": "wikipedia",
+      "language": "sw",
+      "rows": 20500,
+      "raw_bytes": 37736041,
+      "pq_bytes": 10591152,
+      "raw_b_per_row": 1840.8,
+      "pq_b_per_row": 516.6,
+      "types": {
+        "redirect": 4663,
+        "article_ge_500B": 10880,
+        "stub_lt_500B": 4234,
+        "broken_redirect": 223,
+        "meta_tag_page": 500
+      }
+    },
+    "tldr": {
+      "pack": "step_a_200k",
+      "family": "tldr",
+      "language": "en",
+      "rows": 4998,
+      "raw_bytes": 3680680,
+      "pq_bytes": 871302,
+      "raw_b_per_row": 736.4,
+      "pq_b_per_row": 174.3,
+      "types": {
+        "article_ge_500B": 3064,
+        "stub_lt_500B": 1934
+      }
+    },
+    "vikidia-es": {
+      "pack": "step_a_200k",
+      "family": "vikidia",
+      "language": "es",
+      "rows": 10000,
+      "raw_bytes": 19367854,
+      "pq_bytes": 5628795,
+      "raw_b_per_row": 1936.8,
+      "pq_b_per_row": 562.9,
+      "types": {
+        "stub_lt_500B": 2491,
+        "article_ge_500B": 5927,
+        "broken_redirect": 186,
+        "redirect": 1396
+      }
+    },
+    "yuewiktionary": {
+      "pack": "step_a_200k",
+      "family": "wiktionary",
+      "language": "yue",
+      "rows": 8499,
+      "raw_bytes": 3184177,
+      "pq_bytes": 930721,
+      "raw_b_per_row": 374.7,
+      "pq_b_per_row": 109.5,
+      "types": {
+        "meta_tag_page": 500,
+        "stub_lt_500B": 6989,
+        "article_ge_500B": 898,
+        "redirect": 111,
+        "broken_redirect": 1
+      }
+    },
+    "zhpolandball": {
+      "pack": "step_a_200k",
+      "family": "zhpolandball",
+      "language": "zh",
+      "rows": 1857,
+      "raw_bytes": 3341649,
+      "pq_bytes": 1157593,
+      "raw_b_per_row": 1799.5,
+      "pq_b_per_row": 623.4,
+      "types": {
+        "meta_tag_page": 132,
+        "redirect": 406,
+        "stub_lt_500B": 478,
+        "article_ge_500B": 826,
+        "broken_redirect": 15
+      }
+    },
+    "zhwikiversity": {
+      "pack": "step_a_200k",
+      "family": "wikiversity",
+      "language": "zh",
+      "rows": 4781,
+      "raw_bytes": 35707643,
+      "pq_bytes": 10526911,
+      "raw_b_per_row": 7468.7,
+      "pq_b_per_row": 2201.8,
+      "types": {
+        "meta_tag_page": 500,
+        "article_ge_500B": 3251,
+        "broken_redirect": 91,
+        "redirect": 561,
+        "stub_lt_500B": 378
+      }
+    },
+    "coasterpedia": {
+      "pack": "step_b1_ia",
+      "family": "coasterpedia",
+      "language": "en",
+      "rows": 15458,
+      "raw_bytes": 20652873,
+      "pq_bytes": 4288386,
+      "raw_b_per_row": 1336.1,
+      "pq_b_per_row": 277.4,
+      "types": {
+        "article_ge_500B": 11128,
+        "redirect": 1890,
+        "stub_lt_500B": 1855,
+        "broken_redirect": 85,
+        "meta_tag_page": 500
+      }
+    },
+    "fuerthwiki": {
+      "pack": "step_b1_ia",
+      "family": "fuerthwiki",
+      "language": "de",
+      "rows": 15407,
+      "raw_bytes": 31699226,
+      "pq_bytes": 9422822,
+      "raw_b_per_row": 2057.5,
+      "pq_b_per_row": 611.6,
+      "types": {
+        "stub_lt_500B": 3151,
+        "redirect": 3329,
+        "article_ge_500B": 8482,
+        "broken_redirect": 36,
+        "meta_tag_page": 409
+      }
+    },
+    "severance": {
+      "pack": "step_b1_ia",
+      "family": "severance",
+      "language": "en",
+      "rows": 355,
+      "raw_bytes": 1524186,
+      "pq_bytes": 372820,
+      "raw_b_per_row": 4293.5,
+      "pq_b_per_row": 1050.2,
+      "types": {
+        "article_ge_500B": 270,
+        "stub_lt_500B": 85
+      }
+    },
+    "ubuntu-fr": {
+      "pack": "step_b1_ia",
+      "family": "ubuntu-fr",
+      "language": "fr",
+      "rows": 5897,
+      "raw_bytes": 35048180,
+      "pq_bytes": 9829616,
+      "raw_b_per_row": 5943.4,
+      "pq_b_per_row": 1666.9,
+      "types": {
+        "article_ge_500B": 5022,
+        "stub_lt_500B": 872,
+        "redirect": 3
+      }
+    },
+    "wetzipedia": {
+      "pack": "step_b1_ia",
+      "family": "wetzipedia",
+      "language": "de",
+      "rows": 2120,
+      "raw_bytes": 4182525,
+      "pq_bytes": 1196123,
+      "raw_b_per_row": 1972.9,
+      "pq_b_per_row": 564.2,
+      "types": {
+        "meta_tag_page": 339,
+        "stub_lt_500B": 493,
+        "article_ge_500B": 842,
+        "redirect": 446
+      }
+    },
+    "wikibrest": {
+      "pack": "step_b1_ia",
+      "family": "wikibrest",
+      "language": "fr",
+      "rows": 7002,
+      "raw_bytes": 17075128,
+      "pq_bytes": 5520401,
+      "raw_b_per_row": 2438.6,
+      "pq_b_per_row": 788.4,
+      "types": {
+        "meta_tag_page": 500,
+        "article_ge_500B": 3925,
+        "redirect": 1254,
+        "stub_lt_500B": 1283,
+        "broken_redirect": 40
+      }
+    },
+    "wikiskripta": {
+      "pack": "step_b1_ia",
+      "family": "wikiskripta",
+      "language": "cs",
+      "rows": 15490,
+      "raw_bytes": 21555602,
+      "pq_bytes": 6786819,
+      "raw_b_per_row": 1391.6,
+      "pq_b_per_row": 438.1,
+      "types": {
+        "meta_tag_page": 500,
+        "broken_redirect": 2594,
+        "redirect": 7768,
+        "article_ge_500B": 4240,
+        "stub_lt_500B": 388
+      }
+    },
+    "zaanwiki": {
+      "pack": "step_b1_ia",
+      "family": "zaanwiki",
+      "language": "nl",
+      "rows": 4954,
+      "raw_bytes": 10824177,
+      "pq_bytes": 3477234,
+      "raw_b_per_row": 2184.9,
+      "pq_b_per_row": 701.9,
+      "types": {
+        "stub_lt_500B": 2147,
+        "article_ge_500B": 2804,
+        "redirect": 3
+      }
+    },
+    "archlinux": {
+      "pack": "step_b2_kiwix",
+      "family": "archlinux",
+      "language": "en",
+      "rows": 12000,
+      "raw_bytes": 33675629,
+      "pq_bytes": 8884070,
+      "raw_b_per_row": 2806.3,
+      "pq_b_per_row": 740.3,
+      "types": {
+        "stub_lt_500B": 2488,
+        "redirect": 5283,
+        "article_ge_500B": 3928,
+        "broken_redirect": 301
+      }
+    },
+    "consumerrights": {
+      "pack": "step_b2_kiwix",
+      "family": "consumerrights",
+      "language": "en",
+      "rows": 3175,
+      "raw_bytes": 13303346,
+      "pq_bytes": 3680364,
+      "raw_b_per_row": 4190.0,
+      "pq_b_per_row": 1159.2,
+      "types": {
+        "article_ge_500B": 1768,
+        "redirect": 554,
+        "stub_lt_500B": 853
+      }
+    },
+    "installgentoo": {
+      "pack": "step_b2_kiwix",
+      "family": "installgentoo",
+      "language": "en",
+      "rows": 561,
+      "raw_bytes": 1830823,
+      "pq_bytes": 638090,
+      "raw_b_per_row": 3263.5,
+      "pq_b_per_row": 1137.4,
+      "types": {
+        "article_ge_500B": 339,
+        "redirect": 156,
+        "stub_lt_500B": 66
+      }
+    },
+    "proofwiki": {
+      "pack": "step_b2_kiwix",
+      "family": "proofwiki",
+      "language": "en",
+      "rows": 15000,
+      "raw_bytes": 19801333,
+      "pq_bytes": 2847879,
+      "raw_b_per_row": 1320.1,
+      "pq_b_per_row": 189.9,
+      "types": {
+        "article_ge_500B": 10339,
+        "stub_lt_500B": 3900,
+        "redirect": 565,
+        "broken_redirect": 196
+      }
+    },
+    "riichi": {
+      "pack": "step_b2_kiwix",
+      "family": "riichi",
+      "language": "en",
+      "rows": 1318,
+      "raw_bytes": 2243529,
+      "pq_bytes": 625212,
+      "raw_b_per_row": 1702.2,
+      "pq_b_per_row": 474.4,
+      "types": {
+        "redirect": 566,
+        "article_ge_500B": 469,
+        "stub_lt_500B": 283
+      }
+    },
+    "scratch-fr": {
+      "pack": "step_b2_kiwix",
+      "family": "scratch-fr",
+      "language": "fr",
+      "rows": 675,
+      "raw_bytes": 773107,
+      "pq_bytes": 207915,
+      "raw_b_per_row": 1145.3,
+      "pq_b_per_row": 308.0,
+      "types": {
+        "article_ge_500B": 333,
+        "redirect": 201,
+        "stub_lt_500B": 141
+      }
+    },
+    "vikidia-en": {
+      "pack": "step_b2_kiwix",
+      "family": "vikidia",
+      "language": "en",
+      "rows": 9441,
+      "raw_bytes": 10869959,
+      "pq_bytes": 3352235,
+      "raw_b_per_row": 1151.4,
+      "pq_b_per_row": 355.1,
+      "types": {
+        "redirect": 2387,
+        "stub_lt_500B": 2832,
+        "article_ge_500B": 4222
+      }
+    },
+    "vikidia-eu": {
+      "pack": "step_b2_kiwix",
+      "family": "vikidia",
+      "language": "eu",
+      "rows": 1697,
+      "raw_bytes": 3386894,
+      "pq_bytes": 985534,
+      "raw_b_per_row": 1995.8,
+      "pq_b_per_row": 580.8,
+      "types": {
+        "article_ge_500B": 1401,
+        "redirect": 59,
+        "stub_lt_500B": 237
+      }
+    },
+    "vikidia-fr": {
+      "pack": "step_b2_kiwix",
+      "family": "vikidia",
+      "language": "fr",
+      "rows": 15000,
+      "raw_bytes": 21557553,
+      "pq_bytes": 6685028,
+      "raw_b_per_row": 1437.2,
+      "pq_b_per_row": 445.7,
+      "types": {
+        "broken_redirect": 1953,
+        "redirect": 4594,
+        "stub_lt_500B": 1662,
+        "article_ge_500B": 6791
+      }
+    },
+    "vikidia-it": {
+      "pack": "step_b2_kiwix",
+      "family": "vikidia",
+      "language": "it",
+      "rows": 10000,
+      "raw_bytes": 9330636,
+      "pq_bytes": 2240527,
+      "raw_b_per_row": 933.1,
+      "pq_b_per_row": 224.1,
+      "types": {
+        "article_ge_500B": 3438,
+        "stub_lt_500B": 5736,
+        "broken_redirect": 165,
+        "redirect": 661
+      }
+    },
+    "zdoom": {
+      "pack": "step_b2_kiwix",
+      "family": "zdoom",
+      "language": "en",
+      "rows": 4584,
+      "raw_bytes": 4937450,
+      "pq_bytes": 1362756,
+      "raw_b_per_row": 1077.1,
+      "pq_b_per_row": 297.3,
+      "types": {
+        "redirect": 660,
+        "article_ge_500B": 2058,
+        "stub_lt_500B": 1866
+      }
+    },
+    "astronomy-se": {
+      "pack": "step_b3_open_zims",
+      "family": "stackexchange",
+      "language": "en",
+      "rows": 10000,
+      "raw_bytes": 43388590,
+      "pq_bytes": 14440604,
+      "raw_b_per_row": 4338.9,
+      "pq_b_per_row": 1444.1,
+      "types": {
+        "article_ge_500B": 9917,
+        "stub_lt_500B": 83
+      }
+    },
+    "citizendium": {
+      "pack": "step_b3_open_zims",
+      "family": "citizendium",
+      "language": "en",
+      "rows": 14999,
+      "raw_bytes": 28426104,
+      "pq_bytes": 7511735,
+      "raw_b_per_row": 1895.2,
+      "pq_b_per_row": 500.8,
+      "types": {
+        "broken_redirect": 537,
+        "stub_lt_500B": 6011,
+        "article_ge_500B": 6999,
+        "redirect": 1452
+      }
+    },
+    "dwarffortress": {
+      "pack": "step_b3_open_zims",
+      "family": "dwarffortress",
+      "language": "en",
+      "rows": 12000,
+      "raw_bytes": 35436644,
+      "pq_bytes": 6728126,
+      "raw_b_per_row": 2953.1,
+      "pq_b_per_row": 560.7,
+      "types": {
+        "redirect": 2251,
+        "broken_redirect": 236,
+        "stub_lt_500B": 1799,
+        "article_ge_500B": 7714
+      }
+    },
+    "linguistics-se": {
+      "pack": "step_b3_open_zims",
+      "family": "stackexchange",
+      "language": "en",
+      "rows": 10000,
+      "raw_bytes": 47585198,
+      "pq_bytes": 16219332,
+      "raw_b_per_row": 4758.5,
+      "pq_b_per_row": 1621.9,
+      "types": {
+        "article_ge_500B": 9893,
+        "stub_lt_500B": 107
+      }
+    },
+    "openstreetmap": {
+      "pack": "step_b3_open_zims",
+      "family": "openstreetmap",
+      "language": "en",
+      "rows": 14998,
+      "raw_bytes": 46909400,
+      "pq_bytes": 11320805,
+      "raw_b_per_row": 3127.7,
+      "pq_b_per_row": 754.8,
+      "types": {
+        "article_ge_500B": 9476,
+        "broken_redirect": 1402,
+        "stub_lt_500B": 1608,
+        "redirect": 2512
+      }
+    },
+    "vikidia-ca": {
+      "pack": "step_b3_open_zims",
+      "family": "vikidia",
+      "language": "ca",
+      "rows": 784,
+      "raw_bytes": 609116,
+      "pq_bytes": 193814,
+      "raw_b_per_row": 776.9,
+      "pq_b_per_row": 247.2,
+      "types": {
+        "stub_lt_500B": 415,
+        "redirect": 132,
+        "article_ge_500B": 237
+      }
+    },
+    "vikidia-pt": {
+      "pack": "step_b3_open_zims",
+      "family": "vikidia",
+      "language": "pt",
+      "rows": 5606,
+      "raw_bytes": 3960350,
+      "pq_bytes": 1098332,
+      "raw_b_per_row": 706.4,
+      "pq_b_per_row": 195.9,
+      "types": {
+        "article_ge_500B": 1256,
+        "stub_lt_500B": 3800,
+        "redirect": 550
+      }
+    },
+    "vikidia-ru": {
+      "pack": "step_b3_open_zims",
+      "family": "vikidia",
+      "language": "ru",
+      "rows": 453,
+      "raw_bytes": 767678,
+      "pq_bytes": 209850,
+      "raw_b_per_row": 1694.7,
+      "pq_b_per_row": 463.2,
+      "types": {
+        "stub_lt_500B": 167,
+        "redirect": 45,
+        "article_ge_500B": 241
+      }
+    },
+    "cordobapedia": {
+      "pack": "step_b4_global_ia",
+      "family": "cordobapedia",
+      "language": "es",
+      "rows": 14999,
+      "raw_bytes": 6335538,
+      "pq_bytes": 1655853,
+      "raw_b_per_row": 422.4,
+      "pq_b_per_row": 110.4,
+      "types": {
+        "redirect": 381,
+        "stub_lt_500B": 13267,
+        "broken_redirect": 115,
+        "article_ge_500B": 1236
+      }
+    },
+    "gwikifr": {
+      "pack": "step_b4_global_ia",
+      "family": "gwikifr",
+      "language": "fr",
+      "rows": 10499,
+      "raw_bytes": 11609437,
+      "pq_bytes": 2523511,
+      "raw_b_per_row": 1105.8,
+      "pq_b_per_row": 240.4,
+      "types": {
+        "article_ge_500B": 6496,
+        "stub_lt_500B": 3063,
+        "redirect": 367,
+        "broken_redirect": 73,
+        "meta_tag_page": 500
+      }
+    },
+    "incubatorwiki": {
+      "pack": "step_b4_global_ia",
+      "family": "incubatorwiki",
+      "language": "mul",
+      "rows": 20498,
+      "raw_bytes": 33173328,
+      "pq_bytes": 8357788,
+      "raw_b_per_row": 1618.4,
+      "pq_b_per_row": 407.7,
+      "types": {
+        "stub_lt_500B": 7821,
+        "article_ge_500B": 10006,
+        "redirect": 2007,
+        "broken_redirect": 164,
+        "meta_tag_page": 500
+      }
+    },
+    "jawikivoyage": {
+      "pack": "step_b4_global_ia",
+      "family": "wikivoyage",
+      "language": "ja",
+      "rows": 3131,
+      "raw_bytes": 8701893,
+      "pq_bytes": 2527888,
+      "raw_b_per_row": 2779.3,
+      "pq_b_per_row": 807.4,
+      "types": {
+        "stub_lt_500B": 801,
+        "broken_redirect": 10,
+        "redirect": 83,
+        "article_ge_500B": 1737,
+        "meta_tag_page": 500
+      }
+    },
+    "lokalhistoriewiki": {
+      "pack": "step_b4_global_ia",
+      "family": "lokalhistoriewiki",
+      "language": "nb",
+      "rows": 15500,
+      "raw_bytes": 31526712,
+      "pq_bytes": 9022369,
+      "raw_b_per_row": 2034.0,
+      "pq_b_per_row": 582.1,
+      "types": {
+        "stub_lt_500B": 3146,
+        "redirect": 2535,
+        "broken_redirect": 454,
+        "article_ge_500B": 8865,
+        "meta_tag_page": 500
+      }
+    },
+    "muenchenwiki": {
+      "pack": "step_b4_global_ia",
+      "family": "muenchenwiki",
+      "language": "de",
+      "rows": 15498,
+      "raw_bytes": 22430349,
+      "pq_bytes": 6506706,
+      "raw_b_per_row": 1447.3,
+      "pq_b_per_row": 419.8,
+      "types": {
+        "stub_lt_500B": 2310,
+        "article_ge_500B": 9626,
+        "broken_redirect": 254,
+        "redirect": 2808,
+        "meta_tag_page": 500
+      }
+    },
+    "ruwikivoyage": {
+      "pack": "step_b4_global_ia",
+      "family": "wikivoyage",
+      "language": "ru",
+      "rows": 8721,
+      "raw_bytes": 59749562,
+      "pq_bytes": 15151331,
+      "raw_b_per_row": 6851.2,
+      "pq_b_per_row": 1737.3,
+      "types": {
+        "broken_redirect": 13,
+        "redirect": 970,
+        "article_ge_500B": 3996,
+        "stub_lt_500B": 3242,
+        "meta_tag_page": 500
+      }
+    }
+  }
+}

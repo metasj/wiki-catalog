@@ -4,6 +4,29 @@ All notable dataset builds, evaluator versions, schema changes, and importer upg
 
 ---
 
+## `2027-01-02` — Pipeline `v0.7.0` (5-Pack Empirical Audit, Bare-Link/Clutter Economization, `run_wave.py` & Wave B5: 72 Wikis / 582k Pages / 1.005M `NPK2` Entries)
+
+### 5-Pack Empirical Corpus Audit ([`scripts/analyze_corpus.py`](scripts/analyze_corpus.py), `data/corpus_audit_5packs.json`)
+- Audited all `507,225` Parquet rows (`1,290.1 MB` raw / `354.2 MB` Zstd-6) across the first 5 packs:
+  - **Pareto split:** `56.5%` of rows are `<1 KB` (`8.44%` of bytes; `19.6%` of all rows are redirects/broken redirects), while the top `10%` of articles hold `59.09%` of all bytes (`1%` hold `21.84%`, dominated by GFM tables `8.46%`, OpenWrt hardware bootlogs/dataentry `24.7 MB`, book chapters, and SE Q&A threads).
+  - **Cross-subwiki duplication:** `0` exact cross-subwiki article duplicates (`0.00 MB`) and only `~57 KB` of shared `>=200 B` paragraphs across our 64 curated wikis.
+  - **Top zero-loss byte savers:** Redundant YAML frontmatter (`80.80 MB` / `6.26%`, led by `source:` `31.52 MB` + `license:` `10.93 MB`) and redundant wikilink prefixes/pipe labels (`65.05 MB` / `5.04%` across `4.24M` links) exceed all classic apparatus sections combined (`References` + `See also` + `External links` + `Further reading` + `Gallery` + `Navigation` = `47.10 MB` / `3.90%` of body).
+  - **Template transclusion ROI:** Repeated `>=10` occ / `>=120 B` blocks total `7.78 MB` net raw (`0.60%`) and only `0.30%` extra Zstd-6 compression (confirming selective semantic `![[d:template/...]]` for navboxes/banners + ingest-time clutter stripping beats hash-chunked prose).
+  - **Multilingual consolidation:** Verified `metasj/naiad` `mod_subwikis.go` (`within()`, `subwikiPlaces()`, `subwikiLeads()` `parents()`) natively supports `<family>/<lang>/<Title>` (collapsing 22/64 current subwikis → 4 families, or 973 catalog wikis → 9 families, needing only a 1-line 3-letter code widening of `folderRe`).
+
+### Economization Upgrades & Reusable Wave Orchestrator
+- **Bare internal wikilinks (`scripts/import_to_naiad.py`):** Added `format_bare_wikilink()` emitting `[[Title]]` / `[[Title|Label]]` per Naiad `FORMAT.md` line 42 (saves `~5%` raw bytes on new waves; verified `115,541` bare links on `klexikon` and clean bare Hebrew links on `yeshiva`).
+- **Leaked clutter stripping (`scripts/import_to_naiad.py`):** Stripped `.catlinks`, `#catlinks`, `.ambox`, `.mbox-text`, `.stub`, `.noprint`, `.mw-jump-link`, `.printfooter`, editor instruction hints, unexpanded `{{PAGENAME}}` sister links, and deduplicated Stack Exchange `1 answers 1` → `1 Answer` headings (`7,549` cleaned on `earthscience-se`).
+- **Unified wave orchestrator ([`scripts/run_wave.py`](scripts/run_wave.py)):** Single-command pipeline executing `import_to_naiad.py` → `build_concordance_pack.py` → `naiad cold build` (with pack name set cleanly in `manifest.json`) → `generate_charters.py` → `publish_hf.py --skip-readme`.
+
+### Wave B5 — STEM, Engineering, Reference & Hebrew RTL (`data/step_b5_stem_global_manifest.json`, `data/step_b5_stem_global_benchmark.json`)
+- Imported **8 Tier 1 wikis** (`en`, `de`, `es`, `he`): `gentoo` (`12,819` pages, `27.67 MB`), `klexikon` (`5,695`), `rationalwiki` (`18,626`, `36.46 MB`), `yeshiva` (`11,442`, Hebrew RTL — 25th language), `psiram` (`203`), `earthscience-se` (`9,150`), `eswikivoyage` (`5,541`), and `dewikivoyage` (`12,500`).
+- **Totals:** **`75,984` pages** (`140.04 MB` Zstd-6 Parquet, `0` `left_out`, `0` HTTP 404s, HTML p50 `6.03 ms`, `?raw` p50 `1.12 ms`, FTS5 search p50 `15.19 ms`).
+- **Concordance & `NPK2` Cold Packs (`step_b5_stem_global`):** `56,486` unique topics (`7.39 MB` Parquet, `1,421` multi-wiki topics) + `132,365` `NPK2` entries across 8 shards (`199.64 MB`, built in `23.68 s`).
+- **Published to [`newpedia/modern-pedias`](https://huggingface.co/datasets/newpedia/modern-pedias):** Now hosts **6 packs · 72 wikis · `582,749` pages · `25` languages · `494.30 MB` Parquet · `746.68 MB` `NPK2` (`56` shards, `1,005,588` cold entries)**.
+
+---
+
 ## `2027-01-02` — Pipeline `v0.6.0` (Canonical Format-Free Subwiki Slugs, Multi-Source Merging & Step B Waves B3–B4: 64 Wikis / 506k Pages)
 
 ### Canonical Format-Free Subwiki Slugs & Multi-Source Merging

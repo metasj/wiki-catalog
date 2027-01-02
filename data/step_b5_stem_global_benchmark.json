@@ -1,0 +1,495 @@
+{
+  "generated_at": "2027-01-02T04:49:55Z",
+  "workers": 4,
+  "pilot_wikis": [
+    {
+      "slug": "gentoo",
+      "name": "Gentoo Linux Wiki",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://ftp.nluug.nl/pub/kiwix/zim/other/gentoo_en_all_maxi_2026-07.zim",
+      "download_bytes": 96314592,
+      "download_s": 35.31,
+      "extract_s": 0.008,
+      "convert_s": 296.196,
+      "stats": {
+        "total_zim_entries": 13908,
+        "mainspace_written": 12000,
+        "redirects_written": 819,
+        "dangling_redirects_flagged": 10,
+        "non_html_skipped": 0,
+        "max_page_bytes": 634713
+      },
+      "language": "en",
+      "naiad_import_s": 36.404,
+      "total_s": 367.918,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "12819 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "gentoo.parquet",
+      "parquet_rows": 12819,
+      "parquet_bytes": 27667513
+    },
+    {
+      "slug": "klexikon",
+      "name": "Klexikon (German Children's Encyclopedia)",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://ftp.nluug.nl/pub/kiwix/zim/other/klexikon_de_all_nopic_2026-11.zim",
+      "download_bytes": 11644425,
+      "download_s": 39.459,
+      "extract_s": 0.007,
+      "convert_s": 29.878,
+      "stats": {
+        "total_zim_entries": 5875,
+        "mainspace_written": 3643,
+        "redirects_written": 2052,
+        "dangling_redirects_flagged": 0,
+        "non_html_skipped": 172,
+        "max_page_bytes": 16636
+      },
+      "language": "de",
+      "naiad_import_s": 8.21,
+      "total_s": 77.554,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "5695 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "klexikon.parquet",
+      "parquet_rows": 5695,
+      "parquet_bytes": 4010298
+    },
+    {
+      "slug": "rationalwiki",
+      "name": "RationalWiki",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://ftp.nluug.nl/pub/kiwix/zim/other/rationalwiki_en_all_nopic_2025-05.zim",
+      "download_bytes": 84366808,
+      "download_s": 0.0,
+      "extract_s": 0.006,
+      "convert_s": 186.69,
+      "stats": {
+        "total_zim_entries": 22984,
+        "mainspace_written": 9437,
+        "redirects_written": 9189,
+        "dangling_redirects_flagged": 0,
+        "non_html_skipped": 650,
+        "max_page_bytes": 316572
+      },
+      "language": "en",
+      "naiad_import_s": 44.39,
+      "total_s": 231.086,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "18626 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "rationalwiki.parquet",
+      "parquet_rows": 18626,
+      "parquet_bytes": 36459319
+    },
+    {
+      "slug": "yeshiva",
+      "name": "Yeshiva.org.il (Hebrew Reference Encyclopedia)",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://ftp.nluug.nl/pub/kiwix/zim/other/yeshiva_he_all_nopic_2021-03.zim",
+      "download_bytes": 158921354,
+      "download_s": 130.054,
+      "extract_s": 0.01,
+      "convert_s": 128.869,
+      "stats": {
+        "total_zim_entries": 27745,
+        "mainspace_written": 10000,
+        "redirects_written": 1442,
+        "dangling_redirects_flagged": 348,
+        "non_html_skipped": 49,
+        "max_page_bytes": 531825
+      },
+      "language": "he",
+      "naiad_import_s": 27.578,
+      "total_s": 286.511,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "11442 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "yeshiva.parquet",
+      "parquet_rows": 11442,
+      "parquet_bytes": 18703071
+    },
+    {
+      "slug": "psiram",
+      "name": "Psiram (Consumer Protection & Skepticism Wiki)",
+      "archetype": "kiwix_zim_html",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-3.0",
+      "archive_url": "https://ftp.nluug.nl/pub/kiwix/zim/other/psiram_en_all_maxi_2026-11.zim",
+      "download_bytes": 4691432,
+      "download_s": 2.391,
+      "extract_s": 0.003,
+      "convert_s": 1.42,
+      "stats": {
+        "total_zim_entries": 689,
+        "mainspace_written": 178,
+        "redirects_written": 25,
+        "dangling_redirects_flagged": 0,
+        "non_html_skipped": 484,
+        "max_page_bytes": 123271
+      },
+      "language": "en",
+      "naiad_import_s": 0.604,
+      "total_s": 4.418,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "203 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "psiram.parquet",
+      "parquet_rows": 203,
+      "parquet_bytes": 528118
+    },
+    {
+      "slug": "earthscience-se",
+      "name": "Earth Science Stack Exchange",
+      "archetype": "kiwix_zim_qa",
+      "format": "kiwix_zim",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://ftp.nluug.nl/pub/kiwix/zim/stack_exchange/earthscience.stackexchange.com_en_all_2026-10.zim",
+      "download_bytes": 132908100,
+      "download_s": 0.0,
+      "extract_s": 0.006,
+      "convert_s": 90.524,
+      "stats": {
+        "total_zim_entries": 37805,
+        "mainspace_written": 9150,
+        "redirects_written": 0,
+        "dangling_redirects_flagged": 0,
+        "non_html_skipped": 28653,
+        "max_page_bytes": 50739
+      },
+      "language": "en",
+      "naiad_import_s": 12.229,
+      "total_s": 102.759,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "9150 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "earthscience-se.parquet",
+      "parquet_rows": 9150,
+      "parquet_bytes": 10178266
+    },
+    {
+      "slug": "eswikivoyage",
+      "name": "Spanish Wikivoyage (Wikimedia Travel Guide XML)",
+      "archetype": "wikimedia_official_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/eswikivoyage/latest/eswikivoyage-latest-pages-articles.xml.bz2",
+      "download_bytes": 23530409,
+      "download_s": 8.323,
+      "extract_s": 0.0,
+      "convert_s": 48.629,
+      "stats": {
+        "total_xml_pages": 9807,
+        "duplicate_page_blocks_deduped": 0,
+        "mainspace_written": 4008,
+        "redirects_written": 1033,
+        "categories_written": 500,
+        "templates_seen": 1545,
+        "files_seen": 0,
+        "other_ns_skipped": 1298,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 119,
+        "templates_harmonized": 13966,
+        "templates_unmapped": 45440,
+        "media_embeds": 11037,
+        "max_page_bytes": 293983,
+        "large_pages_fast_path": 4,
+        "dangling_redirects_flagged": 11,
+        "top_unmapped_templates": [
+          [
+            "listado",
+            10182
+          ],
+          [
+            "marker",
+            3758
+          ],
+          [
+            "estado art\u00edculo",
+            3679
+          ],
+          [
+            "est\u00e1en",
+            3672
+          ],
+          [
+            "ver",
+            3637
+          ],
+          [
+            "listing",
+            3603
+          ],
+          [
+            "dormir",
+            3465
+          ],
+          [
+            "geo",
+            2813
+          ]
+        ]
+      },
+      "language": "es",
+      "naiad_import_s": 17.292,
+      "total_s": 74.244,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "5541 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "eswikivoyage.parquet",
+      "parquet_rows": 5541,
+      "parquet_bytes": 19161880
+    },
+    {
+      "slug": "dewikivoyage",
+      "name": "German Wikivoyage (Wikimedia Travel Guide XML)",
+      "archetype": "wikimedia_official_xml",
+      "format": "mediawiki_xml",
+      "license": "CC-BY-SA-4.0",
+      "archive_url": "https://dumps.wikimedia.org/dewikivoyage/latest/dewikivoyage-latest-pages-articles.xml.bz2",
+      "download_bytes": 73438874,
+      "download_s": 22.335,
+      "extract_s": 0.0,
+      "convert_s": 120.066,
+      "stats": {
+        "total_xml_pages": 51425,
+        "duplicate_page_blocks_deduped": 2,
+        "mainspace_written": 9873,
+        "redirects_written": 2127,
+        "categories_written": 500,
+        "templates_seen": 4002,
+        "files_seen": 734,
+        "other_ns_skipped": 6677,
+        "empty_or_invalid_title": 0,
+        "parse_errors": 0,
+        "pages_with_raw_html": 199,
+        "templates_harmonized": 1353,
+        "templates_unmapped": 284781,
+        "media_embeds": 32971,
+        "max_page_bytes": 145723,
+        "dangling_redirects_flagged": 163,
+        "top_unmapped_templates": [
+          [
+            "vcard",
+            134369
+          ],
+          [
+            "marker",
+            55858
+          ],
+          [
+            "geodata",
+            8610
+          ],
+          [
+            "istinkat",
+            8270
+          ],
+          [
+            "mapframe",
+            6030
+          ],
+          [
+            "rsign",
+            5484
+          ],
+          [
+            "quickbar ort",
+            5264
+          ],
+          [
+            "nnbsp",
+            4614
+          ]
+        ]
+      },
+      "language": "de",
+      "naiad_import_s": 33.477,
+      "total_s": 175.878,
+      "naiad_exit_code": 0,
+      "naiad_stdout": "12500 pages",
+      "naiad_left_out_count": 0,
+      "naiad_left_out_samples": [],
+      "parquet_file": "dewikivoyage.parquet",
+      "parquet_rows": 12500,
+      "parquet_bytes": 23332023
+    }
+  ],
+  "parquet_export": {
+    "total_rows": 75976,
+    "total_bytes": 140040488,
+    "shards": [
+      {
+        "file": "dewikivoyage.parquet",
+        "bytes": 23332023,
+        "rows": 12500
+      },
+      {
+        "file": "earthscience-se.parquet",
+        "bytes": 10178266,
+        "rows": 9150
+      },
+      {
+        "file": "eswikivoyage.parquet",
+        "bytes": 19161880,
+        "rows": 5541
+      },
+      {
+        "file": "gentoo.parquet",
+        "bytes": 27667513,
+        "rows": 12819
+      },
+      {
+        "file": "klexikon.parquet",
+        "bytes": 4010298,
+        "rows": 5695
+      },
+      {
+        "file": "psiram.parquet",
+        "bytes": 528118,
+        "rows": 203
+      },
+      {
+        "file": "rationalwiki.parquet",
+        "bytes": 36459319,
+        "rows": 18626
+      },
+      {
+        "file": "yeshiva.parquet",
+        "bytes": 18703071,
+        "rows": 11442
+      }
+    ]
+  },
+  "naiad_db_zst": null,
+  "naiad_benchmark": {
+    "db_bytes": 531247104,
+    "pages": 75984,
+    "names": 213894,
+    "links": 683119,
+    "tags": 65013,
+    "redlink_names": 138007,
+    "bytes_per_page": 6991.6,
+    "dbstat_bytes": {
+      "revisions": 246247424,
+      "search_data": 233086976,
+      "sqlite_autoindex_names_1": 8605696,
+      "links_page": 8560640,
+      "links": 8376320,
+      "names": 7753728,
+      "pages": 4145152,
+      "sqlite_autoindex_pages_1": 3940352,
+      "revision_key": 1667072,
+      "tags": 1384448,
+      "tags_page": 1376256,
+      "revisions_page": 1286144,
+      "search_docsize": 1146880,
+      "pages_name": 958464,
+      "search_idx": 790528,
+      "named_page": 217088,
+      "named": 208896,
+      "tagcounts": 32768,
+      "sqlite_schema": 20480,
+      "words_page": 4096,
+      "words": 4096,
+      "watchover": 4096,
+      "users": 4096,
+      "upload_sessions_author": 4096,
+      "upload_sessions": 4096,
+      "topics_page": 4096,
+      "topics": 4096,
+      "tasks": 4096,
+      "talk_wanted": 4096,
+      "talk_texts_note": 4096,
+      "talk_texts": 4096,
+      "talk_source": 4096,
+      "talk_langs": 4096,
+      "talk_helpers": 4096,
+      "tagtree_page": 4096,
+      "tagtree_child": 4096,
+      "tagtree": 4096,
+      "standing": 4096,
+      "sqlite_sequence": 4096,
+      "sqlite_autoindex_users_1": 4096,
+      "sqlite_autoindex_upload_sessions_1": 4096,
+      "sqlite_autoindex_sessions_1": 4096,
+      "sqlite_autoindex_live_rooms_1": 4096,
+      "sqlite_autoindex_image_crops_1": 4096,
+      "sqlite_autoindex_blob_files_1": 4096,
+      "sessions_expires": 4096,
+      "sessions": 4096,
+      "search_config": 4096,
+      "revisions_own": 4096,
+      "revisions_author": 4096,
+      "reports_open": 4096,
+      "reports": 4096,
+      "redirects_target": 4096,
+      "redirects": 4096,
+      "redirect_files": 4096,
+      "pages_deleted": 4096,
+      "notes_parent": 4096,
+      "notes_page": 4096,
+      "notes_open": 4096,
+      "notes_author": 4096,
+      "notes": 4096,
+      "note_targets": 4096,
+      "note_anchors_page": 4096,
+      "note_anchors": 4096,
+      "module_seen": 4096,
+      "moderators": 4096,
+      "mine_name": 4096,
+      "mine": 4096,
+      "live_rooms": 4096,
+      "live_discarded": 4096,
+      "listed_topic": 4096,
+      "listed_files": 4096,
+      "listed": 4096,
+      "joined": 4096,
+      "image_crops_page": 4096,
+      "image_crops_lookup": 4096,
+      "image_crops": 4096,
+      "heldvotes": 4096,
+      "held_state": 4096,
+      "held_open": 4096,
+      "held": 4096,
+      "editions": 4096,
+      "drafter": 4096,
+      "charters_mark": 4096,
+      "charters": 4096,
+      "blob_files_sha": 4096,
+      "blob_files_fold": 4096,
+      "blob_files_author_time": 4096,
+      "blob_files": 4096
+    },
+    "http_404_count": 0,
+    "http_errors": 0,
+    "http_error_samples": [],
+    "http_latency_ms": {
+      "page_html_p50": 6.03,
+      "page_html_p95": 15.29,
+      "page_raw_p50": 1.12,
+      "page_raw_p95": 2.09,
+      "page_brief_p50": 1.75,
+      "page_brief_p95": 3.14,
+      "search_p50": 15.19,
+      "search_p95": 30.43
+    }
+  }
+}
